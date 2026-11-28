@@ -5357,7 +5357,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1795905219'; let pend = false;
+  const BUILD = '1795906464'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -5792,11 +5792,11 @@ self.onmessage = async e => { const m = e.data;
         if (adh.sh && T.sunrise) { const ts = at(T.sunrise); if (ts > now) items.push({ at: new Date(ts).toISOString(), title: 'الشروق', body: `طلعت الشمس في ${CITY[0]}، خرج وقت الفجر`, tag: 'sunrise', url: './#/salah' }); }
         Object.keys(RI).forEach(r => { const x = R[r]; if (!x || !x.on || !x.t) return; if (r === 'hifz' && !store.get('sk-hifz', null)) return; if ((r === 'mon' && D2.wd !== 0) || (r === 'thu' && D2.wd !== 3) || (r === 'kahf' && D2.wd !== 5)) return; if (r === 'bid') { const hd = +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(D2.y, D2.m - 1, D2.d, 12))); if (![12, 13, 14].includes(hd)) return; } const [hh, mm] = x.t.split(':').map(Number), t = at(hh + mm / 60); if (t > now) items.push({ at: new Date(t).toISOString(), title: RI[r][0], body: RI[r][2] || '', tag: 'rem-' + r, url: r === 'hifz' ? './#/ai' : r === 'am' || r === 'pm' ? './#/adhkar' : './#/remind' }); }); }
       return items.sort((a, b) => a.at.localeCompare(b.at)).slice(0, 120); };
-    let syT = 0, lastSy = 0;
-    const pushSync = async (force) => { if (!swReg || store.get('sk-push', 0) !== 1) return; const S = window.skSB; if (!S || !S.SBON) return; try { const sub = await swReg.pushManager.getSubscription(); if (!sub) return; const items = buildItems(); if (force === 'test') items.unshift({ at: new Date(Date.now() + 5e3).toISOString(), title: 'سدرة · إشعار تجريبي', body: 'تمام! الإشعارات الحقيقية شغالة', tag: 'test', url: './#/remind' }); await S.sbf('/rest/v1/rpc/push_sync', { method: 'POST', body: { sub: sub.toJSON(), items }, auth: false }); lastSy = Date.now(); return true; } catch (e) { console.warn('push sync', e); return false; } };
+    let syT = 0, lastSy = 0, testAt = 0;
+    const pushSync = async (force) => { if (!swReg || store.get('sk-push', 0) !== 1) return; const S = window.skSB; if (!S || !S.SBON) return; try { const sub = await swReg.pushManager.getSubscription(); if (!sub) return; const items = buildItems(); if (force === 'test') testAt = Date.now() + 15e3; if (testAt > Date.now()) items.unshift({ at: new Date(testAt).toISOString(), title: 'سدرة · إشعار تجريبي', body: 'تمام! الإشعارات الحقيقية شغالة', tag: 'test', url: './#/remind' }); await S.sbf('/rest/v1/rpc/push_sync', { method: 'POST', body: { sub: sub.toJSON(), items }, auth: false }); lastSy = Date.now(); return true; } catch (e) { console.warn('push sync', e); return false; } };
     window.skPushItems = buildItems;
     window.skPushSync = () => { clearTimeout(syT); syT = setTimeout(pushSync, 2500); };
-    document.addEventListener('click', e => { if (e.target.closest('#remind, #sheet, #adh')) window.skPushSync(); });
+    document.addEventListener('click', e => { if (e.target.closest('#pushtest, #pushbtn')) return; if (e.target.closest('#remind, #sheet, #adh')) window.skPushSync(); });
     document.addEventListener('change', e => { if (e.target.closest('#remind, #sheet, #adh, #mawaqit')) window.skPushSync(); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastSy > 6 * 3600e3) pushSync(); });
     const pushToggle = async () => { const b = $('pushbtn'); if (store.get('sk-push', 0) === 1 && Notification.permission === 'granted') { try { const sub = await swReg.pushManager.getSubscription(); if (sub) { const S = window.skSB; try { await S.sbf('/rest/v1/rpc/push_off', { method: 'POST', body: { endpoint: sub.endpoint }, auth: false }); } catch {} await sub.unsubscribe(); } } catch {} store.set('sk-push', 0); pushUI(); toast('وقّفت الإشعارات الحقيقية'); return; }
