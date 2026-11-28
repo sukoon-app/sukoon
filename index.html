@@ -4818,14 +4818,23 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
     // ---------- session ----------
     const build = L => { const W = [], A = []; L.forEach((abs, k) => { const [s, a] = absSA(abs); const raw = Q[s][2][a - 1].split(' ').filter(w => tq(w).length); const st = W.length; raw.forEach(w => W.push({ raw: w, n: tq(w).replace(/ /g, ''), k, st: 'h', said: '' })); A.push({ abs, s, a, st, en: W.length, done: false, extra: [] }); }); return { W, A }; };
     const start = async (L, label) => { await loadQ(); startSync(L, label); };
-    const startSync = (L, label) => { if (!L || !L.length) return; stopAll(); if (location.hash.indexOf('tasmee') < 0) go('tasmee'); const { W, A } = build(L); S = { L, W, A, p: 0, tent: 0, hints: 0, label: label || descL(L), on: false, t0: Date.now(), fin: '' };
+    const startSync = (L, label) => { fillNote = false; if (!L || !L.length) return; stopAll(); if (location.hash.indexOf('tasmee') < 0) go('tasmee'); const { W, A } = build(L); S = { L, W, A, p: 0, tent: 0, hints: 0, label: label || descL(L), on: false, t0: Date.now(), fin: '' };
       $('tmsetup').hidden = true; $('mhf').hidden = true; $('tmsum').hidden = true; $('tmrun').hidden = false; $('tmttl').textContent = S.label; render(); $('tmheard').textContent = ''; $('tmfb').innerHTML = ''; status('اضغط المايك وابدأ القراءة من حفظك'); window.scrollTo({ top: $('tasmee').offsetTop - 10, behavior: 'smooth' }); };
     const render = () => { const box = $('tmtext'); let h = ''; S.A.forEach((A, k) => { h += `<span class="tma${k === curA() ? ' cur' : ''}" data-k="${k}">`; for (let i = A.st; i < A.en; i++) { const w = S.W[i]; let c = w.st; if (c === 'h' && i < S.p + S.tent && i >= S.p) c = 'tent'; if (c === 'h') c = SET.mode === 'show' ? 'hs' : (SET.mode === 'hint' && i === A.st) ? 'hs' : 'h'; h += `<span class="tmw ${c}" data-i="${i}">${esc(w.raw)}${w.st === 'bad' && w.said ? `<em>${esc(w.said)}</em>` : ''}</span> `; } h += `<span class="tmn">﴿${ar(A.a)}﴾</span></span> `; }); box.innerHTML = h; const cur = box.querySelector('.tma.cur'); if (cur && S.on) { const r = cur.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight - 160) cur.scrollIntoView({ block: 'center', behavior: 'smooth' }); } stats(); };
     const curA = () => { if (!S) return 0; const k = S.A.findIndex(A => S.p < A.en); return k < 0 ? S.A.length - 1 : k; };
     const stats = () => { const c = { ok: 0, bad: 0, skip: 0, hint: 0 }; S.W.forEach(w => { if (c[w.st] !== undefined) c[w.st]++; }); const done = c.ok + c.bad + c.skip + c.hint; $('tmprog').textContent = `${ar(Math.min(curA() + 1, S.A.length))}/${ar(S.A.length)}`; $('tmacc').textContent = done ? `${ar(Math.round(c.ok / done * 100))}٪` : '–'; $('tmbar').style.width = (S.p / S.W.length * 100) + '%'; return { c, done }; };
     const status = t => { $('tmst').textContent = t; };
     const mark = (i, st, said) => { const w = S.W[i]; w.st = st; if (said) w.said = said; if (st === 'bad' && SET.vib && navigator.vibrate) try { navigator.vibrate(90); } catch {} };
-    const feed = (tokens, dry) => { const W = S.W; let p = S.p, i = 0, ok = 0, bad = 0; const M = []; const mk = (j, st, said) => { M.push([j, st, said]); if (st === 'ok') ok++; else bad++; };
+    const FILL = [['استعاذة', 'أعوذ بالله السميع العليم من الشيطان الرجيم'], ['استعاذة', 'أعوذ بالله من الشيطان الرجيم'], ['بسملة', 'بسم الله الرحمن الرحيم'], ['ختم', 'صدق الله العظيم']].map(([k, t]) => [k, toks(t)]);
+    let fillNote = false;
+    const unfill = T => { if (!S || !T.length) return T; const W = S.W, out = []; let i = 0;
+      if (S.fb === undefined) { S.fb = W.some(w => sim(w.n, FILL[2][1][0]) >= .8); S.fa = W.some(w => sim(w.n, FILL[1][1][0]) >= .8); }
+      const allow = k => !(k === 'بسملة' && S.fb) && !(k === 'استعاذة' && S.fa);
+      outer: while (i < T.length) { for (const [k, P] of FILL) { if (!allow(k)) continue; let j = 0, miss = 0; while (j < P.length && i + j < T.length) { if (sim(T[i + j], P[j]) >= .72) j++; else if (P.length >= 4 && !miss && j > 0) { miss = 1; j++; } else break; }
+          if (j >= 2 && (j === P.length || i + j === T.length)) { if (!fillNote && j === P.length) { fillNote = true; status(k === 'ختم' ? 'الله يتقبل منك' : 'تمام، الاستعاذة والبسملة ما تنحسب. كمّل من الآية'); } i += j; continue outer; } }
+        out.push(T[i]); i++; }
+      return out; };
+    const feed = (tokens, dry, fin = true) => { const W = S.W; let p = S.p, i = 0, ok = 0, bad = 0; const M = []; const mk = (j, st, said) => { M.push([j, st, said]); if (st === 'ok') ok++; else bad++; };
       while (i < tokens.length && p < W.length) { const h = tokens[i], w = W[p];
         if (sim(h, w.n) >= OK) { mk(p, 'ok'); p++; i++; continue; }
         if (i + 1 < tokens.length && sim(h + tokens[i + 1], w.n) >= OK + .05) { mk(p, 'ok'); p++; i += 2; continue; }
@@ -4836,9 +4845,10 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
         if (k) { for (let j = 0; j < k; j++) mk(p + j, 'skip'); mk(p + k, 'ok'); p += k + 1; i++; continue; }
         if (i + 1 < tokens.length && sim(tokens[i + 1], w.n) >= OK) { M.push([p, 'extra', h]); bad += .5; i++; continue; }
         if (h.length <= 1) { i++; continue; }
+        if (!dry && !fin && i >= tokens.length - 1) break;
         mk(p, 'bad', h); p++; i++; }
-      if (dry) return ok - bad; const a0 = curA(); M.forEach(([j, st, said]) => { if (st === 'extra') S.A[S.W[j].k].extra.push(said); else mark(j, st, said); }); S.p = p; S.tent = 0; const a1 = curA(); for (let k = a0; k < (S.p >= W.length ? S.A.length : a1); k++) ayahDone(k); render(); if (S.p >= W.length) finish(); };
-    const tentative = text => { if (!S) return; const T = toks(text); let p = S.p, n = 0; for (const h of T) { if (p + n >= S.W.length) break; if (sim(h, S.W[p + n].n) >= OK) n++; } if (n !== S.tent) { S.tent = n; render(); } };
+      if (dry) return ok - bad; const a0 = curA(); M.forEach(([j, st, said]) => { if (st === 'extra') S.A[S.W[j].k].extra.push(said); else mark(j, st, said); }); S.p = p; S.tent = 0; const a1 = curA(); for (let k = a0; k < (S.p >= W.length ? S.A.length : a1); k++) ayahDone(k); render(); if (S.p >= W.length) finish(); return i; };
+    const tentative = text => { if (!S) return; const T = unfill(toks(text)); let p = S.p, n = 0; for (const h of T) { if (p + n >= S.W.length) break; if (sim(h, S.W[p + n].n) >= OK) n++; } if (n !== S.tent) { S.tent = n; render(); } };
     const bestAlt = alts => { if (alts.length < 2) return alts[0]; let b = alts[0], bs = -1e9; alts.forEach(t => { const s = feed(toks(t), true); if (s > bs) { bs = s; b = t; } }); return b; };
     const ayahDone = k => { const A = S.A[k]; if (!A || A.done) return; A.done = true; const ws = S.W.slice(A.st, A.en); const bad = ws.filter(w => w.st === 'bad'), sk = ws.filter(w => w.st === 'skip'), hi = ws.filter(w => w.st === 'hint');
       const L = []; bad.forEach(w => L.push(`<li class="r">قلت «${esc(w.said)}» والصحيح <b>${esc(w.raw)}</b></li>`)); sk.forEach(w => L.push(`<li class="y">فاتتك كلمة <b>${esc(w.raw)}</b></li>`)); A.extra.forEach(x => L.push(`<li class="y">زدت كلمة «${esc(x)}»</li>`)); if (hi.length) L.push(`<li class="m">استعنت بتلميح في ${ar(hi.length)} ${hi.length > 2 ? 'كلمات' : 'كلمة'}</li>`);
@@ -4850,12 +4860,13 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
     let recN = 0, recT = 0;
     const SRERR = { 'not-allowed': 'المايك أو التعرّف على الصوت مقفل. اسمح للموقع بالمايك من إعدادات المتصفح. على الآيفون: الإعدادات ← عام ← لوحة المفاتيح ← فعّل «الإملاء»، أو جرّب الوضع الدقيق.', 'service-not-allowed': 'التعرّف على الصوت مقفل في جهازك. على الآيفون: الإعدادات ← عام ← لوحة المفاتيح ← فعّل «الإملاء»، أو جرّب الوضع الدقيق.', 'audio-capture': 'ما لقيت مايك شغّال في جهازك.', network: 'الوضع السريع يحتاج إنترنت. تأكد من الاتصال أو جرّب الوضع الدقيق.', 'language-not-supported': 'جهازك ما يدعم التعرّف بالعربي في الوضع السريع، استخدم الوضع الدقيق.' };
     const liveStart = () => { if (!SRc) { status('متصفحك ما يدعم الوضع السريع، اختر الوضع الدقيق'); return false; } try { rec = new SRc(); } catch { return false; } rec.lang = 'ar-SA'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1; recN = 0;
-      const commit = T => { if (!S) return; if (T.length > recN) { feed(T.slice(recN)); recN = T.length; } };
+      let lastA = [];
+      const commit = (T0, fin) => { if (!S) return; const T = unfill(T0); if (T.length > recN) { recN += feed(T.slice(recN), false, fin) || 0; } };
       rec.onstart = () => status('أسمعك… اقرأ من حفظك');
-      rec.onresult = e => { let acc = '', fin = ''; for (let k = 0; k < e.results.length; k++) { const t = tq(e.results[k][0].transcript); if (!t) continue; acc = acc && t.startsWith(acc) ? t : (acc + ' ' + t).trim(); if (e.results[k].isFinal) fin = acc; } const F = fin ? fin.split(' ') : [], A = acc ? acc.split(' ') : [];
-        $('tmheard').textContent = 'سمعتك: ' + A.slice(-14).join(' '); commit(F); if (S && A.length - 1 > recN) { let k = recN; while (k < A.length - 1 && S && S.p < S.W.length && sim(A[k], S.W[S.p].n) >= .9) { feed([A[k]]); k++; } recN = k; } clearTimeout(recT); if (S && A.length > recN) { tentative(A.slice(recN).join(' ')); recT = setTimeout(() => commit(A), 650); } };
+      rec.onresult = e => { let acc = '', fin = ''; for (let k = 0; k < e.results.length; k++) { const t = tq(e.results[k][0].transcript); if (!t) continue; acc = acc && t.startsWith(acc) ? t : (acc + ' ' + t).trim(); if (e.results[k].isFinal) fin = acc; } const F = fin ? fin.split(' ') : [], A = acc ? acc.split(' ') : []; lastA = A;
+        $('tmheard').textContent = 'سمعتك: ' + A.slice(-14).join(' '); commit(F, true); const U = S ? unfill(A) : []; if (S && U.length - 1 > recN) { let k = recN; while (k < U.length - 1 && S && S.p < S.W.length && sim(U[k], S.W[S.p].n) >= .8) { feed([U[k]]); k++; } recN = k; } if (S && U.length > recN) { tentative(U.slice(recN).join(' ')); if (!recT) recT = setTimeout(() => { recT = 0; commit(lastA, false); }, 1300); } };
       rec.onerror = e => { if (e.error === 'no-speech' || e.error === 'aborted') return; const m = SRERR[e.error]; if (m) { status(m); if (e.error !== 'network') { stopAll(); } } else status('صار خطأ في المايك (' + e.error + ')، اضغط المايك مرة ثانية'); };
-      rec.onend = () => { clearTimeout(recT); recN = 0; if (S && S.on && SET.eng === 'live') { try { rec.start(); } catch { S.on = false; micUI(); status('وقف المايك، اضغطه وكمّل'); } } };
+      rec.onend = () => { clearTimeout(recT); recT = 0; try { commit(lastA, true); } catch {} lastA = []; recN = 0; if (S && S.on && SET.eng === 'live') { try { rec.start(); } catch { S.on = false; micUI(); status('وقف المايك، اضغطه وكمّل'); } } };
       try { rec.start(); } catch (err) { status('ما قدرت أشغّل المايك: ' + ((err && err.message) || '')); return false; } return true; };
     // --- on-device Quran model (Whisper fine-tuned on recitations), runs in a worker
     let WK = null, wkReady = false, wkLoading = null, wkQ = [], wkBusy = false, wkId = 0;
@@ -4870,7 +4881,7 @@ self.onmessage = async e => { const m = e.data;
     const wkLoad = () => { if (wkReady) return Promise.resolve(true); if (wkLoading) return wkLoading; wkLoading = new Promise(res => { try { WK = new Worker(URL.createObjectURL(new Blob([wkCode], { type: 'text/javascript' })), { type: 'module' }); } catch { res(false); return; } const files = {};
       WK.onmessage = e => { const m = e.data; if (m.t === 'prog') { const p = m.p; if (p.file && p.total) files[p.file] = [p.loaded || 0, p.total]; const v = Object.values(files); const ld = v.reduce((s, x) => s + x[0], 0), tt = v.reduce((s, x) => s + x[1], 0); if (tt > 1e6) { $('tmdl').hidden = false; $('tmdlb').style.width = Math.round(ld / tt * 100) + '%'; $('tmdlt').textContent = `نحمّل نموذج ترتيل: ${ar(Math.round(ld / 1048576))} من ${ar(Math.round(tt / 1048576))} ميقا (مرة وحدة بس)`; } }
         else if (m.t === 'ready') { wkReady = true; $('tmdl').hidden = true; store.set('sk-tmai', 1); res(true); } else if (m.t === 'fail') { $('tmdl').hidden = true; wkLoading = null; res(false); } else if (m.t === 'warn') { console.warn('[tasmee]', m.e); }
-        else if (m.t === 'txt') { wkBusy = false; if (m.e) console.warn('[tasmee]', m.e); if (S && m.text) { $('tmheard').textContent = 'سمعتك: ' + m.text; feed(toks(m.text)); } $('tmthink').hidden = true; wkNext(); } };
+        else if (m.t === 'txt') { wkBusy = false; if (m.e) console.warn('[tasmee]', m.e); if (S && m.text) { $('tmheard').textContent = 'سمعتك: ' + m.text; feed(unfill(toks(m.text)), false, true); } $('tmthink').hidden = true; wkNext(); } };
       WK.onerror = e => { console.warn('[tasmee] worker', e.message); $('tmdl').hidden = true; wkLoading = null; res(false); }; WK.postMessage({ t: 'load' }); }); return wkLoading; };
     const wkNext = () => { if (wkBusy || !wkQ.length || !wkReady) return; wkBusy = true; $('tmthink').hidden = false; const a = wkQ.shift(); WK.postMessage({ t: 'asr', id: ++wkId, a }, [a.buffer]); };
     let mic = null;
@@ -5236,7 +5247,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1795898172'; let pend = false;
+  const BUILD = '1795898994'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
