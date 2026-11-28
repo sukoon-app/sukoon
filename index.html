@@ -693,6 +693,21 @@ body.pgx [data-page]:not(.pcard):not([hidden]){animation:pgin .5s cubic-bezier(.
 .aform input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .alink{background:none;border:0;color:var(--gold);font:inherit;font-size:14px;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:4px}
 .alink.danger{color:#e57373}
+.aav{overflow:hidden}.aav img{width:100%;height:100%;object-fit:cover;display:block}
+.avedit{position:relative;display:block;margin:0 auto 8px;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.avedit .aav.big{width:96px;height:96px;font-size:38px;margin:0;transition:filter .2s}
+.avedit:hover .aav{filter:brightness(.85)}
+.avcam{position:absolute;bottom:2px;inset-inline-end:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--bg);box-shadow:0 0 0 3px var(--card,var(--bg))}.avcam svg{width:16px;height:16px}
+.avacts{display:flex;gap:14px;justify-content:center;margin-bottom:6px}
+.avprog{height:3px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px auto 0;max-width:180px}.avprog i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.pfbio{color:var(--ink)!important;font-size:15px!important;margin:6px 0 4px!important;line-height:1.7}
+.acstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.acstats div{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.acstats b{display:block;font-size:20px;color:var(--gold)}.acstats span{font-size:12px;color:var(--mute)}
+.acsec{margin-top:10px;border:1px solid var(--line);border-radius:16px;padding:4px 14px}
+.acsec summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.acsec summary::-webkit-details-marker{display:none}.acsec summary::after{content:"‹";transition:transform .25s;opacity:.6}.acsec[open] summary::after{transform:rotate(-90deg)}
+.acsec .aform{margin:0 0 14px}.aform textarea{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+.acsec.dz{border-color:rgba(229,115,115,.35)}.acsec.dz summary{color:#e57373}.dzin{display:grid;gap:10px;padding-bottom:14px}.dzb{background:#c0392b!important;border-color:#c0392b!important;color:#fff!important}
 .async{color:var(--mute);font-size:13px}
 .achoice{margin-top:14px;padding:14px;border-radius:16px;border:1px solid rgba(201,178,124,.5);display:grid;gap:10px}
 .achoice p{margin:0}
@@ -1002,6 +1017,8 @@ body[data-pg="posts"] [data-page]:not([data-page="posts"]){display:none!importan
 .twcomp{display:flex;gap:12px;align-items:flex-start}
 .twav{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;background:hsl(var(--h,160) 45% 38%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
 .twin{flex:1;min-width:0}
+.twav{overflow:hidden}.twav img{width:100%;height:100%;object-fit:cover;display:block}[data-prof]{cursor:pointer}.twn b[data-prof]:hover{text-decoration:underline}
+.twpf{text-align:center;padding:6px 0 10px;border-bottom:1px solid var(--line,rgba(255,255,255,.1))}.twpf .twav.big{width:88px;height:88px;font-size:34px;margin:0 auto 8px}.twpf b{font-size:20px;display:block}.twpf p{margin:6px 0 0;opacity:.85;line-height:1.7}.twpf .acstats{margin-top:12px}
 .twin textarea{width:100%;min-height:64px;max-height:320px;resize:none;border:0;background:transparent;color:inherit;font:inherit;font-size:18px;line-height:1.6;outline:none;padding:6px 0}
 .twin textarea::placeholder{opacity:.55}
 .twbar{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line,rgba(255,255,255,.1));padding-top:10px;margin-top:6px}
@@ -2367,12 +2384,15 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
   <button type="button" class="alink" id="askip">أكمل بدون حساب</button>
 </div>
 <div id="acin" hidden>
-  <div class="sbig"><span class="aav big" id="aav2"></span><b id="aname2"></b><p id="amail" dir="ltr"></p><small class="async" id="async"></small></div>
+  <div class="sbig"><button type="button" class="avedit" id="avbtn" aria-label="غيّر صورتك"><span class="aav big" id="aav2"></span><i class="avcam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button><input type="file" id="avfile" accept="image/*" hidden><div class="avacts"><button type="button" class="alink" id="avchg">تغيير الصورة</button><button type="button" class="alink danger" id="avrm" hidden>إزالة الصورة</button></div><b id="aname2"></b><p class="pfbio" id="pfbio0" hidden></p><p id="amail" dir="ltr"></p><small class="async" id="async"></small><div class="avprog" id="avprog" hidden><i></i></div></div>
+  <div class="acstats" id="acstats"></div>
+  <details class="acsec" open><summary>الملف الشخصي</summary><div class="aform"><label><span>الاسم اللي يطلع للناس</span><input id="pfname" maxlength="40" autocomplete="nickname"></label><label><span>نبذة عنك <small id="pfbc"></small></span><textarea id="pfbio" maxlength="160" rows="2" placeholder="مثلاً: طالب علم، أحب القرآن والذكر"></textarea></label><button type="button" class="dl" id="pfsave">حفظ الملف الشخصي</button><p class="status" id="pfst" aria-live="polite"></p></div></details>
+  <details class="acsec"><summary>كلمة المرور</summary><div class="aform"><label><span>كلمة مرور جديدة</span><input type="password" id="pwn" autocomplete="new-password" dir="ltr" minlength="6" placeholder="٦ أحرف أو أكثر"></label><label><span>أعد كتابتها</span><input type="password" id="pwc" autocomplete="new-password" dir="ltr" minlength="6"></label><button type="button" class="dl" id="pwsave">تغيير كلمة المرور</button><p class="status" id="pwst" aria-live="polite"></p></div></details>
   <div class="sbk" style="margin-top:12px"><button type="button" class="dl" id="asyncnow">مزامنة الآن</button><button type="button" class="dl ghost" id="aout">تسجيل خروج</button></div>
   <div id="achoice" hidden class="achoice"><p>لقينا تقدّم محفوظ في حسابك. وش تبي تسوي؟</p><button type="button" class="dl" id="apull">استرجاع تقدّمي من الحساب</button><button type="button" class="dl ghost" id="apush">استبداله بتقدّم هذا الجهاز</button></div>
   <p class="status" id="ast2" aria-live="polite"></p>
   <p class="snote">التقدّم يتزامن تلقائياً كل ما تغيّر شي: الختمة، علامات المصحف، المسبحة، الأذكار، أذكارك الخاصة، التذكيرات والإعدادات.</p>
-  <button type="button" class="alink danger" id="adel">حذف بياناتي المحفوظة في الحساب</button>
+  <details class="acsec dz"><summary>حذف البيانات والحساب</summary><div class="dzin"><p class="snote">«حذف بياناتي» يمسح التقدّم المحفوظ أونلاين بس ويبقى حسابك. «حذف الحساب نهائياً» يمسح حسابك ومنشوراتك في «أثر» وصورتك ومقاطعك، وما يرجع.</p><button type="button" class="alink danger" id="adel">حذف بياناتي المحفوظة في الحساب</button><button type="button" class="dl dzb" id="adelacc">حذف الحساب نهائياً</button><p class="status" id="dzst" aria-live="polite"></p></div></details>
 </div>
 </div><div class="spn" data-spn="look" hidden><button type="button" class="spback" data-spback>‹ الإعدادات</button><h4>المظهر</h4><div class="srow"><b>لون الموقع</b>
       <div class="skins" id="skins">
@@ -4551,7 +4571,7 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
   function acUI() { const ini = AU ? (AU.name || '?').trim().charAt(0).toUpperCase() : '؟';
     $('aav').textContent = ini; $('aname').textContent = AU ? AU.name : 'سجّل دخولك'; $('asub').textContent = AU ? `${showId(AU.email)} · ${fmtAgo(AU.last)}` : 'احفظ تقدمك وزامنه بين أجهزتك (اختياري)';
     $('acout').hidden = !!AU; $('acin').hidden = !AU; $('actitle').textContent = AU ? 'حسابي' : 'الحساب';
-    if (AU) { $('aav2').textContent = ini; $('aname2').textContent = AU.name; $('amail').textContent = showId(AU.email); $('async').textContent = fmtAgo(AU.last); } }
+    if (AU) { $('aav2').textContent = ini; $('aname2').textContent = AU.name; $('amail').textContent = showId(AU.email); $('async').textContent = fmtAgo(AU.last); setTimeout(() => { try { pfMine(); } catch {} }, 0); } }
   let amode = 'up';
   const PHD = '@phone.sukoon.app';
   const showId = e => e && e.endsWith(PHD) ? '+' + e.slice(1, -PHD.length) : e;
@@ -4581,6 +4601,43 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
   acUI();
   if (SBON && AU) { (async () => { try { const row = await pull(); if (row && AU.last && Date.parse(row.updated_at) > AU.last + 5000) applyRemote(row); } catch {} })(); }
   window.skSB = { SB, SBON, sbf, fresh, get AU() { return AU; } };
+
+  // ---------- الملف الشخصي: صورة، اسم، نبذة، إحصائيات، كلمة المرور، حذف الحساب ----------
+  const PF = { map: new Map(), mine: null, uid: null };
+  const avURL = p => p ? `${SB.url}/storage/v1/object/public/posts/${p}` : '';
+  const avFill = (el, name, path) => { if (!el) return; const u = avURL(path); el.innerHTML = u ? `<img src="${esc(u)}" alt="">` : esc((String(name || '؟').trim()[0] || '؟').toUpperCase()); };
+  const pfLoad = async ids => { ids = [...new Set((ids || []).filter(x => x && !PF.map.has(x)))]; if (!ids.length || !SBON) return; try { const r = await sbf(`/rest/v1/profiles?select=user_id,username,avatar,bio&user_id=in.(${ids.join(',')})`, { auth: !!AU }); ids.forEach(id => PF.map.set(id, null)); (r || []).forEach(x => PF.map.set(x.user_id, x)); } catch {} };
+  const pfCount = () => { const n = $('pfbio').value.length; $('pfbc').textContent = n ? `(${ar(n)} من ١٦٠)` : ''; };
+  const acUI2 = () => { if (!AU) return; const M = PF.mine || {}; avFill($('aav'), AU.name, M.avatar); avFill($('aav2'), AU.name, M.avatar); $('avrm').hidden = !M.avatar; const b = $('pfbio0'); b.hidden = !M.bio; b.textContent = M.bio || ''; if (document.activeElement !== $('pfname')) $('pfname').value = M.username || AU.name; if (document.activeElement !== $('pfbio')) $('pfbio').value = M.bio || ''; pfCount(); };
+  const pfMine = async force => { if (!AU || !SBON) { PF.mine = null; return; } if (PF.uid === AU.id && PF.mine && !force) { acUI2(); return; } PF.uid = AU.id; const blank = { user_id: AU.id, username: AU.name, avatar: null, bio: null, _new: 1 };
+    try { await fresh(); const r = await sbf(`/rest/v1/profiles?user_id=eq.${AU.id}&select=*`); PF.mine = (r && r[0]) || blank; } catch { PF.mine = blank; } PF.map.set(AU.id, PF.mine._new ? null : PF.mine); acUI2(); window.dispatchEvent(new Event('sk-profile')); };
+  const pfUpsert = async patch => { await fresh(); const body = Object.assign({ user_id: AU.id, username: (PF.mine && PF.mine.username) || AU.name }, patch, { updated_at: new Date().toISOString() });
+    const r = await sbf('/rest/v1/profiles?on_conflict=user_id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=representation' }, body }); PF.mine = (r && r[0]) || Object.assign({}, PF.mine, body); delete PF.mine._new; PF.map.set(AU.id, PF.mine); acUI2(); window.dispatchEvent(new Event('sk-profile')); };
+  const acStats = async () => { if (!AU) return; const w = $('acstats'); const tm = window.tmStats ? window.tmStats() : null; let st = null; try { await fresh(); st = await sbf('/rest/v1/rpc/profile_stats', { method: 'POST', body: { uid: AU.id } }); } catch {}
+    const j = st && st.joined ? new Date(st.joined) : null; const C = [[st ? ar(st.posts) : '–', 'منشور في أثر'], [st ? ar(st.likes) : '–', 'إعجاب وصلك'], [tm ? ar(tm.streak) : '٠', 'أيام تسميع متتالية'], [j ? j.toLocaleDateString('ar-SA-u-nu-arab-ca-gregory', { month: 'short', year: 'numeric' }) : '–', 'عضو من']];
+    w.innerHTML = C.map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join(''); };
+  document.addEventListener('click', e => { if (e.target.closest('[data-sp="acct"]')) setTimeout(() => { pfMine(); acStats(); }, 30); });
+  const sqImg = f => new Promise((res, rej) => { const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { const S2 = Math.min(im.naturalWidth, im.naturalHeight), N = Math.min(512, S2), c = document.createElement('canvas'); c.width = c.height = N; c.getContext('2d').drawImage(im, (im.naturalWidth - S2) / 2, (im.naturalHeight - S2) / 2, S2, S2, 0, 0, N, N); URL.revokeObjectURL(u); c.toBlob(b => b ? res(b) : rej(), 'image/jpeg', .88); }; im.onerror = () => { URL.revokeObjectURL(u); rej(); }; im.src = u; });
+  const upAv = (blob, onp) => new Promise((res, rej) => { const path = `${AU.id}/avatar-${Date.now().toString(36)}.jpg`; const x = new XMLHttpRequest(); x.open('POST', `${SB.url}/storage/v1/object/posts/${path}`); x.setRequestHeader('apikey', SB.key); x.setRequestHeader('Authorization', 'Bearer ' + AU.at); x.setRequestHeader('Content-Type', 'image/jpeg'); x.setRequestHeader('cache-control', '31536000'); x.upload.onprogress = e => { if (e.lengthComputable && onp) onp(e.loaded / e.total); }; x.onload = () => x.status < 300 ? res(path) : rej(new Error('upload ' + x.status)); x.onerror = () => rej(new Error('network')); x.send(blob); });
+  const avPick = () => { if (AU) $('avfile').click(); }; $('avbtn').addEventListener('click', avPick); $('avchg').addEventListener('click', avPick);
+  $('avfile').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f || !AU) return; const pr = $('avprog');
+    try { if (!PF.mine) await pfMine(); const blob = await sqImg(f); const tmp = URL.createObjectURL(blob); $('aav2').innerHTML = `<img src="${tmp}" alt="">`; pr.hidden = false; await fresh(); const path = await upAv(blob, p => { pr.firstChild.style.width = Math.round(p * 100) + '%'; }); const old = PF.mine && PF.mine.avatar; await pfUpsert({ avatar: path }); URL.revokeObjectURL(tmp); if (old && old !== path) sbf(`/storage/v1/object/posts/${old}`, { method: 'DELETE' }).catch(() => {}); toast('تحدّثت صورتك'); }
+    catch { toast('ما قدرنا نرفع الصورة، جرّب صورة ثانية'); acUI2(); } pr.hidden = true; pr.firstChild.style.width = '0'; });
+  $('avrm').addEventListener('click', async () => { const old = PF.mine && PF.mine.avatar; if (!old) return; try { await pfUpsert({ avatar: null }); sbf(`/storage/v1/object/posts/${old}`, { method: 'DELETE' }).catch(() => {}); toast('انشالت الصورة'); } catch { toast('ما انشالت الصورة'); } });
+  $('pfbio').addEventListener('input', pfCount);
+  $('pfsave').addEventListener('click', async () => { const nm = $('pfname').value.trim().slice(0, 40), bio = $('pfbio').value.trim().slice(0, 160), st = $('pfst'); if (nm.length < 2) { st.textContent = 'الاسم لازم يكون حرفين أو أكثر'; return; } st.textContent = 'نحفظ…';
+    try { await fresh(); if (nm !== AU.name) { await sbf('/auth/v1/user', { method: 'PUT', body: { data: { username: nm } } }); try { await sbf(`/rest/v1/posts?user_id=eq.${AU.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: { username: nm } }); } catch {} auSave(Object.assign({}, AU, { name: nm })); } await pfUpsert({ username: nm, bio: bio || null }); st.textContent = 'انحفظ ملفك الشخصي'; }
+    catch (err) { st.textContent = AERR(err.message); } });
+  $('pwsave').addEventListener('click', async () => { const a = $('pwn').value, b = $('pwc').value, st = $('pwst'); if (a.length < 6) { st.textContent = 'كلمة المرور لازم تكون ٦ أحرف أو أكثر'; return; } if (a !== b) { st.textContent = 'الكلمتين مو متطابقتين'; return; } st.textContent = 'نغيّرها…';
+    try { await fresh(); await sbf('/auth/v1/user', { method: 'PUT', body: { password: a } }); $('pwn').value = ''; $('pwc').value = ''; st.textContent = 'تغيّرت كلمة المرور'; }
+    catch (err) { st.textContent = /same|different/i.test(err.message) ? 'هذي نفس كلمة المرور الحالية، اختر وحدة جديدة' : /reauth|nonce|recent/i.test(err.message) ? 'لأمان حسابك: سجّل خروج وادخل من جديد، وبعدها غيّرها' : AERR(err.message); } });
+  $('adelacc').addEventListener('click', async e => { const b = e.currentTarget, st = $('dzst'); if (!AU) return; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'متأكد؟ اضغط مرة ثانية، الحذف ما يرجع'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'حذف الحساب نهائياً'; }, 6000); return; }
+    b.disabled = true; st.textContent = 'نحذف حسابك…';
+    try { await fresh(); for (const bk of ['posts', 'reels']) { try { const L = await sbf(`/storage/v1/object/list/${bk}`, { method: 'POST', body: { prefix: AU.id, limit: 1000 } }); const P = (L || []).filter(x => x.name && x.id).map(x => `${AU.id}/${x.name}`); if (P.length) await sbf(`/storage/v1/object/${bk}`, { method: 'DELETE', body: { prefixes: P } }); } catch {} }
+      await sbf('/rest/v1/rpc/delete_me', { method: 'POST', body: {} }); PF.mine = null; PF.uid = null; auSave(null); st.textContent = ''; toast('انحذف حسابك'); }
+    catch (err) { st.textContent = 'ما قدرنا نحذف الحساب: ' + AERR(err.message); } b.disabled = false; delete b.dataset.sure; b.textContent = 'حذف الحساب نهائياً'; });
+  window.skProf = { load: pfLoad, get: id => PF.map.get(id) || null, url: avURL, mine: () => PF.mine, refresh: () => pfMine(true) };
+  if (AU) setTimeout(() => pfMine(), 1500);
   }
 
   // ===================== favorites =====================
@@ -4638,16 +4695,18 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
     const T = { tab: 'new', list: [], liked: new Set(), myRt: new Set(), off: 0, end: false, busy: false, img: null, admin: false, off_: false, loaded: false };
     const PAGE = 20;
     const hue = s => { let h = 0; for (const c of String(s || '')) h = (h * 31 + c.codePointAt(0)) % 360; return h; };
-    const av = n => `<span class="twav" style="--h:${hue(n)}" aria-hidden="true">${esc((String(n || '؟').trim()[0] || '؟').toUpperCase())}</span>`;
+    const PRF = id => (window.skProf && id) ? window.skProf.get(id) : null;
+    const nm = p => { const P = PRF(p.user_id); return (P && P.username) || p.username || 'مستخدم'; };
+    const av = (n, uid) => { const P = PRF(uid); const u = P && P.avatar ? window.skProf.url(P.avatar) : ''; return `<span class="twav"${uid ? ` data-prof="${uid}" role="button" tabindex="0" aria-label="ملف ${esc(n)}"` : ' aria-hidden="true"'} style="--h:${hue(n)}">${u ? `<img src="${esc(u)}" alt="" loading="lazy">` : esc((String(n || '؟').trim()[0] || '؟').toUpperCase())}</span>`; };
     const ago = ts => { const s = Math.max(0, (Date.now() - Date.parse(ts)) / 1000); if (s < 60) return 'الآن'; if (s < 3600) return `${ar(Math.floor(s / 60))} د`; if (s < 86400) return `${ar(Math.floor(s / 3600))} س`; if (s < 7 * 86400) return `${ar(Math.floor(s / 86400))} ي`; try { return new Date(ts).toLocaleDateString('ar-SA-u-nu-arab-ca-gregory', { day: 'numeric', month: 'short' }); } catch { return ts.slice(0, 10); } };
     const num = n => n ? (n >= 1000 ? ar((n / 1000).toFixed(n >= 10000 ? 0 : 1)) + 'ألف' : ar(n)) : '';
     const fmt = t => esc(t || '').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener nofollow ugc">$1</a>').replace(/(^|\s)#([\p{L}\p{N}_]{1,40})/gu, '$1<span class="twtag">#$2</span>');
     const mine = p => AUg() && p.user_id === AUg().id;
     // pure repost → show original; quote → show both
     const view = p => (p.repost_of && !p.body && p.orig) ? { by: p, p: p.orig } : { by: null, p };
-    const inner = (p, small) => `<div class="twn">${small ? av(p.username) : ''}<b>${esc(p.username || 'مستخدم')}</b><span class="twh">· ${ago(p.created_at)}</span>${p.edited_at ? '<span class="twed">· معدّلة</span>' : ''}</div>${p.body ? `<div class="twt">${fmt(p.body)}</div>` : ''}${p.image ? `<button type="button" class="twim" data-lb="${esc(IMG(p.image))}" aria-label="كبّر الصورة"><img src="${esc(IMG(p.image))}" alt="" loading="lazy"></button>` : ''}`;
+    const inner = (p, small) => `<div class="twn">${small ? av(nm(p), p.user_id) : ''}<b data-prof="${p.user_id}">${esc(nm(p))}</b><span class="twh">· ${ago(p.created_at)}</span>${p.edited_at ? '<span class="twed">· معدّلة</span>' : ''}</div>${p.body ? `<div class="twt">${fmt(p.body)}</div>` : ''}${p.image ? `<button type="button" class="twim" data-lb="${esc(IMG(p.image))}" aria-label="كبّر الصورة"><img src="${esc(IMG(p.image))}" alt="" loading="lazy"></button>` : ''}`;
     const card = (p0, i) => { const { by, p } = view(p0); const q = p.repost_of && p.body && p.orig ? p.orig : null; const lk = T.liked.has(p.id), rt = T.myRt.has(p.id);
-      return `<article class="twcard" data-id="${p.id}" data-row="${p0.id}" style="--d:${Math.min(i, 8) * 45}ms">${''}<div style="display:contents">${av(p.username)}<div class="twm">${by ? `<div class="twrt">${IC.rt}<span>${mine(by) ? 'أنت أعدت نشرها' : 'أعاد نشرها ' + esc(by.username)}</span></div>` : ''}<div class="twn"><b>${esc(p.username || 'مستخدم')}</b><span class="twh">· ${ago(p.created_at)}</span>${p.edited_at ? '<span class="twed">· معدّلة</span>' : ''}<button type="button" class="twdots" data-menu aria-label="خيارات">${IC.dots}</button></div>${p.body ? `<div class="twt">${fmt(p.body)}</div>` : ''}${p.image ? `<button type="button" class="twim" data-lb="${esc(IMG(p.image))}" aria-label="كبّر الصورة"><img src="${esc(IMG(p.image))}" alt="" loading="lazy"></button>` : ''}${q ? `<div class="twq">${inner(q)}</div>` : ''}
+      return `<article class="twcard" data-id="${p.id}" data-row="${p0.id}" style="--d:${Math.min(i, 8) * 45}ms">${''}<div style="display:contents">${av(nm(p), p.user_id)}<div class="twm">${by ? `<div class="twrt">${IC.rt}<span>${mine(by) ? 'أنت أعدت نشرها' : 'أعاد نشرها ' + esc(nm(by))}</span></div>` : ''}<div class="twn"><b data-prof="${p.user_id}">${esc(nm(p))}</b><span class="twh">· ${ago(p.created_at)}</span>${p.edited_at ? '<span class="twed">· معدّلة</span>' : ''}<button type="button" class="twdots" data-menu aria-label="خيارات">${IC.dots}</button></div>${p.body ? `<div class="twt">${fmt(p.body)}</div>` : ''}${p.image ? `<button type="button" class="twim" data-lb="${esc(IMG(p.image))}" aria-label="كبّر الصورة"><img src="${esc(IMG(p.image))}" alt="" loading="lazy"></button>` : ''}${q ? `<div class="twq">${inner(q)}</div>` : ''}
         <div class="twa"><button type="button" data-act="rt" class="${rt ? 'on' : ''}" aria-label="إعادة نشر">${IC.rt}<span>${num(p.reposts)}</span></button><button type="button" data-act="qt" aria-label="اقتباس">${IC.qt}</button><button type="button" data-act="like" class="${lk ? 'on' : ''}" aria-label="إعجاب" aria-pressed="${lk}">${IC.like}<span>${num(p.likes)}</span></button><button type="button" data-act="share" aria-label="مشاركة">${IC.share}</button></div></div></div></article>`; };
     const skel = () => Array.from({ length: 3 }, () => '<div class="twsk"><i class="a"></i><div><i style="height:14px;width:40%"></i><i style="height:14px"></i><i style="height:14px;width:70%"></i></div></div>').join('');
     const byId = id => { for (const x of T.list) { if (x.id === id) return x; if (x.orig && x.orig.id === id) return x.orig; } return null; };
@@ -4659,12 +4718,12 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
     const marks = async L => { if (!AUg() || !L.length) return; const ids = [...new Set(L.map(x => view(x).p.id))]; try { const [a, b] = await Promise.all([sbf(`/rest/v1/post_likes?select=post_id&post_id=in.(${ids.join(',')})`), sbf(`/rest/v1/posts?select=repost_of&user_id=eq.${AUg().id}&body=is.null&repost_of=in.(${ids.join(',')})`)]); (a || []).forEach(x => T.liked.add(x.post_id)); (b || []).forEach(x => T.myRt.add(x.repost_of)); } catch {} };
     const render = () => { const f = $('twfeed'); if (!T.list.length) { f.innerHTML = T.tab === 'mine' && !AUg() ? '<div class="twempty"><b>سجّل دخولك</b>عشان تشوف آثارك</div>' : `<div class="twempty"><b>${T.tab === 'mine' ? 'ما نشرت شي للحين' : 'كن أول من يترك أثر'}</b>${T.tab === 'mine' ? 'اكتب أول أثر لك من فوق' : 'اكتب آية أو ذكر أو فائدة، وخلها صدقة جارية لك'}</div>`; } else f.innerHTML = T.list.map(card).join(''); $('twmore').hidden = T.end || !T.list.length; };
     const load = async (reset) => { if (T.busy) return; if (!SBON) { $('twfeed').innerHTML = '<div class="twempty"><b>«أثر» قيد التفعيل</b></div>'; return; } T.busy = true; if (reset) { T.off = 0; T.end = false; T.list = []; $('twfeed').innerHTML = skel(); }
-      try { const L = await fetchPage(); await marks(L); T.list = reset ? L : T.list.concat(L); T.off += L.length; T.end = L.length < PAGE; render(); T.loaded = true; }
+      try { const L = await fetchPage(); await Promise.all([marks(L), window.skProf ? window.skProf.load(L.flatMap(x => [x.user_id, x.orig && x.orig.user_id])) : 0]); T.list = reset ? L : T.list.concat(L); T.off += L.length; T.end = L.length < PAGE; render(); T.loaded = true; }
       catch (e) { $('twfeed').innerHTML = `<div class="twempty"><b>ما قدرنا نجيب المنشورات</b>${/fetch|network|load/i.test(e.message) ? 'تأكد من الإنترنت' : 'جرّب بعد شوي'}</div>`; }
       T.busy = false; };
     // ---------- composer ----------
     const box = () => { const b = $('twbox'); const U = AUg(); if (!U) { b.innerHTML = `<div class="twlogin"><b>اترك أثرك في سدرة</b><p>سوّ حساب مجاني بإيميلك عشان تنشر وتعجب وتعيد النشر وتعدّل آثارك.</p><button type="button" class="dl" data-twlogin>سجّل دخول أو سوّ حساب</button></div>`; return; }
-      b.innerHTML = `<div class="twcomp">${av(U.name)}<div class="twin"><textarea id="twtx" maxlength="500" rows="2" placeholder="وش الأثر الطيب اللي تبي تتركه؟" aria-label="نص المنشور"></textarea><div id="twpv"></div><div class="twbar"><input type="file" id="twfile" accept="image/jpeg,image/png,image/webp,image/heic,image/*" hidden><button type="button" class="twib" id="twpick" aria-label="أضف صورة">${IC.img}</button><span class="twcnt" id="twcnt"></span><button type="button" class="dl twgo" id="twgo" disabled>انشر</button></div><div class="twprog" id="twprog" hidden><i></i></div></div></div>`;
+      b.innerHTML = `<div class="twcomp">${av(U.name, U.id)}<div class="twin"><textarea id="twtx" maxlength="500" rows="2" placeholder="وش الأثر الطيب اللي تبي تتركه؟" aria-label="نص المنشور"></textarea><div id="twpv"></div><div class="twbar"><input type="file" id="twfile" accept="image/jpeg,image/png,image/webp,image/heic,image/*" hidden><button type="button" class="twib" id="twpick" aria-label="أضف صورة">${IC.img}</button><span class="twcnt" id="twcnt"></span><button type="button" class="dl twgo" id="twgo" disabled>انشر</button></div><div class="twprog" id="twprog" hidden><i></i></div></div></div>`;
       const tx = $('twtx'); const upd = () => { tx.style.height = 'auto'; tx.style.height = Math.min(320, tx.scrollHeight) + 'px'; const n = tx.value.length, left = 500 - n; const c = $('twcnt'); c.textContent = n > 400 ? ar(left) : ''; c.className = 'twcnt' + (left < 20 ? ' r' : left < 100 ? ' w' : ''); $('twgo').disabled = !(tx.value.trim() || T.img); try { store.set('sk-twdraft', tx.value); } catch {} };
       tx.value = store.get('sk-twdraft', '') || ''; tx.addEventListener('input', upd); upd();
       tx.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); $('twgo').click(); } });
@@ -4689,11 +4748,11 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
       try { await fresh(); const r = await sbf('/rest/v1/rpc/post_like', { method: 'POST', body: { pid: id } }); if (r) { r.liked ? T.liked.add(id) : T.liked.delete(id); patchCounts(id, 'likes', r.likes); } } catch { toast('ما انحفظ الإعجاب'); } };
     const repost = async id => { if (needLogin()) return; const on = !T.myRt.has(id); document.querySelectorAll(`.twcard[data-id="${id}"] [data-act=rt]`).forEach(b => { b.classList.toggle('on', on); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); });
       try { await fresh(); const r = await sbf('/rest/v1/rpc/post_repost', { method: 'POST', body: { pid: id, uname: AUg().name } }); r.reposted ? T.myRt.add(id) : T.myRt.delete(id); patchCounts(id, 'reposts', r.reposts); toast(r.reposted ? 'أعدت نشره' : 'ألغيت إعادة النشر'); if (T.tab !== 'top') setTimeout(() => load(true), 600); } catch { toast('ما صارت إعادة النشر'); } };
-    const share = async id => { const p = byId(id); if (!p) return; const t = `${p.body ? p.body + '\n\n' : ''}— ${p.username} في «سدرة»`; const url = SITE.replace(/#.*$/, '') + '#/posts'; try { if (navigator.share) { await navigator.share({ text: t, url }); return; } } catch { return; } try { await navigator.clipboard.writeText(t + '\n' + url); toast('تم النسخ'); } catch {} };
+    const share = async id => { const p = byId(id); if (!p) return; const t = `${p.body ? p.body + '\n\n' : ''}— ${nm(p)} في «سدرة»`; const url = SITE.replace(/#.*$/, '') + '#/posts'; try { if (navigator.share) { await navigator.share({ text: t, url }); return; } } catch { return; } try { await navigator.clipboard.writeText(t + '\n' + url); toast('تم النسخ'); } catch {} };
     // ---------- modal (edit / quote) ----------
     let MD = null; const closeM = () => { $('twmod').hidden = true; document.body.style.overflow = ''; if (MD && MD.img && MD.img.url) URL.revokeObjectURL(MD.img.url); MD = null; };
     const openM = (kind, p) => { MD = { kind, p, img: null, keep: kind === 'edit' && p.image ? p.image : null }; $('twmt').textContent = kind === 'edit' ? 'تعديل المنشور' : 'اقتباس'; $('twmsave').textContent = kind === 'edit' ? 'حفظ' : 'انشر';
-      $('twmb').innerHTML = `<div class="twcomp">${av(AUg().name)}<div class="twin"><textarea id="twmtx" maxlength="500" rows="3" placeholder="${kind === 'edit' ? '' : 'أضف تعليقك…'}"></textarea><div id="twmpv"></div>${kind === 'edit' ? `<div class="twbar"><input type="file" id="twmf" accept="image/*" hidden><button type="button" class="twib" id="twmpick" aria-label="غيّر الصورة">${IC.img}</button><span class="twcnt" id="twmcnt"></span></div>` : `<div class="twq">${inner(p)}</div>`}</div></div>`;
+      $('twmsave').hidden = false; $('twmb').innerHTML = `<div class="twcomp">${av(AUg().name, AUg().id)}<div class="twin"><textarea id="twmtx" maxlength="500" rows="3" placeholder="${kind === 'edit' ? '' : 'أضف تعليقك…'}"></textarea><div id="twmpv"></div>${kind === 'edit' ? `<div class="twbar"><input type="file" id="twmf" accept="image/*" hidden><button type="button" class="twib" id="twmpick" aria-label="غيّر الصورة">${IC.img}</button><span class="twcnt" id="twmcnt"></span></div>` : `<div class="twq">${inner(p)}</div>`}</div></div>`;
       const tx = $('twmtx'); tx.value = kind === 'edit' ? (p.body || '') : ''; const pv = () => { const w = $('twmpv'); const src = MD.img ? MD.img.url : MD.keep ? IMG(MD.keep) : ''; w.innerHTML = src ? `<div class="twprev"><img src="${esc(src)}" alt=""><button type="button" aria-label="شيل الصورة">✕</button></div>` : ''; const x = w.querySelector('button'); if (x) x.addEventListener('click', () => { MD.img = null; MD.keep = null; pv(); }); };
       if (kind === 'edit') { pv(); $('twmpick').addEventListener('click', () => $('twmf').click()); $('twmf').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { MD.img = await shrink(f); MD.keep = null; pv(); } catch { toast('ما قدرت أقرأ الصورة'); } }); }
       $('twmod').hidden = false; document.body.style.overflow = 'hidden'; setTimeout(() => { tx.focus(); tx.setSelectionRange(tx.value.length, tx.value.length); }, 50); };
@@ -4713,8 +4772,17 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
       document.body.appendChild(m); const r = btn.getBoundingClientRect(); const w = m.offsetWidth; m.style.top = (r.bottom + scrollY + 4) + 'px'; m.style.left = Math.max(8, Math.min(innerWidth - w - 8, (document.dir === 'rtl' || document.documentElement.dir === 'rtl' ? r.left : r.right - w))) + 'px'; MN = m; };
     document.addEventListener('click', e => { if (MN && !MN.contains(e.target) && !e.target.closest('[data-menu]')) closeMenu(); });
     // ---------- feed events (shared by page + settings) ----------
+    const openProf = async uid => { closeMenu(); MD = null; $('twmt').textContent = 'الملف الشخصي'; $('twmsave').hidden = true; const P0 = PRF(uid), any = T.list.concat(SP).map(x => x.user_id === uid ? x : (x.orig && x.orig.user_id === uid ? x.orig : null)).find(Boolean); const name = (P0 && P0.username) || (any && any.username) || 'مستخدم';
+      $('twmb').innerHTML = `<div class="twpf"><span class="twav big" style="--h:${hue(name)}">${P0 && P0.avatar ? `<img src="${esc(window.skProf.url(P0.avatar))}" alt="">` : esc(name.trim()[0] || '؟')}</span><b>${esc(name)}</b>${P0 && P0.bio ? `<p>${esc(P0.bio)}</p>` : ''}<div class="acstats" id="twpst"></div></div><div class="twfeed" id="twpl">${skel()}</div>`;
+      $('twmod').hidden = false; document.body.style.overflow = 'hidden'; $('twpl').addEventListener('click', onFeed);
+      try { const [st, L] = await Promise.all([sbf('/rest/v1/rpc/profile_stats', { method: 'POST', body: { uid }, auth: !!AUg() }).catch(() => null), sbf(`/rest/v1/posts?${SEL}&user_id=eq.${uid}&order=created_at.desc&limit=30`, { auth: !!AUg() })]);
+        if (st) { const j = st.joined ? new Date(st.joined) : null; $('twpst').innerHTML = [[ar(st.posts), 'منشور'], [ar(st.likes), 'إعجاب'], [j ? j.toLocaleDateString('ar-SA-u-nu-arab-ca-gregory', { month: 'short', year: 'numeric' }) : '–', 'عضو من']].map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join(''); }
+        if (window.skProf) await window.skProf.load((L || []).flatMap(x => [x.user_id, x.orig && x.orig.user_id])); await marks(L || []); PV = L || []; $('twpl').innerHTML = PV.length ? PV.map(card).join('') : '<div class="twempty">ما نشر شي للحين</div>'; }
+      catch { $('twpl').innerHTML = '<div class="twempty">ما قدرنا نجيب منشوراته</div>'; } };
+    let PV = [];
     const onFeed = e => { const lb = e.target.closest('[data-lb]'); if (lb) { $('twlbi').src = lb.dataset.lb; $('twlb').hidden = false; return; }
-      const c = e.target.closest('.twcard'); if (!c) return; const id = c.dataset.id, p = byId(id) || (SP.find(x => x.id === id)); if (!p) return;
+      const pf = e.target.closest('[data-prof]'); if (pf && pf.dataset.prof) { openProf(pf.dataset.prof); return; }
+      const c = e.target.closest('.twcard'); if (!c) return; const id = c.dataset.id, p = byId(id) || SP.find(x => x.id === id) || PV.find(x => x.id === id) || (PV.map(x => x.orig).find(x => x && x.id === id)); if (!p) return;
       if (e.target.closest('[data-menu]')) { e.stopPropagation(); menu(e.target.closest('[data-menu]'), p); return; }
       const a = e.target.closest('[data-act]'); if (!a) return; const k = a.dataset.act;
       if (k === 'like') like(id, a); else if (k === 'rt') repost(id); else if (k === 'qt') { if (!needLogin()) openM('quote', p); } else if (k === 'share') share(id); };
@@ -4737,6 +4805,7 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
     const admin = async () => { if (!AUg()) return; try { await fresh(); T.admin = !!(await sbf('/rest/v1/rpc/is_reel_admin', { method: 'POST', body: {} })); } catch {} };
     let lastU = null; const init = () => { const uid = AUg() ? AUg().id : null; box(); if (!T.loaded || uid !== lastU) { lastU = uid; admin(); load(true); } };
     (window.skPageInit = window.skPageInit || {}).posts = init;
+    window.addEventListener('sk-profile', () => { if (document.body.dataset.pg === 'posts') { box(); if (T.list.length) render(); } });
     setInterval(() => { if (document.body.dataset.pg === 'posts' && !document.hidden && T.tab === 'new' && T.list.length && !T.busy) { sbf(`/rest/v1/posts?select=id&order=created_at.desc&limit=1`, { auth: !!AUg() }).then(r => { if (r && r[0] && r[0].id !== T.list[0].id && !document.querySelector('.twnew')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'twnew'; b.textContent = '↑ منشورات جديدة'; b.onclick = () => { b.remove(); load(true); scrollTo({ top: $('posts').offsetTop - 10, behavior: 'smooth' }); }; $('twfeed').before(b); } }).catch(() => {}); } }, 45000);
   }
 
@@ -5247,7 +5316,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1795898994'; let pend = false;
+  const BUILD = '1795903034'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
