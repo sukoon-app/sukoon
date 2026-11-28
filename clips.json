@@ -1,5 +1,65 @@
 [
  {
+  "id": "baqarah-286",
+  "title": "ربنا لا تؤاخذنا إن نسينا أو أخطأنا",
+  "file": "videos/baqarah-286.mp4",
+  "poster": "videos/baqarah-286.jpg",
+  "ratio": "9/16",
+  "date": "2026-11-28",
+  "topic": "الدعاء",
+  "surah": "سورة البقرة",
+  "ayah": [
+   2,
+   286
+  ]
+ },
+ {
+  "id": "masjid-night",
+  "title": "سكينة المساجد ليلاً",
+  "file": "videos/masjid-night.mp4",
+  "poster": "videos/masjid-night.jpg",
+  "ratio": "9/16",
+  "date": "2026-11-28",
+  "topic": "الحرمين والمساجد"
+ },
+ {
+  "id": "ghafla",
+  "title": "استيقظ من غفلتك",
+  "file": "videos/ghafla.mp4",
+  "poster": "videos/ghafla.jpg",
+  "ratio": "9/16",
+  "date": "2026-11-28",
+  "topic": "المواعظ"
+ },
+ {
+  "id": "hashr-19",
+  "title": "ولا تكونوا كالذين نسوا الله",
+  "file": "videos/hashr-19.mp4",
+  "poster": "videos/hashr-19.jpg",
+  "ratio": "16/9",
+  "date": "2026-11-28",
+  "topic": "الآخرة",
+  "surah": "سورة الحشر",
+  "ayah": [
+   59,
+   19
+  ]
+ },
+ {
+  "id": "ahzab-23",
+  "title": "من المؤمنين رجال صدقوا ما عاهدوا الله عليه",
+  "file": "videos/ahzab-23.mp4",
+  "poster": "videos/ahzab-23.jpg",
+  "ratio": "16/9",
+  "date": "2026-11-28",
+  "topic": "الصبر",
+  "surah": "سورة الأحزاب",
+  "ayah": [
+   33,
+   23
+  ]
+ },
+ {
   "id": "sad-35",
   "title": "ربّ اغفر لي وهب لي ملكاً",
   "surah": "سورة ص",
