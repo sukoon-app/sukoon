@@ -2487,7 +2487,7 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
   });
   let aFail = false; fetch('adhkar.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { adhkar = Array.isArray(d) ? d : []; }).catch(() => { adhkar = []; aFail = true; }).finally(() => { renderA(); try { renderIOD(); renderARC(); } catch {} if (aFail) { const e = $('aempty'); e.innerHTML = '<b>ما قدرنا نحمّل صور الأذكار</b>تأكد من الاتصال وحدّث الصفحة.'; e.hidden = false; } });
 
-  let cFail = false; fetch('clips.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { clips = Array.isArray(d) ? d : []; }).catch(() => { clips = []; cFail = true; })
+  let cFail = false; fetch('clips.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { clips = Array.isArray(d) ? d : []; }).catch(() => { clips = []; cFail = true; })
     .finally(() => { renderFilters(); render(); if (cFail) { const e = $('empty'); e.innerHTML = '<b>ما قدرنا نحمّل المقاطع</b>تأكد من الاتصال وحدّث الصفحة، وتلقاها كذلك في حساباتنا: انستقرام @6amx9 وتيك توك @9zxn.'; e.hidden = false; } });
 
 
@@ -4984,7 +4984,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1795889139'; let pend = false;
+  const BUILD = '1795889452'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -5015,7 +5015,7 @@ self.onmessage = async e => { const m = e.data;
     const checkAdmin = async () => { RL.admin = false; if (!SBON || !AUg()) return; try { await fresh(); RL.admin = (await sbf('/rest/v1/rpc/is_reel_admin', { method: 'POST', body: {} })) === true; } catch {} };
     const headUI = () => { $('rlmine').hidden = !AUg(); $('rlrev').hidden = !RL.admin; };
     let started = false;
-    let loadP = null; const load = () => loadP || (loadP = (async () => { if (!clips || !clips.length) { try { clips = await fetch('clips.json').then(r => r.json()); } catch {} } await Promise.all([fetchUser(), checkAdmin(), fetchRx()]); build(); grid(); headUI(); RL.loaded = true; })());
+    let loadP = null; const load = () => loadP || (loadP = (async () => { if (!clips || !clips.length) { try { clips = await fetch('clips.json', { cache: 'no-cache' }).then(r => r.json()); } catch {} } await Promise.all([fetchUser(), checkAdmin(), fetchRx()]); build(); grid(); headUI(); RL.loaded = true; })());
     const feed = () => { if (document.body.dataset.pg !== 'reels' || !$('rview').hidden || !RL.list.length) return; if (RL.pend) { const p = RL.pend; RL.pend = null; openV(p.list, p.i || 0); return; } const id = new URLSearchParams(location.search).get('r'); const i = id ? Math.max(0, RL.list.findIndex(x => x.id === id)) : 0; openV(RL.list, i); };
     window.rlInit = () => { headUI(); RL.grid = false; if (!started) { started = true; load().then(feed); } else { grid(); feed(); } };
     $('rltabs').addEventListener('click', e => { const b = e.target.closest('[data-rlt]'); if (!b) return; RL.tab = b.dataset.rlt; $('rltabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); grid(); });
