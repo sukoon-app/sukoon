@@ -1,6 +1,17 @@
 # Fetches live numbers for featured Ehsan cases and writes ehsan.json (run by GitHub Actions).
 import json, re, urllib.request, datetime
-CASES = {"P83913": "https://ehsan.sa/projects/0/82914", "W-225162": "https://ehsan.sa/orphans/details/225162"}
+CASES = {"P84128": "https://ehsan.sa/projects/0/83129", "W-225162": "https://ehsan.sa/orphans/details/225162"}
+# cases set by the owner from the site's control panel (public read; only the admin can write)
+try:
+    _r = urllib.request.Request("https://sgndqaovouvoixgtyint.supabase.co/rest/v1/site_config?key=eq.cases&select=value",
+                                headers={"apikey": "sb_publishable_gn7kvN0F3jsWY1URmaeA-w_YoNVfP6u", "User-Agent": "sidra-bot"})
+    _rows = json.loads(urllib.request.urlopen(_r, timeout=20).read().decode("utf-8"))
+    for _c in (_rows[0]["value"] if _rows else []):
+        _no, _pg = str(_c.get("no", "")).strip(), str(_c.get("page", "")).strip()
+        if _no and re.match(r"^https://ehsan\.sa/(projects|orphans)/", _pg):
+            CASES[_no] = _pg
+except Exception as _e:
+    print("site_config:", _e)
 out = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "cases": {}}
 try:
     old = json.load(open("ehsan.json", encoding="utf-8"))
