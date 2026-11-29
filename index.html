@@ -1423,7 +1423,7 @@ a.dl{display:inline-flex;align-items:center;justify-content:center;text-decorati
 .reader.fp.bars .rnav{display:flex;position:absolute;inset:auto 12px max(14px,env(safe-area-inset-bottom)) 12px;margin:0 auto;z-index:3}
 .reader.fp .rnav button{box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .fphint{position:absolute;inset:auto 0 max(10px,env(safe-area-inset-bottom)) 0;margin:auto;width:max-content;max-width:90%;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;z-index:4;pointer-events:none;opacity:0;transition:opacity .3s}
-.fphint.on{opacity:1}
+.fphint.on{animation:fphintA 3.4s ease forwards}@keyframes fphintA{0%{opacity:0}10%{opacity:1}78%{opacity:1}100%{opacity:0}}
 .reader.fp #rsm,.reader.fp #rlg{display:none}
 .aiform .aimic{flex:0 0 auto;width:50px;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .aiform .aimic svg{width:22px;height:22px}.aiform .aimic.on{background:#c0392b;border-color:#c0392b;color:#fff;animation:aipulse 1.2s infinite}
@@ -2845,7 +2845,15 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
     ro: ['وردي', '#f3e4e6', '#fcf5f6', '#3a2128', '#c79aa4', '#9b5d6b', '#6e3a47', '#fcf5f6', '#7d6268', 'rgba(110,58,71,.1)'],
     gr: ['سدرة', '#011d1c', '#04302e', '#eeede6', '#c9b27c', '#c9b27c', '#0b4a46', '#f1dfb6', '#9fb5b0', 'rgba(255,255,255,.08)'],
     bl: ['أزرق ليلي', '#0a1626', '#112238', '#e6edf5', '#6f8fb3', '#9fbbe0', '#1c3656', '#e6edf5', '#93a6bd', 'rgba(255,255,255,.08)'],
-    bk: ['أسود', '#000000', '#0a0a0a', '#dcd6c6', '#4a4536', '#b39a63', '#1a1812', '#dcd6c6', '#8a8677', 'rgba(255,255,255,.08)'] };
+    bk: ['أسود', '#000000', '#0a0a0a', '#dcd6c6', '#4a4536', '#b39a63', '#1a1812', '#dcd6c6', '#8a8677', 'rgba(255,255,255,.08)'],
+    cr: ['كريمي', '#f4ecdc', '#fffaf0', '#2b2418', '#d6b97a', '#9a7a2e', '#6b5419', '#fffaf0', '#7a6c52', 'rgba(107,84,25,.1)'],
+    mn: ['نعناعي', '#e3f0e9', '#f3faf6', '#12352b', '#9cc7b4', '#2f7a5f', '#1f5a46', '#f3faf6', '#5b7d70', 'rgba(31,90,70,.1)'],
+    sk: ['سماوي', '#e2edf6', '#f4f9fd', '#14283a', '#9dbcd8', '#2c6a9c', '#1d4f78', '#f4f9fd', '#5f7487', 'rgba(29,79,120,.1)'],
+    lv: ['بنفسجي', '#ebe5f3', '#f8f5fc', '#2a1f3a', '#b8a4d1', '#6b4c9a', '#4b3470', '#f8f5fc', '#6f6480', 'rgba(75,52,112,.1)'],
+    gy: ['رمادي', '#e4e5e3', '#f2f2f0', '#1e2220', '#b5b8b2', '#5d6a5f', '#3a423c', '#f2f2f0', '#6d726e', 'rgba(0,0,0,.08)'],
+    ol: ['زيتوني', '#141a10', '#1e2618', '#e6e3cf', '#7d8a5a', '#c2b66a', '#2f3a22', '#e6e3cf', '#9aa088', 'rgba(255,255,255,.08)'],
+    bu: ['عنّابي', '#1d0b10', '#2a1118', '#f0e3e6', '#8a4a5a', '#d9a3b0', '#4a1d2a', '#f0e3e6', '#b08c95', 'rgba(255,255,255,.08)'],
+    am: ['ليلي دافئ', '#1a1208', '#241a0e', '#f0d9a8', '#7a5a2a', '#e0a84a', '#3a2a14', '#f0d9a8', '#b09468', 'rgba(255,255,255,.07)'] };
   const MTK = ['--rbg', '--rpg', '--rink', '--rbd', '--rnum', '--rtt', '--rtti', '--rcr', '--rsel'];
   const mtGet = () => Object.assign({ t: 'cl', fr: 1, ft: 'am' }, store.get('sk-mt', {}));
   const mtApply = () => { const m = mtGet(), R = $('reader'), v = MT[m.t] || MT.cl; MTK.forEach((k, i) => R.style.setProperty(k, v[i + 1])); R.dataset.fr = m.fr ? '1' : '0'; R.dataset.ft = m.ft; R.dataset.mt = m.t; };
@@ -2866,7 +2874,7 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
   function fpExitFS() { try { if (document.fullscreenElement) document.exitFullscreen(); } catch {} }
   let fpHT = 0;
   function fpSet(on, quiet) { const R = $('reader'); R.classList.toggle('fp', on); R.classList.remove('bars'); $('rfp').setAttribute('aria-pressed', on); store.set('sk-mt', Object.assign(mtGet(), { fp: on ? 1 : 0 }));
-    if (on) { if (!quiet && R.requestFullscreen && R.classList.contains('open')) R.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); const h = $('fphint'); h.classList.add('on'); clearTimeout(fpHT); fpHT = setTimeout(() => h.classList.remove('on'), 2600); requestAnimationFrame(fpFit); }
+    if (on) { if (!quiet && R.requestFullscreen && R.classList.contains('open')) R.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); const h = $('fphint'), nH = +(store.get('sk-fph', 0) || 0); h.classList.remove('on'); if (nH < 4) { store.set('sk-fph', nH + 1); void h.offsetWidth; h.classList.add('on'); clearTimeout(fpHT); fpHT = setTimeout(() => h.classList.remove('on'), 3500); const off = () => { h.classList.remove('on'); ['pointerdown', 'keydown', 'wheel'].forEach(ev => document.removeEventListener(ev, off, true)); }; ['pointerdown', 'keydown', 'wheel'].forEach(ev => document.addEventListener(ev, off, true)); } requestAnimationFrame(fpFit); }
     else { fpExitFS(); R.style.setProperty('--qs', qs + 'px'); } }
   $('rfp').addEventListener('click', e => { e.stopPropagation(); fpSet(!$('reader').classList.contains('fp')); });
   $('rbody').addEventListener('click', e => { const R = $('reader'); if (!R.classList.contains('fp') || e.target.closest('.ay,button,a')) return; R.classList.toggle('bars'); });
@@ -5411,7 +5419,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1795954540'; let pend = false;
+  const BUILD = '1795955613'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
