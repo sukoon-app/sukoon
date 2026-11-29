@@ -1,6 +1,6 @@
 # Fetches live numbers for featured Ehsan cases and writes ehsan.json (run by GitHub Actions).
 import json, re, urllib.request, datetime
-CASES = {"P83913": "https://ehsan.sa/projects/0/82914"}
+CASES = {"P83913": "https://ehsan.sa/projects/0/82914", "W-225286": "https://ehsan.sa/orphans/details/225286"}
 out = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "cases": {}}
 try:
     old = json.load(open("ehsan.json", encoding="utf-8"))
@@ -11,6 +11,20 @@ for no, url in CASES.items():
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36", "Accept-Language": "ar"})
         h = urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "ignore")
+        if "/orphans/" in url:
+            # orphan sponsorship: months covered / months left / complete badge (first match = the main case)
+            t = re.sub(r"<[^>]+>", " ", h).replace("&nbsp;", " ").translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+            t = re.sub(r"\s+", " ", t)
+            cov = re.search(r"الفترة المكفولة\s*(\d+)", t)
+            lft = re.search(r"فترة الكفالة المتبقية\s*(\d+)", t)
+            if not (cov or lft):
+                raise ValueError("orphan numbers not found")
+            mo = int(cov.group(1)) if cov else 0
+            ml = int(lft.group(1)) if lft else 0
+            done = ("complete-case-badge" in h) or (ml == 0 and mo > 0)
+            out["cases"][no] = {"kind": "orphan", "mo": mo, "mleft": ml, "done": bool(done), "asof": out["updated"]}
+            print(no, out["cases"][no])
+            continue
         got = re.search(r"تم جمع\s*</span>\s*<label[^>]*>\s*([\d][\d,]*)", h)
         left = re.search(r"المبلغ المتبقي\s*</span>\s*<label[^>]*>\s*([\d][\d,]*)", h)
         if not (got and left):
