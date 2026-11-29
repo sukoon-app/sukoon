@@ -1,6 +1,6 @@
 # Fetches live numbers for featured Ehsan cases and writes ehsan.json (run by GitHub Actions).
 import json, re, urllib.request, datetime
-CASES = {"P83913": "https://ehsan.sa/projects/0/82914", "W-225286": "https://ehsan.sa/orphans/details/225286"}
+CASES = {"P83913": "https://ehsan.sa/projects/0/82914", "W-225162": "https://ehsan.sa/orphans/details/225162"}
 out = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "cases": {}}
 try:
     old = json.load(open("ehsan.json", encoding="utf-8"))
