@@ -962,6 +962,8 @@ footer .fdesc{max-width:560px;margin:10px auto 4px;line-height:1.9}footer .fdua{
 .fimg:not(:has(img)) .fai{display:none}
 .fai{position:absolute;bottom:6px;inset-inline-start:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;z-index:1}
 .sbanner{max-width:560px;margin:12px auto 0;padding:12px 16px;border-radius:16px;border:1px solid var(--gold);background:rgba(201,178,124,.14);text-align:center;line-height:1.7;position:relative;z-index:1;white-space:pre-wrap}.sbanner a{color:var(--gold);font-weight:700}
+.admpgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;margin-bottom:10px}
+#acvl{display:grid;gap:4px;max-height:320px;overflow:auto}
 .admsec{border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:16px}.admsec h3{margin:0 0 8px}.admsec .aform{display:grid;gap:8px}.admsec textarea,.admsec input,.admsec select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}.admpost{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:6px}.admpost p{margin:0;white-space:pre-wrap;line-height:1.7}.admpost small{color:var(--mute)}.admcase{border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px;margin-bottom:8px}.admwarn{color:#e9a23b;font-size:14px}
 .pnp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px auto 6px;max-width:440px;position:relative;z-index:1}
 .pnpc{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:10px 12px;text-align:center;background:rgba(0,0,0,.16);backdrop-filter:blur(6px)}
@@ -2357,7 +2359,7 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
     <div class="raud"><button type="button" id="rplay" class="rplay" aria-label="استمع للسورة"></button><select class="recsel rrec" aria-label="اختر القارئ"></select></div>
   </div>
   <div class="rthp" id="rthp" hidden role="dialog" aria-label="مظهر المصحف"></div>
-  <div class="fphint" id="fphint">اسحب للتقليب · اضغط على عنوان الصفحة لإظهار الأزرار</div>
+  <div class="fphint" id="fphint">اسحب للتقليب · اضغط على أي آية لتفسيرها · اضغط على عنوان الصفحة لإظهار الأزرار</div>
   <div class="rbody" id="rbody">
     <div class="page">
       <div class="stitle" id="stitle"></div>
@@ -2614,7 +2616,8 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
   var adhkar = [];
   setTimeout(() => { try { renderJ(); } catch {} try { renderARC(); } catch {} }, 0);
 
-  let cFail = false; fetch('clips.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { clips = Array.isArray(d) ? d : []; }).catch(() => { clips = []; cFail = true; })
+  window.skMergeClips = d => { const C = window.skCfgClips || {}, hide = new Set(C.hide || []), add = (C.add || []).filter(x => x && x.id && x.file && !hide.has(x.id)); const base = (Array.isArray(d) ? d : []).filter(x => !hide.has(x.id) && !add.some(a => a.id === x.id)); return add.concat(base); };
+  let cFail = false; fetch('clips.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { window.skClipsRaw = Array.isArray(d) ? d : []; clips = window.skMergeClips(window.skClipsRaw); }).catch(() => { clips = []; cFail = true; })
     .finally(() => { renderFilters(); render(); if (cFail) { const e = $('empty'); e.innerHTML = '<b>ما قدرنا نحمّل المقاطع</b>تأكد من الاتصال وحدّث الصفحة، وتلقاها كذلك في حساباتنا: انستقرام @6amx9 وتيك توك @9zxn.'; e.hidden = false; } });
 
 
@@ -3353,10 +3356,13 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
     document.querySelectorAll('.ay.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel');
     $('tsh').textContent = `تفسير الآية ${ar(a)} — سورة ${Q[sS][0]}`; $('tsv').textContent = `${Q[sS][2][a - 1]} ﴿${ar(a)}﴾`; $('tst').textContent = 'جاري التحميل…';
     $('tsmark').textContent = hasMark(sS, a) ? 'إزالة علامة الحفظ' : 'حفظ علامة هنا';
-    $('tsheet').classList.add('open');
+    fsCarry(); $('tsheet').classList.add('open');
     try { const t = await loadTaf(sS + 1); if (tsel && tsel.a === a) $('tst').textContent = t[a - 1] || 'لا يوجد تفسير لهذه الآية.'; } catch { $('tst').textContent = 'ما قدرت أحمّل التفسير، تأكد من الاتصال.'; }
   });
   $('tsclose').addEventListener('click', closeT);
+  // full-screen shows only the reader: carry the tafsir sheet, player bar and toasts inside it, and back out on exit
+  const fsCarry = () => { const fs = document.fullscreenElement || document.webkitFullscreenElement; ['tsheet', 'qp', 'toast'].forEach(id => { const el = $(id); if (!el) return; if (fs && !fs.contains(el)) fs.appendChild(el); else if (!fs && el.parentElement !== document.body) document.body.appendChild(el); }); };
+  document.addEventListener('fullscreenchange', fsCarry); document.addEventListener('webkitfullscreenchange', fsCarry); window.skFsCarry = fsCarry;
   $('tsmark').addEventListener('click', () => {
     if (!tsel) return; const on = toggleMark(tsel.s, tsel.a);
     const el = $('ayat').querySelector(`[data-s="${tsel.s}"][data-a="${tsel.a}"]`); if (el) el.classList.toggle('mark', on);
@@ -3633,7 +3639,7 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
       toast(RINFO[k][2]); try { window.skSound && window.skSound('rem'); } catch {}
     });
   }, 20000);
-  const toast = msg => { let t = $('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 6000); };
+  const toast = msg => { let t = $('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } try { const fs = document.fullscreenElement; if (fs && !fs.contains(t)) fs.appendChild(t); } catch {} t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 6000); };
 
   // ===================== home =====================
   const WD = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
@@ -4061,6 +4067,7 @@ html.bgoff body::after,html.bgoff .amb i,html.bgoff .cloud{animation-play-state:
     ['أذكار', 'الأذكار', 'الإمام النووي (ت ٦٧٦هـ)', 'أوسع كتاب في الأذكار والأدعية المأثورة.', 'https://ketabonline.com/ar/books/2506']
   ];
   let bkC = 'الكل';
+  window.skSetBooks = L => { const N = L.filter(b => Array.isArray(b) && b[1] && /^(https:\/\/|#\/)/.test(b[4] || '')).map(b => [String(b[0] || 'عام'), String(b[1]), String(b[2] || ''), String(b[3] || ''), String(b[4])]); if (!N.length) return; BOOKS.splice(0, BOOKS.length, ...N); try { bkRender(); } catch {} };
   const bkRender = () => { const C = ['الكل', ...new Set(BOOKS.map(b => b[0]))]; $('bkf').innerHTML = C.map(c => `<button type="button" data-bkc="${c}" aria-pressed="${c === bkC}">${c}</button>`).join('');
     $('bkg').innerHTML = BOOKS.filter(b => bkC === 'الكل' || b[0] === bkC).map(b => { const ext = /^https/.test(b[4]); return `<a class="bkc" href="${b[4]}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="bkt">${b[0]}</span><b>${b[1]}</b><i>${b[2]}</i><p>${b[3]}</p><em>${ext ? 'اقرأ الكتاب ↗' : 'افتح في سدرة'}</em></a>`; }).join(''); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-bkc]'); if (b) { bkC = b.dataset.bkc; bkRender(); } });
@@ -5404,7 +5411,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1795949983'; let pend = false;
+  const BUILD = '1795954540'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -5435,7 +5442,7 @@ self.onmessage = async e => { const m = e.data;
     const checkAdmin = async () => { RL.admin = false; if (!SBON || !AUg()) return; try { await fresh(); RL.admin = (await sbf('/rest/v1/rpc/is_reel_admin', { method: 'POST', body: {} })) === true; } catch {} };
     const headUI = () => { $('rlmine').hidden = !AUg(); $('rlrev').hidden = !RL.admin; };
     let started = false;
-    let loadP = null; const load = () => loadP || (loadP = (async () => { if (!clips || !clips.length) { try { clips = await fetch('clips.json', { cache: 'no-cache' }).then(r => r.json()); } catch {} } await Promise.all([fetchUser(), checkAdmin(), fetchRx()]); build(); grid(); headUI(); RL.loaded = true; })());
+    let loadP = null; const load = () => loadP || (loadP = (async () => { if (!clips || !clips.length) { try { window.skClipsRaw = await fetch('clips.json', { cache: 'no-cache' }).then(r => r.json()); clips = window.skMergeClips(window.skClipsRaw); } catch {} } await Promise.all([fetchUser(), checkAdmin(), fetchRx()]); build(); grid(); headUI(); RL.loaded = true; })());
     const feed = () => { if (document.body.dataset.pg !== 'reels' || !$('rview').hidden || !RL.list.length) return; if (RL.pend) { const p = RL.pend; RL.pend = null; openV(p.list, p.i || 0); return; } const id = new URLSearchParams(location.search).get('r'); const i = id ? Math.max(0, RL.list.findIndex(x => x.id === id)) : 0; openV(RL.list, i); };
     window.rlInit = () => { headUI(); RL.grid = false; if (!started) { started = true; load().then(feed); } else { grid(); feed(); } };
     $('rltabs').addEventListener('click', e => { const b = e.target.closest('[data-rlt]'); if (!b) return; RL.tab = b.dataset.rlt; $('rltabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); grid(); });
@@ -5821,6 +5828,9 @@ self.onmessage = async e => { const m = e.data;
       const bn = cfg.banner || { on: 0, text: '', link: '' }, cs = Array.isArray(cfg.cases) ? cfg.cases : FCASES.filter(c => c.no).map(c => ({ kind: c.kind || 'project', no: c.no, title: c.title, desc: c.desc, url: c.url, page: c.page || '', img: c.img }));
       X.innerHTML = `<div class="admsec"><h3>إعلان يطلع للزوار في الرئيسية</h3>${need}<div class="aform"><textarea id="abtx" rows="2" maxlength="240" placeholder="مثلاً: حملة رمضان بدأت، شاركنا الأجر">${esc(bn.text || '')}</textarea><input id="ablk" dir="ltr" placeholder="رابط (اختياري)" value="${esc(bn.link || '')}"><label class="adck"><input type="checkbox" id="abon" ${bn.on ? 'checked' : ''}> يظهر الإعلان الحين</label><button type="button" class="dl" id="absv">حفظ الإعلان</button><p class="status" id="abst"></p></div></div>
         <div class="admsec"><h3>حالات إحسان في صفحة الصدقة</h3>${need}<p class="mnote">أرقامها تتحدّث تلقائياً كل ساعة. «رابط صفحة الحالة» هو الرابط اللي يفتح لك بعد ما تفتح رابط الإحالة (فيه projects أو orphans).</p><div id="acls"></div><button type="button" class="dl ghost" id="acadd">+ أضف حالة</button> <button type="button" class="dl" id="acsv">حفظ الحالات</button><p class="status" id="acst"></p></div>
+        <div class="admsec"><h3>المقاطع</h3>${need}<p class="mnote">ارفع مقطع جديد (لين ٥٠ ميقا) ويطلع أول القائمة في «المقاطع» و«ومضة». وتقدر تخفي أي مقطع قديم.</p><div class="aform"><input type="file" id="acvf" accept="video/mp4,video/quicktime,video/webm"><input id="acvt" maxlength="90" placeholder="عنوان المقطع"><input id="acvtp" maxlength="30" placeholder="الموضوع (مثل: الدعاء، التوبة)"><select id="acvr"><option value="9/16">طولي ٩:١٦</option><option value="16/9">عرضي ١٦:٩</option><option value="1/1">مربع</option></select><button type="button" class="dl" id="acvup">ارفع المقطع</button><div class="twprog" id="acvpg" hidden><i></i></div><p class="status" id="acvst"></p></div><h4>المقاطع الحالية</h4><div id="acvl"></div></div>
+        <div class="admsec"><h3>أقسام الموقع</h3>${need}<p class="mnote">شِل علامة أي قسم عشان يختفي من القوائم عند الزوار. أنت تشوفه دايم.</p><div id="apgl" class="admpgs"></div><button type="button" class="dl" id="apgsv">حفظ الأقسام</button><p class="status" id="apgst"></p></div>
+        <div class="admsec"><h3>المكتبة (الكتب)</h3>${need}<div id="abkl"></div><button type="button" class="dl ghost" id="abkadd">+ أضف كتاب</button> <button type="button" class="dl" id="abksv">حفظ الكتب</button><p class="status" id="abkst"></p></div>
         <div class="admsec"><h3>إشعار لكل المشتركين</h3>${need}<div class="aform"><input id="apt" maxlength="60" placeholder="العنوان" value="سدرة"><textarea id="apb" rows="2" maxlength="200" placeholder="نص الإشعار"></textarea><button type="button" class="dl" id="apsend">أرسل للكل</button><p class="status" id="apst"></p></div></div>
         <div class="admsec"><h3>الإشراف على «أثر»</h3><div id="atw"><p class="mnote">يحمّل…</p></div></div>`;
       // banner
@@ -5832,6 +5842,30 @@ self.onmessage = async e => { const m = e.data;
       draw(); $('acls').addEventListener('click', e => { const d = e.target.closest('[data-del]'); if (d) { read(); CS.splice(+d.dataset.del, 1); draw(); } });
       $('acadd').onclick = () => { read(); CS.push({ kind: 'project' }); draw(); };
       $('acsv').onclick = async () => { read(); const st = $('acst'); const bad = CS.find(c => !c.title || !/^https:\/\/ehsan\.sa\//.test(c.url || '') || (c.page && !/^https:\/\/ehsan\.sa\/(projects|orphans)\//.test(c.page))); if (bad) { st.textContent = 'كل حالة تحتاج عنوان ورابط إحالة من ehsan.sa، ورابط الصفحة لازم يكون من ehsan.sa'; return; } st.textContent = 'نحفظ…'; try { await cfgSave('cases', CS); st.textContent = 'انحفظت. تطلع في صفحة الصدقة، والأرقام تتحدّث مع التحديث الجاي (كل ساعة)'; applyCfg(); } catch { st.textContent = CFG.ok ? 'ما انحفظت، جرّب مرة ثانية' : 'يحتاج تفعيل قاعدة البيانات أول'; } };
+      // clips: upload + hide
+      const CC = cfg.clips || { add: [], hide: [] }; CC.add = CC.add || []; CC.hide = CC.hide || [];
+      const allC = () => (CC.add || []).concat((window.skClipsRaw || []).filter(x => !(CC.add || []).some(a => a.id === x.id)));
+      const drawC = () => { $('acvl').innerHTML = allC().map(c => `<label class="adck"><input type="checkbox" data-cv="${esc(c.id)}" ${CC.hide.includes(c.id) ? '' : 'checked'}> ${esc(c.title || c.id)} <small>${esc(c.date || '')}${CC.add.some(a => a.id === c.id) ? ' · مرفوع من اللوحة' : ''}</small></label>`).join('') || '<p class="mnote">ما فيه مقاطع.</p>'; };
+      drawC(); $('acvl').addEventListener('change', async e => { const cb = e.target.closest('[data-cv]'); if (!cb) return; const id = cb.dataset.cv; CC.hide = cb.checked ? CC.hide.filter(x => x !== id) : CC.hide.concat(id); try { await cfgSave('clips', CC); toast(cb.checked ? 'المقطع ظاهر' : 'انخفى المقطع'); applyCfg(); } catch { cb.checked = !cb.checked; toast(CFG.ok ? 'ما انحفظ' : 'يحتاج تفعيل قاعدة البيانات أول'); } });
+      const upX = (path, blob, type, onp) => new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open('POST', `${S3.SB.url}/storage/v1/object/clips/${path}`); x.setRequestHeader('apikey', S3.SB.key); x.setRequestHeader('Authorization', 'Bearer ' + S3.AU.at); x.setRequestHeader('Content-Type', type); x.setRequestHeader('cache-control', '31536000'); x.upload.onprogress = e => { if (e.lengthComputable && onp) onp(e.loaded / e.total); }; x.onload = () => x.status < 300 ? res(`${S3.SB.url}/storage/v1/object/public/clips/${path}`) : rej(new Error('upload ' + x.status + ' ' + (x.responseText || '').slice(0, 80))); x.onerror = () => rej(new Error('network')); x.send(blob); });
+      const poster = f => new Promise(res => { const v = document.createElement('video'), u = URL.createObjectURL(f); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = u; v.addEventListener('loadeddata', () => { v.currentTime = Math.min(1, (v.duration || 2) / 3); }, { once: true }); v.addEventListener('seeked', () => { try { const c = document.createElement('canvas'), k = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight)); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob(b => { URL.revokeObjectURL(u); res({ blob: b, w: v.videoWidth, h: v.videoHeight }); }, 'image/jpeg', .85); } catch { URL.revokeObjectURL(u); res(null); } }, { once: true }); v.addEventListener('error', () => { URL.revokeObjectURL(u); res(null); }, { once: true }); setTimeout(() => res(null), 15000); });
+      $('acvf').addEventListener('change', async () => { const f = $('acvf').files[0]; if (!f) return; if (!$('acvt').value) $('acvt').value = f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').slice(0, 90); const p = await poster(f); if (p && p.w && p.h) $('acvr').value = p.w > p.h * 1.2 ? '16/9' : p.h > p.w * 1.2 ? '9/16' : '1/1'; });
+      $('acvup').onclick = async () => { const f = $('acvf').files[0], st = $('acvst'), t = $('acvt').value.trim(); if (!f) { st.textContent = 'اختر ملف المقطع'; return; } if (f.size > 50 * 1024 * 1024) { st.textContent = 'المقطع أكبر من ٥٠ ميقا، صغّره وارفعه'; return; } if (!t) { st.textContent = 'اكتب عنوان المقطع'; return; }
+        const b = $('acvup'), pg = $('acvpg'); b.disabled = true; pg.hidden = false; st.textContent = 'نرفع المقطع…';
+        try { await S3.fresh(); const id = 'c' + Date.now().toString(36), ext = (f.name.match(/\.(mp4|mov|webm)$/i) || [, 'mp4'])[1].toLowerCase(); const p = await poster(f); const file = await upX(`${id}.${ext}`, f, f.type || 'video/mp4', x => { pg.firstChild.style.width = Math.round(x * 100) + '%'; }); const post = p && p.blob ? await upX(`${id}.jpg`, p.blob, 'image/jpeg') : '';
+          const d = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); CC.add = [{ id, title: t, file, poster: post, ratio: $('acvr').value, date: d, topic: $('acvtp').value.trim() || 'منوّع' }].concat(CC.add).slice(0, 60); await cfgSave('clips', CC); st.textContent = 'انرفع المقطع وصار أول القائمة'; $('acvf').value = ''; $('acvt').value = ''; drawC(); applyCfg(); }
+        catch (err) { st.textContent = CFG.ok ? 'ما انرفع: ' + (/413|too large|exceeded/i.test(err.message) ? 'الملف كبير' : 'جرّب مرة ثانية') : 'يحتاج تفعيل قاعدة البيانات أول'; } b.disabled = false; pg.hidden = true; pg.firstChild.style.width = '0'; };
+      // pages
+      const PGS = []; document.querySelectorAll('#pnav a[data-go], #tabbar a[data-go], #mpanel a[data-go]').forEach(a => { const g = a.dataset.go; if (g && g !== 'home' && g !== 'admin' && !PGS.some(x => x[0] === g)) PGS.push([g, (a.textContent || '').trim().split('\n')[0] || g]); });
+      const hid = (cfg.pages && cfg.pages.hidden) || []; $('apgl').innerHTML = PGS.map(([g, t]) => `<label class="adck"><input type="checkbox" data-pgv="${g}" ${hid.includes(g) ? '' : 'checked'}> ${esc(t)}</label>`).join('');
+      $('apgsv').onclick = async () => { const st = $('apgst'); const H2 = [...$('apgl').querySelectorAll('[data-pgv]')].filter(x => !x.checked).map(x => x.dataset.pgv); st.textContent = 'نحفظ…'; try { await cfgSave('pages', { hidden: H2 }); st.textContent = H2.length ? `انخفى ${ar(H2.length)} من الأقسام عن الزوار` : 'كل الأقسام ظاهرة'; applyCfg(); } catch { st.textContent = CFG.ok ? 'ما انحفظ' : 'يحتاج تفعيل قاعدة البيانات أول'; } };
+      // books
+      let BK = (Array.isArray(cfg.books) && cfg.books.length ? cfg.books : BOOKS).map(b => b.slice());
+      const bkRow = (b, i) => `<div class="admcase" data-bi="${i}"><input data-bk="0" placeholder="التصنيف (حديث، عقيدة…)" value="${esc(b[0] || '')}"><input data-bk="1" placeholder="اسم الكتاب" value="${esc(b[1] || '')}"><input data-bk="2" placeholder="المؤلف" value="${esc(b[2] || '')}"><textarea data-bk="3" rows="2" placeholder="نبذة">${esc(b[3] || '')}</textarea><input data-bk="4" dir="ltr" placeholder="الرابط https://..." value="${esc(b[4] || '')}"><button type="button" class="alink danger" data-bdel="${i}">حذف الكتاب</button></div>`;
+      const bkDraw = () => { $('abkl').innerHTML = BK.map(bkRow).join(''); }, bkRead = () => { BK = [...$('abkl').querySelectorAll('[data-bi]')].map(el => [0, 1, 2, 3, 4].map(k => el.querySelector(`[data-bk="${k}"]`).value.trim())); };
+      bkDraw(); $('abkl').addEventListener('click', e => { const d = e.target.closest('[data-bdel]'); if (d) { bkRead(); BK.splice(+d.dataset.bdel, 1); bkDraw(); } });
+      $('abkadd').onclick = () => { bkRead(); BK.push(['', '', '', '', '']); bkDraw(); };
+      $('abksv').onclick = async () => { bkRead(); const st = $('abkst'); const bad = BK.find(b => !b[1] || !/^(https:\/\/|#\/)/.test(b[4])); if (bad) { st.textContent = 'كل كتاب يحتاج اسم ورابط يبدأ بـ https://'; return; } st.textContent = 'نحفظ…'; try { await cfgSave('books', BK); st.textContent = 'انحفظت المكتبة'; applyCfg(); } catch { st.textContent = CFG.ok ? 'ما انحفظ' : 'يحتاج تفعيل قاعدة البيانات أول'; } };
       // broadcast
       $('apsend').onclick = async e => { const b = e.currentTarget, st = $('apst'), t = $('apt').value.trim(), m = $('apb').value.trim(); if (!m) { st.textContent = 'اكتب نص الإشعار'; return; } if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'متأكد؟ اضغط مرة ثانية للإرسال لكل المشتركين'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'أرسل للكل'; }, 6000); return; }
         b.disabled = true; st.textContent = 'نرسل…'; try { await S3.fresh(); const n = await S3.sbf('/rest/v1/rpc/admin_broadcast', { method: 'POST', body: { t: t || 'سدرة', b: m, u: '/' } }); st.textContent = `انرسل إلى ${ar(n || 0)} جهاز، يوصلهم خلال دقيقة`; $('apb').value = ''; } catch { st.textContent = CFG.ok ? 'ما انرسل، جرّب مرة ثانية' : 'يحتاج تفعيل قاعدة البيانات أول'; } b.disabled = false; delete b.dataset.sure; b.textContent = 'أرسل للكل'; };
@@ -5846,7 +5880,11 @@ self.onmessage = async e => { const m = e.data;
     // ---------- apply site config for every visitor (banner + Ehsan cases) ----------
     const applyCfg = async () => { if (!S3.SBON) return; try { const r = await S3.sbf('/rest/v1/site_config?select=key,value', { auth: false }); const cfg = {}; (r || []).forEach(x => cfg[x.key] = x.value);
         const bn = cfg.banner, el = $('sbanner'); if (el) { if (bn && bn.on && bn.text) { el.innerHTML = esc(bn.text) + (bn.link && /^https?:\/\//.test(bn.link) ? ` <a href="${esc(bn.link)}" target="_blank" rel="noopener">افتح ←</a>` : ''); el.hidden = false; } else el.hidden = true; }
-        if (Array.isArray(cfg.cases) && cfg.cases.length && window.skSetCases) window.skSetCases(cfg.cases); } catch {} };
+        if (Array.isArray(cfg.cases) && cfg.cases.length && window.skSetCases) window.skSetCases(cfg.cases);
+        if (cfg.clips) { window.skCfgClips = cfg.clips; if (window.skClipsRaw) { clips = window.skMergeClips(window.skClipsRaw); try { renderFilters(); render(); } catch {} } }
+        const hp = (cfg.pages && Array.isArray(cfg.pages.hidden)) ? cfg.pages.hidden.filter(x => /^[a-z]{2,12}$/.test(x) && x !== 'home' && x !== 'admin') : []; window.skHiddenPages = hp; let st = $('skhide'); if (!st) { st = document.createElement('style'); st.id = 'skhide'; document.head.appendChild(st); } st.textContent = hp.map(p => `[data-go="${p}"]`).join(',') + (hp.length ? '{display:none!important}' : ''); pgGuard();
+        if (Array.isArray(cfg.books) && cfg.books.length && window.skSetBooks) window.skSetBooks(cfg.books); } catch {} };
+    const pgGuard = async () => { const pg = document.body.dataset.pg; if (!pg || !(window.skHiddenPages || []).includes(pg)) return; if (await admCheck()) return; toast('هذا القسم متوقف مؤقتاً'); go('home'); }; window.addEventListener('hashchange', () => setTimeout(pgGuard, 50));
     setTimeout(applyCfg, 1200);
   }
   // ===================== PWA: install + real push notifications =====================
