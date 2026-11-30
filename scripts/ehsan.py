@@ -1,6 +1,6 @@
 # Fetches live numbers for featured Ehsan cases and writes ehsan.json (run by GitHub Actions).
 import json, re, urllib.request, datetime
-CASES = {"P84128": "https://ehsan.sa/projects/0/83129", "W-225162": "https://ehsan.sa/orphans/details/225162"}
+CASES = {"P84158": "https://ehsan.sa/projects/0/83160", "P84081": "https://ehsan.sa/projects/0/83082"}
 # cases set by the owner from the site's control panel (public read; only the admin can write)
 try:
     _r = urllib.request.Request("https://sgndqaovouvoixgtyint.supabase.co/rest/v1/site_config?key=eq.cases&select=value",
