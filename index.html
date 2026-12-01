@@ -1615,6 +1615,7 @@ html.calm *{animation-duration:0s!important;transition-duration:0s!important}htm
 .shtree{text-align:center;padding:10px;border-radius:24px;background:linear-gradient(180deg,rgba(201,161,74,.08),transparent);margin:12px 0}.shtree svg{width:min(320px,100%);height:auto}.shtree .br line{stroke:#7a5a35;stroke-linecap:round}.shtree .lv circle{animation:lf 4s ease-in-out infinite;animation-delay:var(--d);transform-origin:center;transform-box:fill-box}.shtree .lf0{fill:#3f9b5f}.shtree .lf1{fill:#58b273}.shtree .lf2{fill:#2e7d4a}.shtree .fr{fill:#d9a640}.shtree .gr{fill:rgba(122,90,53,.25)}@keyframes lf{50%{transform:scale(1.15)}}.shtree .lv.pop circle{animation:pop .6s ease}@keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
 .shlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shlist button{display:flex;align-items:center;gap:8px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:inherit;font:inherit;cursor:pointer;text-align:start}.shlist button i{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--line)}.shlist button[aria-pressed=true]{border-color:#2e9d5b}.shlist button[aria-pressed=true] i{background:#2e9d5b;border-color:#2e9d5b}.shcal{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}.shcal i{aspect-ratio:1;border-radius:4px;background:var(--line)}.shcal .l1{background:rgba(46,157,91,.3)}.shcal .l2{background:rgba(46,157,91,.5)}.shcal .l3{background:rgba(46,157,91,.75)}.shcal .l4{background:#2e9d5b}.shpick{margin-top:14px}.shpick summary{cursor:pointer;padding:8px 0}
 .sone{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}.soi{display:grid;gap:2px;text-align:start;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);color:inherit;font:inherit;cursor:pointer;transition:transform .2s}.soi:hover{transform:translateY(-2px)}.soi small{opacity:.7;font-size:12.5px}.soi b{font-size:16px}.soi span{font-size:12.5px;color:var(--gold,#c9a14a)}.so-salah{border-color:var(--gold,#c9a14a)}
+#ayat.tsmon .tsout .w{color:inherit;background:none}#ayat.tsmon .tsout{opacity:.35}
 </style>
 </head>
 <body>
@@ -2384,6 +2385,7 @@ html.calm *{animation-duration:0s!important;transition-duration:0s!important}htm
     <h2>ترتيل</h2>
     <p class="lead">سمّع من حفظك بصوتك، والآيات تنكشف كلمة كلمة مع قراءتك، ويطلع لك وش الصح ووش الغلط بعد كل آية.</p>
     <div class="tmcard tmgoal" id="tmgoal"></div>
+    <div class="tmcard" id="tmerr"></div>
     <div class="tmcard" id="tmsetup">
       <div class="tmq" id="tmq" hidden></div>
       <span class="rupl">سمّع حسب</span>
@@ -2392,8 +2394,10 @@ html.calm *{animation-duration:0s!important;transition-duration:0s!important}htm
       <div class="tmsw" id="tmsw"><div class="tmrow"><label class="tmf tmf1"><span>السورة</span><select id="tmsur" class="csel" aria-label="السورة"></select></label></div>
       <div class="tmrow"><label class="tmf"><span>من آية</span><input type="number" id="tma1" min="1" value="1" inputmode="numeric"></label><label class="tmf"><span>إلى آية</span><input type="number" id="tma2" min="1" value="10" inputmode="numeric"></label><button type="button" class="dl ghost" id="tmall">السورة كاملة</button></div>
       <p class="snote" id="tmrng"></p></div>
-      <span class="rupl">عرض الآيات</span>
-      <div class="seg" id="tmmode"><button type="button" data-v="hide">مخفية</button><button type="button" data-v="hint">أول كلمة ظاهرة</button><button type="button" data-v="show">ظاهرة</button></div>
+      <span class="rupl">مكان التسميع</span>
+      <div class="seg" id="tmview"><button type="button" data-v="m">في المصحف نفسه</button><button type="button" data-v="t">نص الآيات فقط</button></div>
+      <span class="rupl tmtonly">عرض الآيات</span>
+      <div class="seg tmtonly" id="tmmode"><button type="button" data-v="hide">مخفية</button><button type="button" data-v="hint">أول كلمة ظاهرة</button><button type="button" data-v="show">ظاهرة</button></div>
       <span class="rupl">طريقة التعرّف</span>
       <div class="seg" id="tmeng"><button type="button" data-v="live">سريع</button><button type="button" data-v="ai">دقيق (ذكاء قرآني)</button></div>
       <p class="snote" id="tmengn"></p>
@@ -2416,7 +2420,6 @@ html.calm *{animation-duration:0s!important;transition-duration:0s!important}htm
     </div>
     <div class="tmcard" id="tmsum" hidden></div>
     <div class="tmcard" id="tmhist" hidden></div>
-    <div class="tmcard" id="tmerr" hidden></div>
     <div class="tmcard" id="tmls"></div>
     <div class="tmcard mhf mhafter" id="mhf"></div>
     <p class="snote">التسميع يكشف الكلمات الخطأ والناقصة والزايدة، لكنه ما يحكم على التجويد ولا الحركات بدقة. التعرّف الآلي ممكن يخطئ أحياناً، وتقدر تصحح أي كلمة بالضغط عليها. وراجع حفظك دائماً مع المصحف أو مع شيخ.</p>
@@ -5124,7 +5127,7 @@ html.calm *{animation-duration:0s!important;transition-duration:0s!important}htm
         <div class="erb">${Object.keys(by).length ? Object.entries(by).map(([k, L]) => { const [s0, a0] = k.split(':').map(Number); return `<div class="era"><div class="erah"><b>${Q[s0][0]} ${ar(a0)}</b><small>${nErr(L.length)}</small><button type="button" data-ep="${absOf(s0, a0)}">استمع</button></div><ul>${L.map(m => `<li class="${m.k === 'b' ? 'r' : 'y'}">${ML2(m)}</li>`).join('')}</ul></div>`; }).join('') : '<p class="mnote">هذا التسميع بدون أخطاء، ما شاء الله.</p>'}
         <div class="row">${X.L.length ? `<button type="button" class="dl" data-esr="${X.id}">سمّع أخطاء هذا التسميع</button>` : ''}<button type="button" class="dl ghost danger" data-esd="${X.id}">احذف هذا التسميع من السجل</button></div></div>`; };
     const errUI = () => { const el = $('tmerr'); if (!el) return; const E = EL(); const sur = Object.keys(E).map(Number).map(si => { const ay = Object.entries(E[si]).filter(([, o]) => !o.fixed); return { si, ay, n: ay.reduce((a, [, o]) => a + o.n, 0), fx: Object.values(E[si]).filter(o => o.fixed).length, t: ay.reduce((m, [, o]) => o.t > m ? o.t : m, '') }; }).filter(x => x.ay.length || x.fx);
-      if (!sur.length && !store.get('sk-tmsess', []).length) { el.hidden = true; return; } el.hidden = false; if (sur.length && (errOpen == null || !sur.some(x => x.si === errOpen))) { const sv = store.get('sk-tmerrs', null); errOpen = sur.some(x => x.si === sv) ? sv : sur.slice().sort((a, b) => (b.t > a.t ? 1 : -1))[0].si; } if (!sur.length) errView = 't';
+      if (!sur.length && !store.get('sk-tmsess', []).length) { el.hidden = false; el.innerHTML = '<div class="ertop"><h3>سجل أخطائي</h3></div><p class="mnote">ما عندك أخطاء مسجّلة. أي خطأ في التسميع ينحفظ هنا لكل سورة ولكل تسميع، وتقدر تصفّره من هنا.</p>'; return; } el.hidden = false; if (sur.length && (errOpen == null || !sur.some(x => x.si === errOpen))) { const sv = store.get('sk-tmerrs', null); errOpen = sur.some(x => x.si === sv) ? sv : sur.slice().sort((a, b) => (b.t > a.t ? 1 : -1))[0].si; } if (!sur.length) errView = 't';
       sur.sort((a, b) => errSort === 'q' ? a.si - b.si : errSort === 't' ? (b.t > a.t ? 1 : -1) : b.n - a.n);
       const freq = {}; sur.forEach(x => x.ay.forEach(([, o]) => o.L.forEach(m => { if (m.r) freq[m.r] = (freq[m.r] || 0) + 1; }))); const top = Object.entries(freq).filter(x => x[1] > 1).sort((a, b) => b[1] - a[1]).slice(0, 6);
       const tot = sur.reduce((a, x) => a + x.n, 0), tay = sur.reduce((a, x) => a + x.ay.length, 0), tfx = sur.reduce((a, x) => a + x.fx, 0);
@@ -5367,13 +5370,15 @@ self.onmessage = async e => { const m = e.data;
     $('tmpgm').addEventListener('click', () => { $('tmpg').value = (+$('tmpg').value || 1) - 1; pgClamp(); saveSet(); });
     $('tmpgp').addEventListener('click', () => { $('tmpg').value = (+$('tmpg').value || 1) + 1; pgClamp(); saveSet(); });
     $('tmpglast').addEventListener('click', () => { const P0 = store.get('sk-pos', null); if (P0 && P0.p) { $('tmpg').value = P0.p; pgClamp(); saveSet(); } });
-    $('tmgo').addEventListener('click', () => { if (SET.by === 'p') { const p = pgClamp(); saveSet(); if (!Q) { loadQ().then(() => startSync(pgList(p), `صفحة ${ar(p)}`)); return; } startSync(pgList(p), `صفحة ${ar(p)}`); go1(); return; } clampA(); SET.s0 = +$('tmsur').value; SET.a1 = +$('tma1').value; SET.a2 = +$('tma2').value; saveSet(); if (!Q) { loadQ().then(() => startSync(rangeList(SET.s0, SET.a1, SET.a2))); return; } startSync(rangeList(SET.s0, SET.a1, SET.a2)); go1(); });
+    $('tmgo').addEventListener('click', () => { if (SET.view !== 't' && window.rtsmStartAt) { let L; if (SET.by === 'p') { L = pgList(pgClamp()); } else { clampA(); SET.s0 = +$('tmsur').value; SET.a1 = +$('tma1').value; SET.a2 = +$('tma2').value; L = rangeList(SET.s0, SET.a1, SET.a2); } saveSet(); window.rtsmStartAt(L[0], L[L.length - 1]); return; } if (SET.by === 'p') { const p = pgClamp(); saveSet(); if (!Q) { loadQ().then(() => startSync(pgList(p), `صفحة ${ar(p)}`)); return; } startSync(pgList(p), `صفحة ${ar(p)}`); go1(); return; } clampA(); SET.s0 = +$('tmsur').value; SET.a1 = +$('tma1').value; SET.a2 = +$('tma2').value; saveSet(); if (!Q) { loadQ().then(() => startSync(rangeList(SET.s0, SET.a1, SET.a2))); return; } startSync(rangeList(SET.s0, SET.a1, SET.a2)); go1(); });
     $('tmmic').addEventListener('click', go1);
     $('tmhint').addEventListener('click', () => { if (!S || S.p >= S.W.length) return; if (S.pk !== S.p) { S.pk = S.p; const fl = ([...S.W[S.p].raw.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')][0] || '').replace('ٱ', 'ا'); $('tmheard').textContent = `تلميح: الكلمة الجاية تبدأ بحرف «${fl}». اضغط «تلميح» مرة ثانية لو تبيها كاملة`; return; } mark(S.p, 'hint'); S.p++; S.tent = 0; if (S.p >= S.W.length || S.W[S.p].k !== S.W[S.p - 1].k) ayahDone(S.W[S.p - 1].k); render(); if (S.p >= S.W.length) finish(); });
     $('tmplay').addEventListener('click', () => { if (S) play(S.A[curA()].abs); });
     $('tmredo').addEventListener('click', () => { if (!S) return; const A = S.A[curA()]; for (let i = A.st; i < A.en; i++) { S.W[i].st = 'h'; S.W[i].said = ''; } A.extra = []; A.done = false; S.p = A.st; S.tent = 0; $('tmfb').innerHTML = ''; render(); status('أعد الآية من أولها'); });
     $('tmend').addEventListener('click', () => { if (!S) return; if (S.p === 0) { backToSetup(); return; } S.W.length = S.p; S.A = S.A.filter(A => A.st < S.p).map(A => Object.assign(A, { en: Math.min(A.en, S.p) })); finish(); });
     $('tmback').addEventListener('click', backToSetup); $('tmfull').addEventListener('click', () => tmFull());
+    const viewUI = () => { $('tmview').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (SET.view || 'm') === b.dataset.v)); document.querySelectorAll('#tmsetup .tmtonly').forEach(x => x.hidden = (SET.view || 'm') !== 't'); $('tmgo').textContent = (SET.view || 'm') === 't' ? 'ابدأ التسميع' : 'ابدأ التسميع في المصحف'; };
+    $('tmview').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; SET.view = b.dataset.v; store.set('sk-tmset', SET); viewUI(); }); viewUI();
     $('tmsnd').checked = SET.snd !== 0; $('tmsnd').addEventListener('change', e => { SET.snd = e.target.checked ? 1 : 0; store.set('sk-tmset', SET); if (e.target.checked) chime(true); });
     $('tmtext').addEventListener('click', e => { const t = e.target.closest('.tmw.bad'); if (!t || !S) return; const i = +t.dataset.i; S.W[i].st = 'ok'; S.W[i].said = ''; const A = S.A[S.W[i].k]; if (A.done) { A.done = false; ayahDone(S.W[i].k); } render(); toast('اعتبرناها صح'); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && S && S.on) { stopAll(); status('وقّفنا لأنك طلعت من الصفحة. اضغط المايك وكمّل'); } });
@@ -5684,7 +5689,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796102908'; let pend = false;
+  const BUILD = '1796103255'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -6899,11 +6904,11 @@ self.onmessage = async e => { const m = e.data;
     const SK = w => w.replace(/[اويء]/g, '');
     const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
     const same = (said, w) => { const a = NRM(said), b = NRM(w); if (!a || !b) return 0; if (a === b || SK(a) === SK(b)) return 1; if (b.length >= 5 && lev(a, b) <= (b.length >= 8 ? 2 : 1) && a[0] === b[0]) return 1; if (b.length >= 3 && (a.endsWith(b) || b.endsWith(a)) && Math.min(a.length, b.length) >= 3) return 1; return lev(a, b) <= Math.ceil(b.length / 2) ? .5 : 0; };
-    const RT = { on: false, W: [], i: 0, rec: null, proc: {}, sess: null, mistakes: [] };
+    const RT = { on: false, W: [], i: 0, rec: null, proc: {}, sess: null, mistakes: [], rg: null };
     const bar = () => { let b = $('rtsmbar'); if (!b) { b = document.createElement('div'); b.id = 'rtsmbar'; b.className = 'rtsmbar'; b.innerHTML = `<div class="rtsmp"><i id="rtsmpb"></i></div><p id="rtsmst">اقرأ من حفظك، والكلمات تنكشف مع قراءتك</p><div class="row"><button type="button" class="rtmic on" id="rtsmmic">وقّف الاستماع</button><button type="button" id="rtsmhint">تلميح</button><button type="button" id="rtsmay">اكشف الآية</button><button type="button" id="rtsmend">إنهاء</button></div>`; document.body.appendChild(b);
         $('rtsmmic').onclick = () => RT.rec ? stopRec() : startRec(); $('rtsmhint').onclick = hint; $('rtsmay').onclick = revealAyah; $('rtsmend').onclick = () => finish(true); } return b; };
     const build = () => { const box = $('ayat'); RT.W = []; box.querySelectorAll('.ay').forEach(sp => { const s = +sp.dataset.s, a = +sp.dataset.a; const m = sp.querySelector('.m'); const txt = Q[s][2][a - 1]; const parts = txt.split(/\s+/).filter(Boolean);
-        sp.innerHTML = parts.map(p => NRM(p).length ? `<span class="w">${esc(p)}</span>` : `<span class="wm">${esc(p)}</span>`).join(' ') + ' ' + (m ? m.outerHTML : ''); sp.querySelectorAll('.w').forEach(el => RT.W.push({ el, t: el.textContent, s, a, st: '' })); }); RT.i = 0; box.classList.add('tsmon'); prog(); };
+        sp.innerHTML = parts.map(p => NRM(p).length ? `<span class="w">${esc(p)}</span>` : `<span class="wm">${esc(p)}</span>`).join(' ') + ' ' + (m ? m.outerHTML : ''); const abs = absOf(s, a), inR = !RT.rg || (abs >= RT.rg[0] && abs <= RT.rg[1]); if (!inR) sp.classList.add('tsout'); else sp.querySelectorAll('.w').forEach(el => RT.W.push({ el, t: el.textContent, s, a, st: '' })); }); RT.i = 0; box.classList.add('tsmon'); prog(); };
     const prog = () => { const n = RT.W.length, d = RT.i; const pb = $('rtsmpb'); if (pb) pb.style.width = (n ? Math.round(d / n * 100) : 0) + '%'; const bad = RT.W.filter(w => w.st === 'bad' || w.st === 'skip').length; const st = $('rtsmst'); if (st) st.textContent = d >= n ? 'خلصت الصفحة' : `${ar(d)} من ${ar(n)} كلمة${bad ? ' · ' + (bad === 1 ? 'خطأ واحد' : bad === 2 ? 'خطآن' : ar(bad) + (bad <= 10 ? ' أخطاء' : ' خطأ')) : ''}`; const nx = RT.W[RT.i]; document.querySelectorAll('#ayat .w.nx').forEach(x => x.classList.remove('nx')); if (nx) { nx.el.classList.add('nx'); if (nx.el.getBoundingClientRect().top > innerHeight * .65) nx.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
     const mark = (w, st, said) => { w.st = st; w.el.classList.add(st); if (said) w.said = said; if (st === 'bad' || st === 'skip') { RT.mistakes.push({ s: w.s, a: w.a, k: st === 'bad' ? 'b' : 's', said: said || '', r: w.t }); if (navigator.vibrate && store.get('sk-tmset', {}).vib) navigator.vibrate(60); } };
     const feed = word => { if (RT.i >= RT.W.length) return; const cur = RT.W[RT.i]; const m0 = same(word, cur.t);
@@ -6911,7 +6916,7 @@ self.onmessage = async e => { const m = e.data;
       else { let k = -1; for (let j = 1; j <= 3 && RT.i + j < RT.W.length; j++) if (same(word, RT.W[RT.i + j].t) === 1) { k = j; break; }
         if (k > 0) { for (let j = 0; j < k; j++) mark(RT.W[RT.i + j], 'skip'); mark(RT.W[RT.i + k], 'ok'); RT.i += k + 1; }
         else if (m0 === .5) { mark(cur, 'bad', word); RT.i++; } }
-      prog(); if (RT.i >= RT.W.length) setTimeout(() => finish(false), 400); };
+      prog(); if (RT.i >= RT.W.length) setTimeout(() => { const last = PG[rPage] ? PG[rPage] - 1 : 6236; if (RT.rg && RT.rg[1] > last && rPage < 604) { save(); RT.mistakesAll = (RT.mistakesAll || 0) + RT.mistakes.length; RT.mistakes = []; openP(rPage + 1).then(() => { build(); toast('الصفحة التالية'); }); } else finish(false); }, 400); };
     const onRes = e => { for (let r = e.resultIndex; r < e.results.length; r++) { const res = e.results[r], words = res[0].transcript.trim().split(/\s+/).filter(Boolean); const upto = res.isFinal ? words.length : Math.max(0, words.length - 1); const done = RT.proc[r] || 0; for (let k = done; k < upto; k++) feed(words[k]); RT.proc[r] = Math.max(done, upto); } };
     const startRec = () => { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { toast('متصفحك ما يدعم التعرّف على الصوت، جرّب Chrome أو Safari'); return; } const r = new SR(); r.lang = 'ar-SA'; r.continuous = true; r.interimResults = true; RT.proc = {}; r.onresult = onRes; r.onerror = ev => { if (ev.error === 'not-allowed') { toast('اسمح للموقع يستخدم المايك'); stopRec(); } }; r.onend = () => { if (RT.rec === r && RT.on) { RT.proc = {}; try { r.start(); } catch {} } }; RT.rec = r; try { r.start(); } catch {} const b = $('rtsmmic'); b.textContent = 'وقّف الاستماع'; b.classList.add('on'); };
     const stopRec = () => { const r = RT.rec; RT.rec = null; if (r) { r.onend = null; try { r.stop(); } catch {} } const b = $('rtsmmic'); if (b) { b.textContent = 'كمّل الاستماع'; b.classList.remove('on'); } };
@@ -6923,15 +6928,17 @@ self.onmessage = async e => { const m = e.data;
       const okAy = new Set(RT.W.filter(w => w.st === 'ok').map(w => absOf(w.s, w.a))); okAy.forEach(abs => { if (by[abs]) return; const [s] = absSA(abs); const cur = E[s] && E[s][abs]; if (cur) { cur.ok = (cur.ok || 0) + 1; if (cur.ok >= 2) cur.fixed = day; } }); store.set('sk-tmerr', E);
       const SS = store.get('sk-tmsess', []); SS.unshift({ id: Date.now().toString(36), d: day, t: Date.now(), label: `صفحة ${ar(rPage)} في المصحف`, n: RT.W.filter(w => w.st).length, L: RT.mistakes.map(m => ({ s: m.s, a: m.a, k: m.k, said: m.said, r: m.r })) }); store.set('sk-tmsess', SS.slice(0, 80));
       const h = store.get('sk-tmh', { ss: [], weak: {} }); const ay = new Set(RT.W.filter(w => w.st).map(w => absOf(w.s, w.a))); const done = RT.W.filter(w => w.st).length, ok = RT.W.filter(w => w.st === 'ok').length; if (ay.size) { h.ss = h.ss || []; h.ss.unshift({ d: today(), t: `صفحة ${rPage}`, L: [...ay], acc: done ? Math.round(ok / done * 100) : 0, n: ay.size }); h.ss = h.ss.slice(0, 60); store.set('sk-tmh', h); } };
-    const finish = early => { if (!RT.on) return; stopRec(); save(); const n = RT.W.length, ok = RT.W.filter(w => w.st === 'ok').length, bad = RT.mistakes.length; RT.W.forEach(w => { if (!w.st) w.el.classList.add('peek'); });
+    const finish = early => { if (!RT.on) return; stopRec(); save(); const n = RT.W.length, ok = RT.W.filter(w => w.st === 'ok').length, bad = RT.mistakes.length + (RT.mistakesAll || 0); RT.W.forEach(w => { if (!w.st) w.el.classList.add('peek'); });
       const acc = (ok + bad) ? Math.round(ok / (ok + bad) * 100) : 0; try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); [523.25, 659.25, 783.99].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = f; const t = ctx.currentTime + i * .16; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.2, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .9); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1); }); setTimeout(() => ctx.close(), 1800); } catch {}
       const b = bar(); b.querySelector('.row').innerHTML = `<button type="button" id="rtsmnext">${rPage < 604 ? 'سمّع الصفحة التالية' : 'تم'}</button><button type="button" id="rtsmre">أعد الصفحة</button><button type="button" id="rtsmerr">سجل أخطائي</button><button type="button" id="rtsmx">إغلاق</button>`;
       $('rtsmst').textContent = `${early ? 'وقفت' : 'خلصت الصفحة'} · دقتك ${ar(acc)}٪ · ${bad ? (bad === 1 ? 'خطأ واحد انحفظ' : bad === 2 ? 'خطآن انحفظوا' : ar(bad) + (bad <= 10 ? ' أخطاء' : ' خطأ') + ' انحفظت') + ' في سجلك' : 'بدون أخطاء، ما شاء الله'}`; RT.on = false;
       $('rtsmnext').onclick = async () => { close(false); if (rPage < 604) { await openP(rPage + 1); start(); } else openP(rPage); }; $('rtsmre').onclick = async () => { close(false); await openP(rPage); start(); }; $('rtsmerr').onclick = () => { close(); go('tasmee'); setTimeout(() => { const e = $('tmerr'); if (e) e.scrollIntoView({ behavior: 'smooth' }); }, 300); }; $('rtsmx').onclick = close; };
     const close = (re = true) => { stopRec(); RT.on = false; const b = $('rtsmbar'); if (b) b.remove(); const box = $('ayat'); if (box) box.classList.remove('tsmon'); if (re && rPage) openP(rPage); const t = $('rtsm'); if (t) t.setAttribute('aria-pressed', 'false'); };
-    const start = () => { RT.on = true; RT.mistakes = []; bar(); build(); startRec(); const t = $('rtsm'); if (t) t.setAttribute('aria-pressed', 'true'); };
+    const start = () => { RT.on = true; RT.mistakes = []; RT.mistakesAll = 0; bar(); build(); startRec(); const t = $('rtsm'); if (t) t.setAttribute('aria-pressed', 'true'); };
     document.addEventListener('click', e => { if (!e.target.closest('#rtsm')) return; if (RT.on) finish(true); else start(); });
     window.rtsmStop = () => { if (RT.on || $('rtsmbar')) close(false); };
+    window.rtsmStartAt = async (from, to) => { await loadQ(); if (RT.on || $('rtsmbar')) close(false); RT.rg = [from, to]; const [s0, a0] = absSA(from); await openP(pageOfSA(s0, a0)); start(); };
+    document.addEventListener('click', e => { if (e.target.closest('#rtsm')) RT.rg = null; }, true);
   }
 
   // ---------- التجويد التفاعلي: الحكم، مثال مسموع، موضعه في الآية، اختبار، وسجّل صوتك وقارنه ----------
