@@ -1672,28 +1672,24 @@ body[data-pg="ai"] .dlfab,body[data-pg="reels"] .dlfab,body.rvopen .dlfab{displa
 .offcard>div{display:grid;gap:3px}.offcard b{font-size:15px}.offcard small{font-size:13px;color:var(--mute);line-height:1.6}
 .offcard.ok{border-color:var(--gold)}.offcard.ok small{color:var(--gold)}.offcard .dl{margin:0;flex:0 0 auto}
 
-/* ---------- motion graphics ---------- */
+
+/* ---------- motion graphics (background) ---------- */
 .amb{display:none!important}
-@keyframes mgUp{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.mgbg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.mgbg .pat{position:absolute;inset:-120px;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23c9b27c' stroke-width='1'><path d='M60 20l11 18 21-5-5 21 18 11-18 11 5 21-21-5-11 18-11-18-21 5 5-21-18-11 18-11-5-21 21 5z'/><circle cx='60' cy='60' r='12'/><path d='M0 0l20 20M120 0l-20 20M0 120l20-20M120 120l-20-20'/></g></svg>");background-size:120px 120px;opacity:.06;animation:mgPan 90s linear infinite;will-change:transform}
+.mgbg .beam{position:absolute;width:140vmax;height:40vmax;left:50%;top:50%;margin:-20vmax 0 0 -70vmax;background:radial-gradient(closest-side,rgba(201,178,124,.16),rgba(201,178,124,0));filter:blur(10px);animation:mgSweep 26s ease-in-out infinite;will-change:transform}
+.mgbg .beam.b2{background:radial-gradient(closest-side,rgba(80,170,150,.14),rgba(80,170,150,0));animation-duration:34s;animation-direction:reverse}
+.mgbg .ring{position:absolute;width:90vmin;height:90vmin;left:50%;top:38%;margin:-45vmin 0 0 -45vmin;border-radius:50%;border:1px solid rgba(201,178,124,.08);animation:mgSpin 120s linear infinite}
+.mgbg .ring::before{content:"";position:absolute;inset:12%;border-radius:50%;border:1px dashed rgba(201,178,124,.07)}
+@keyframes mgPan{from{transform:translate3d(0,0,0)}to{transform:translate3d(120px,120px,0)}}
+@keyframes mgSweep{0%,100%{transform:translate3d(-18vw,-14vh,0) rotate(-12deg)}50%{transform:translate3d(18vw,16vh,0) rotate(10deg)}}
+@keyframes mgSpin{to{transform:rotate(360deg)}}
+:root[data-skin=light] .mgbg .pat,:root[data-skin=sand] .mgbg .pat{opacity:.1}
+:root.still .mgbg,html.calm .mgbg{display:none}
+@media(prefers-reduced-motion:reduce){.mgbg *{animation:none!important}}
+/* prayer arc draws itself once */
+html.arcdraw .parc .aprog{stroke-dasharray:var(--len,1200);animation:mgDraw 1.8s cubic-bezier(.3,.7,.2,1) .2s both}
 @keyframes mgDraw{from{stroke-dashoffset:var(--len,1200)}to{stroke-dashoffset:0}}
-@keyframes mgLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes mgPop{0%{transform:scale(1)}40%{transform:scale(1.18) translateY(-3px)}100%{transform:scale(1)}}
-@keyframes mgTick{0%{opacity:.35;transform:translateY(-6px)}100%{opacity:1;transform:none}}
-@keyframes mgGlow{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 0 0 rgba(201,178,124,.45)}50%{box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 0 10px rgba(201,178,124,0)}}
-@keyframes mgSheen{from{background-position:200% 0}to{background-position:-200% 0}}
-html.mg .rv{opacity:0}
-html.mg .rv.in{animation:mgUp .7s cubic-bezier(.16,.84,.3,1) var(--d,0s) both}
-html.mg .band>h2{position:relative}
-html.mg .band>h2.in::after{content:"";position:absolute;inset-inline-start:0;bottom:-6px;width:42px;height:3px;border-radius:3px;background:var(--gold);transform-origin:right;animation:mgLine .9s cubic-bezier(.16,.84,.3,1) .25s both}
-html.mg .parc .aprog{stroke-dasharray:var(--len,1200);animation:mgDraw 1.8s cubic-bezier(.3,.7,.2,1) .2s both}
-html.mg .tabbar [aria-current=page] svg{animation:mgPop .5s cubic-bezier(.3,1.6,.5,1)}
-html.mg .tabbar a,html.mg .tabbar button,html.mg .mng a,html.mg .dlq button,html.mg .opt,html.mg .dl{transition:transform .18s ease,background .2s,border-color .2s}
-html.mg .tabbar a:active,html.mg .tabbar button:active,html.mg .mng a:active,html.mg .dlq button:active,html.mg .opt:active,html.mg .dl:active{transform:scale(.94)}
-html.mg .mpanel:not([hidden]) .mng a{animation:mgUp .45s cubic-bezier(.16,.84,.3,1) both;animation-delay:calc(var(--i,0) * 22ms)}
-html.mg .dlfab{animation:mgGlow 2.8s ease-in-out infinite}
-html.mg .mgtk{display:inline-block;animation:mgTick .35s ease-out}
-@media(prefers-reduced-motion:reduce){html.mg .rv{opacity:1!important;animation:none!important}html.mg *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
-html.still.mg .rv,html.calm.mg .rv{opacity:1;animation:none}
 </style>
 </head>
 <body>
@@ -5793,7 +5789,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796153822'; let pend = false;
+  const BUILD = '1796154005'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -7162,21 +7158,11 @@ self.onmessage = async e => { const m = e.data;
     if ('serviceWorker' in navigator) { navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'precached') offChk(); }); navigator.serviceWorker.addEventListener('controllerchange', offChk); }
     setTimeout(offChk, 1500); }
 
-  // ---------- motion graphics: things glide in as you scroll ----------
-  { const RM = matchMedia('(prefers-reduced-motion: reduce)').matches; const R = document.documentElement;
-    if (!RM && 'IntersectionObserver' in window) { R.classList.add('mg');
-      const SEL = '.band>h2,.band>.lead,.band>.seg,.opt,.dlq button,.dlsg,.dlmood,.offcard,.sone,#sone>*,.msgday,#msgday,.dua,.tday,#lastq,.daily,.qsc,.qscard,.fdcat,.hubc,.sit,.proph details,.dwt details,.twbox,.pt,.mwbig,.card';
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .06 });
-      const scan = () => { const pg = document.body.dataset.pg || 'home'; document.querySelectorAll(SEL).forEach(el => { if (el.dataset.mg || el.closest('#mpanel,#sheet,.tabbar,.chat,[role=dialog]')) return; const sec = el.closest('[data-page]'); if (sec && sec.dataset.page !== pg) return; el.dataset.mg = 1; const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0; el.style.setProperty('--d', Math.min(sib, 8) * 0.06 + 's'); el.classList.add('rv'); io.observe(el); }); };
-      const safety = () => setTimeout(() => document.querySelectorAll('.rv:not(.in)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }), 2200);
-      const run = () => { requestAnimationFrame(() => { scan(); safety(); }); };
-      run(); addEventListener('hashchange', () => setTimeout(run, 60)); setTimeout(run, 1200);
-      new MutationObserver(ms => { if (!ms.some(m => m.target.nodeType === 1 && !m.target.closest('.pcard,#chat,.tabbar,#mpanel'))) return; clearTimeout(window.__mgT); window.__mgT = setTimeout(scan, 250); }).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
-      // the prayer arc draws itself
-      const arc = () => document.querySelectorAll('.parc .aprog').forEach(p => { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 'px'); } catch {} }); arc(); setTimeout(arc, 800);
-      // menu tiles cascade
-      document.querySelectorAll('#mpanel .mng a').forEach((a, i) => a.style.setProperty('--i', i));
-    } }
+  // ---------- motion graphics: moving background + prayer arc drawn once ----------
+  { const bg = document.createElement('div'); bg.className = 'mgbg'; bg.setAttribute('aria-hidden', 'true'); bg.innerHTML = '<i class="beam"></i><i class="beam b2"></i><i class="ring"></i><i class="pat"></i>'; document.body.prepend(bg);
+    if (!sessionStorage.getItem('sk-arc') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const R = document.documentElement;
+      const len = () => document.querySelectorAll('.parc .aprog').forEach(p => { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 'px'); } catch {} });
+      len(); R.classList.add('arcdraw'); try { sessionStorage.setItem('sk-arc', '1'); } catch {} setTimeout(() => R.classList.remove('arcdraw'), 2400); } }
 
   // ---------- أقسام مخصصة يضيفها المشرف في الرئيسية ----------
   {
