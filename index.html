@@ -1671,6 +1671,29 @@ body[data-pg="ai"] .dlfab,body[data-pg="reels"] .dlfab,body.rvopen .dlfab{displa
 .offcard{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;margin:0 0 14px;border-radius:16px;border:1px solid var(--line);background:var(--bg2)}
 .offcard>div{display:grid;gap:3px}.offcard b{font-size:15px}.offcard small{font-size:13px;color:var(--mute);line-height:1.6}
 .offcard.ok{border-color:var(--gold)}.offcard.ok small{color:var(--gold)}.offcard .dl{margin:0;flex:0 0 auto}
+
+/* ---------- motion graphics ---------- */
+.amb{display:none!important}
+@keyframes mgUp{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes mgDraw{from{stroke-dashoffset:var(--len,1200)}to{stroke-dashoffset:0}}
+@keyframes mgLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes mgPop{0%{transform:scale(1)}40%{transform:scale(1.18) translateY(-3px)}100%{transform:scale(1)}}
+@keyframes mgTick{0%{opacity:.35;transform:translateY(-6px)}100%{opacity:1;transform:none}}
+@keyframes mgGlow{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 0 0 rgba(201,178,124,.45)}50%{box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 0 10px rgba(201,178,124,0)}}
+@keyframes mgSheen{from{background-position:200% 0}to{background-position:-200% 0}}
+html.mg .rv{opacity:0}
+html.mg .rv.in{animation:mgUp .7s cubic-bezier(.16,.84,.3,1) var(--d,0s) both}
+html.mg .band>h2{position:relative}
+html.mg .band>h2.in::after{content:"";position:absolute;inset-inline-start:0;bottom:-6px;width:42px;height:3px;border-radius:3px;background:var(--gold);transform-origin:right;animation:mgLine .9s cubic-bezier(.16,.84,.3,1) .25s both}
+html.mg .parc .aprog{stroke-dasharray:var(--len,1200);animation:mgDraw 1.8s cubic-bezier(.3,.7,.2,1) .2s both}
+html.mg .tabbar [aria-current=page] svg{animation:mgPop .5s cubic-bezier(.3,1.6,.5,1)}
+html.mg .tabbar a,html.mg .tabbar button,html.mg .mng a,html.mg .dlq button,html.mg .opt,html.mg .dl{transition:transform .18s ease,background .2s,border-color .2s}
+html.mg .tabbar a:active,html.mg .tabbar button:active,html.mg .mng a:active,html.mg .dlq button:active,html.mg .opt:active,html.mg .dl:active{transform:scale(.94)}
+html.mg .mpanel:not([hidden]) .mng a{animation:mgUp .45s cubic-bezier(.16,.84,.3,1) both;animation-delay:calc(var(--i,0) * 22ms)}
+html.mg .dlfab{animation:mgGlow 2.8s ease-in-out infinite}
+html.mg .mgtk{display:inline-block;animation:mgTick .35s ease-out}
+@media(prefers-reduced-motion:reduce){html.mg .rv{opacity:1!important;animation:none!important}html.mg *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+html.still.mg .rv,html.calm.mg .rv{opacity:1;animation:none}
 </style>
 </head>
 <body>
@@ -4800,9 +4823,7 @@ body[data-pg="ai"] .dlfab,body[data-pg="reels"] .dlfab,body.rvopen .dlfab{displa
 
 
   // ===================== ambient motion =====================
-  { const amb = document.createElement('div'); amb.className = 'amb'; amb.setAttribute('aria-hidden', 'true');
-    amb.innerHTML = Array.from({ length: 16 }, () => `<i style="--x:${(Math.random() * 100).toFixed(1)}%;--s:${(3 + Math.random() * 6).toFixed(1)}px;--t:${(14 + Math.random() * 16).toFixed(1)}s;--dl:-${(Math.random() * 30).toFixed(1)}s;--dx:${(Math.random() * 80 - 40).toFixed(0)}px"></i>`).join('');
-    document.body.prepend(amb); }
+  // floating dots removed at the owner's request
   document.addEventListener('pointerdown', e => { if (document.documentElement.classList.contains('still')) return; const b = e.target.closest('.dl,.sit,.hubc,.fdcat,.slist button,.dwl button,.tchips button,.seg button'); if (!b) return;
     const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, sp = document.createElement('span'); sp.className = 'rip';
     sp.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`; b.appendChild(sp); setTimeout(() => sp.remove(), 650); });
@@ -5772,7 +5793,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796152988'; let pend = false;
+  const BUILD = '1796153822'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -7140,6 +7161,22 @@ self.onmessage = async e => { const m = e.data;
     const ob = $('offbtn'); if (ob) ob.addEventListener('click', async () => { if (!navigator.onLine) { toast('لازم تكون متصل بالنت عشان يتجهّز'); return; } ob.disabled = true; $('offst').textContent = 'يحمّل الملفات للجوال…'; try { const r = await navigator.serviceWorker.ready; (navigator.serviceWorker.controller || r.active).postMessage('precache'); } catch {} let t = 0; const iv = setInterval(async () => { t++; const ok = await offChk(); if (ok || t > 30) { clearInterval(iv); ob.disabled = false; if (ok) toast('جاهز للاستخدام بدون نت'); } }, 1500); });
     if ('serviceWorker' in navigator) { navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'precached') offChk(); }); navigator.serviceWorker.addEventListener('controllerchange', offChk); }
     setTimeout(offChk, 1500); }
+
+  // ---------- motion graphics: things glide in as you scroll ----------
+  { const RM = matchMedia('(prefers-reduced-motion: reduce)').matches; const R = document.documentElement;
+    if (!RM && 'IntersectionObserver' in window) { R.classList.add('mg');
+      const SEL = '.band>h2,.band>.lead,.band>.seg,.opt,.dlq button,.dlsg,.dlmood,.offcard,.sone,#sone>*,.msgday,#msgday,.dua,.tday,#lastq,.daily,.qsc,.qscard,.fdcat,.hubc,.sit,.proph details,.dwt details,.twbox,.pt,.mwbig,.card';
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .06 });
+      const scan = () => { const pg = document.body.dataset.pg || 'home'; document.querySelectorAll(SEL).forEach(el => { if (el.dataset.mg || el.closest('#mpanel,#sheet,.tabbar,.chat,[role=dialog]')) return; const sec = el.closest('[data-page]'); if (sec && sec.dataset.page !== pg) return; el.dataset.mg = 1; const sib = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0; el.style.setProperty('--d', Math.min(sib, 8) * 0.06 + 's'); el.classList.add('rv'); io.observe(el); }); };
+      const safety = () => setTimeout(() => document.querySelectorAll('.rv:not(.in)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }), 2200);
+      const run = () => { requestAnimationFrame(() => { scan(); safety(); }); };
+      run(); addEventListener('hashchange', () => setTimeout(run, 60)); setTimeout(run, 1200);
+      new MutationObserver(ms => { if (!ms.some(m => m.target.nodeType === 1 && !m.target.closest('.pcard,#chat,.tabbar,#mpanel'))) return; clearTimeout(window.__mgT); window.__mgT = setTimeout(scan, 250); }).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
+      // the prayer arc draws itself
+      const arc = () => document.querySelectorAll('.parc .aprog').forEach(p => { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 'px'); } catch {} }); arc(); setTimeout(arc, 800);
+      // menu tiles cascade
+      document.querySelectorAll('#mpanel .mng a').forEach((a, i) => a.style.setProperty('--i', i));
+    } }
 
   // ---------- أقسام مخصصة يضيفها المشرف في الرئيسية ----------
   {
