@@ -1883,6 +1883,22 @@ body.trvon{overflow:hidden}body.trvon .toast{z-index:10080}
 .trlg div{display:grid;gap:2px;padding:9px 12px;border-radius:12px;background:rgba(127,127,127,.07)}
 .trlg i{font-style:normal;font-weight:700;font-size:15px}.trlg small{font-size:13px;color:var(--mute);line-height:1.7}
 .trv .trn{cursor:pointer}
+
+.dlpanel{border:1px solid var(--line);border-radius:18px;background:var(--bg2);padding:12px 14px;margin:0 0 12px;max-height:60vh;overflow-y:auto}
+.dlph{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.dlph b{font-size:15px}.dlph button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(238,237,230,.08);color:var(--ink);font-size:18px;cursor:pointer}
+.dlit{border-top:1px solid var(--line)}.dlit:first-of-type{border-top:0}
+.dlit summary{display:flex;gap:10px;align-items:center;padding:10px 0;cursor:pointer;list-style:none}.dlit summary::-webkit-details-marker{display:none}
+.dlit summary span{flex:1;font-size:14.5px;font-weight:700}.dlit summary small,.dlar small{color:var(--mute);font-size:12px}
+.dlit p{margin:0 0 6px;font-size:15px;line-height:1.9;white-space:pre-wrap}.dlsrc{display:block;color:var(--mute);font-size:12.5px;margin-bottom:6px}
+.dlia{display:flex;gap:6px;padding-bottom:10px}.dlia button,.dlclr{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.dlar{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}.dlar:first-of-type{border-top:0}
+.dlar>button:first-child{flex:1;display:grid;gap:2px;text-align:start;padding:10px 0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer}.dlar span{font-size:14.5px;font-weight:700}
+.dlx{width:30px;height:30px;border-radius:50%;border:0;background:rgba(238,237,230,.06);color:var(--mute);font-size:16px;cursor:pointer}
+.dlclr{margin-top:10px}.dlemp{color:var(--mute);font-size:14px;line-height:1.8;margin:4px 0}
+#ai .aihead button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.twhead .twfsb{margin-inline-start:auto;margin-inline-end:8px}.twfsb{font-weight:700;font-size:17px;display:flex!important;align-items:baseline;justify-content:center;gap:1px}.twfsb small{font-size:11px}
+html[data-twfs=l] .twt{font-size:19.5px!important;line-height:1.85}html[data-twfs=xl] .twt{font-size:22px!important;line-height:1.9}
+.rvsp.on{background:var(--gold,#c9b27c);color:#111;border-color:transparent}
 </style>
 </head>
 <body>
@@ -2377,7 +2393,8 @@ body.trvon{overflow:hidden}body.trvon .toast{z-index:10080}
 
   <section class="band" id="ai" data-page="ai">
     <div class="dlhd"><div><h2>دَليل</h2><p class="dlsub2">دليلك إلى الخير في سدرة: اسأل، ويوديك للمكان على طول</p></div>
-      <div class="aihead"><button type="button" id="aivoice" aria-pressed="false">الرد بالصوت</button><button type="button" id="aikids" aria-pressed="false">وضع الأطفال</button><button type="button" id="ainew">محادثة جديدة</button></div></div>
+      <div class="aihead"><button type="button" id="aivoice" aria-pressed="false">الرد بالصوت</button><button type="button" id="aikids" aria-pressed="false">وضع الأطفال</button><button type="button" id="ainew">محادثة جديدة</button><button type="button" id="aisvb">المحفوظة</button><button type="button" id="aiarb">المحادثات السابقة</button></div></div>
+    <div class="dlpanel" id="dlpanel" hidden></div>
     <div class="dlq" id="dlq">
       <button type="button" data-q="متى الأذان الجاي؟"><b>الأذان الجاي</b><small>كم باقي وموعد الإقامة</small></button>
       <button type="button" data-q="وش أسوي الحين؟"><b>وش أسوي الحين؟</b><small>اقتراح يناسب وقتك</small></button>
@@ -2699,7 +2716,7 @@ body.trvon{overflow:hidden}body.trvon .toast{z-index:10080}
     <p class="snote">التسميع يكشف الكلمات الخطأ والناقصة والزايدة، لكنه ما يحكم على التجويد ولا الحركات بدقة. التعرّف الآلي ممكن يخطئ أحياناً، وتقدر تصحح أي كلمة بالضغط عليها. وراجع حفظك دائماً مع المصحف أو مع شيخ.</p>
   </section>
   <section class="band twp" id="posts" data-page="posts">
-    <div class="twhead"><h2>أثر</h2><button type="button" class="twref" id="twref" aria-label="تحديث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button></div>
+    <div class="twhead"><h2>أثر</h2><button type="button" class="twref twfsb" id="twfsb" aria-label="حجم خط المنشورات">أ<small>أ</small></button><button type="button" class="twref" id="twref" aria-label="تحديث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button></div>
     <p class="lead">اترك أثراً طيباً: آية أو ذكر أو فائدة أو خاطرة، وأعجب وأعد نشر اللي ينفع الناس. «الكلمة الطيبة صدقة» رواه البخاري (٢٩٨٩) ومسلم (١٠٠٩).</p>
     <div class="twwrap">
       <div class="twbox" id="twbox"></div>
@@ -2746,7 +2763,7 @@ body.trvon{overflow:hidden}body.trvon .toast{z-index:10080}
 <div class="twmod" id="twmod" role="dialog" aria-modal="true" aria-label="أثر" hidden><div class="twmi"><div class="twmh"><button type="button" class="twx" id="twmx" aria-label="إغلاق">✕</button><b id="twmt">تعديل المنشور</b><button type="button" class="dl twmsave" id="twmsave">حفظ</button></div><div id="twmb"></div></div></div>
 <div class="twlb" id="twlb" hidden><img id="twlbi" alt=""><button type="button" class="twx" aria-label="إغلاق">✕</button></div>
 <div class="rview" id="rview" role="dialog" aria-modal="true" aria-label="وَمضة" hidden>
-  <div class="rvtop"><button type="button" id="rvx" aria-label="كل المقاطع"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button><button type="button" id="rvlis" aria-label="وضع الاستماع" aria-pressed="false"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.18em"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></button><b>وَمضة</b><button type="button" id="rvsp" class="rvsp" aria-label="سرعة التشغيل">١×</button><button type="button" id="rvau" class="rvsp" aria-label="التالي تلقائياً" aria-pressed="false">تلقائي</button><button type="button" id="rvmu" aria-label="الصوت"></button><button type="button" id="rvup" aria-label="ارفع مقطعك"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div>
+  <div class="rvtop"><button type="button" id="rvx" aria-label="كل المقاطع"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button><button type="button" id="rvlis" aria-label="وضع الاستماع" aria-pressed="false"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.18em"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></button><b>وَمضة</b><button type="button" id="rvsp" class="rvsp" aria-label="سرعة التشغيل">١×</button><button type="button" id="rvau" class="rvsp" aria-label="التالي تلقائياً" aria-pressed="false">تلقائي</button><button type="button" id="rvsl" class="rvsp" aria-label="مؤقت النوم">مؤقت</button><button type="button" id="rvmu" aria-label="الصوت"></button><button type="button" id="rvup" aria-label="ارفع مقطعك"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div>
   <div class="rvs" id="rvs"></div>
   <div class="rvtaf" id="rvtaf" hidden></div>
   <div class="rvdl" id="rvdl" hidden></div>
@@ -4799,6 +4816,7 @@ body.trvon{overflow:hidden}body.trvon .toast{z-index:10080}
   const aiTools = el => { if (!el || el.querySelector('.atools')) return; const t = (el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.textContent : el.textContent).trim(); if (!t || t.length < 2) return; const w = document.createElement('div'); w.className = 'atools';
     const mk = (lb, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = lb; b.addEventListener('click', fn); w.appendChild(b); };
     if ('speechSynthesis' in window) mk('استمع', () => { const ss = speechSynthesis; if (ss.speaking) { ss.cancel(); return; } const u = new SpeechSynthesisUtterance(t.replace(/[﴿﴾«»•]/g, ' ')); u.lang = 'ar-SA'; const v = ss.getVoices().find(x => /^ar/i.test(x.lang)); if (v) u.voice = v; u.rate = .95; ss.speak(u); });
+    mk('حفظ', () => { const L = store.get('sk-aisv', []); const q = el.previousElementSibling && el.previousElementSibling.classList.contains('u') ? el.previousElementSibling.textContent : ''; if (L.some(x => x.t === t)) { toast('محفوظة من قبل'); return; } L.unshift({ t, q, s: (el.querySelector('.aisrc') || {}).textContent || '', at: Date.now() }); store.set('sk-aisv', L.slice(0, 100)); toast('انحفظت في «المحفوظة»'); });
     mk('نسخ', async () => { try { await navigator.clipboard.writeText(t + '\n\nمن «دَليل» في سدرة: ' + SITE); toast('تم النسخ'); } catch { toast('ما قدرت أنسخ'); } });
     if (navigator.share) mk('مشاركة', () => navigator.share({ text: t + '\n\nمن «دَليل» في سدرة', url: SITE }).catch(() => {}));
     el.appendChild(w); };
@@ -4806,7 +4824,23 @@ body.trvon{overflow:hidden}body.trvon .toast{z-index:10080}
   if ($('aivoice')) { const vu = () => { const on = !!store.get('sk-aivo', 0); $('aivoice').setAttribute('aria-pressed', String(on)); $('aivoice').textContent = on ? 'الرد بالصوت: شغّال' : 'الرد بالصوت'; }; vu(); $('aivoice').addEventListener('click', () => { store.set('sk-aivo', store.get('sk-aivo', 0) ? 0 : 1); vu(); if (!store.get('sk-aivo', 0)) try { speechSynthesis.cancel(); } catch {} }); }
   const aiSave = () => { try { const L = [...$('chat').querySelectorAll('.msg')].filter(m => !m.classList.contains('think') && !m.classList.contains('ctx')).slice(-30).map(m => ({ r: m.classList.contains('u') ? 'u' : 'a', t: (m.firstChild && m.firstChild.nodeType === 3 ? m.firstChild.textContent : '') , s: (m.querySelector('.aisrc') || {}).textContent || '' })).filter(x => x.t); store.set('sk-aich', L); } catch {} };
   const aiRestore = () => { const L = store.get('sk-aich', []); if (!Array.isArray(L) || !L.length) return false; L.forEach(x => { const d = chatAdd(x.r, x.t); if (x.s) { const sp = document.createElement('small'); sp.className = 'aisrc'; sp.textContent = x.s; d.appendChild(sp); } if (x.r === 'a') aiTools(d); }); return true; };
-  $('ainew').addEventListener('click', () => { try { speechSynthesis.cancel(); } catch {} $('chat').innerHTML = ''; store.set('sk-aich', []); aiHist = []; aiStarted = false; aiInit(); });
+  $('ainew').addEventListener('click', () => { try { const L0 = store.get('sk-aich', []); if (Array.isArray(L0) && L0.some(x => x.r === 'u')) { const A = store.get('sk-aiarch', []); A.unshift({ at: Date.now(), title: (L0.find(x => x.r === 'u') || {}).t || 'محادثة', L: L0 }); store.set('sk-aiarch', A.slice(0, 20)); } } catch {} try { speechSynthesis.cancel(); } catch {} $('chat').innerHTML = ''; store.set('sk-aich', []); aiHist = []; aiStarted = false; aiInit(); });
+  // ---------- دليل: الإجابات المحفوظة والمحادثات السابقة ----------
+  { const P = $('dlpanel'); const when = t => { const m = Math.round((Date.now() - t) / 60000); if (m < 60) return m < 1 ? 'الحين' : `قبل ${ar(m)} دقيقة`; const h = Math.round(m / 60); if (h < 24) return `قبل ${ar(h)} ساعة`; const d = Math.round(h / 24); return d === 1 ? 'أمس' : `قبل ${ar(d)} أيام`; };
+    let mode = '';
+    const draw = () => { if (!mode) { P.hidden = true; return; } P.hidden = false;
+      if (mode === 'sv') { const L = store.get('sk-aisv', []); P.innerHTML = `<div class="dlph"><b>الإجابات المحفوظة</b><button type="button" data-dx aria-label="إغلاق">×</button></div>${L.length ? L.map((x, i) => `<details class="dlit"><summary><span>${esc(x.q || x.t.slice(0, 60))}</span><small>${when(x.at)}</small></summary><p>${esc(x.t)}</p>${x.s ? `<small class="dlsrc">${esc(x.s)}</small>` : ''}<div class="dlia"><button type="button" data-cp="${i}">نسخ</button><button type="button" data-rm="${i}">حذف</button></div></details>`).join('') : '<p class="dlemp">ما حفظت إجابات للحين. اضغط «حفظ» تحت أي جواب يعجبك ويجي هنا.</p>'}`; }
+      else { const A = store.get('sk-aiarch', []); P.innerHTML = `<div class="dlph"><b>المحادثات السابقة</b><button type="button" data-dx aria-label="إغلاق">×</button></div>${A.length ? A.map((x, i) => `<div class="dlar"><button type="button" data-op="${i}"><span>${esc(String(x.title).slice(0, 70))}</span><small>${when(x.at)} · ${ar(x.L.filter(m => m.r === 'u').length)} سؤال</small></button><button type="button" class="dlx" data-del="${i}" aria-label="احذف المحادثة">×</button></div>`).join('') + '<button type="button" class="dlclr" data-clr>امسح كل المحادثات السابقة</button>' : '<p class="dlemp">لما تضغط «محادثة جديدة»، المحادثة اللي قبلها تنحفظ هنا وتقدر ترجع لها.</p>'}`; }
+      $('aisvb').setAttribute('aria-pressed', String(mode === 'sv')); $('aiarb').setAttribute('aria-pressed', String(mode === 'ar')); };
+    $('aisvb').addEventListener('click', () => { mode = mode === 'sv' ? '' : 'sv'; draw(); });
+    $('aiarb').addEventListener('click', () => { mode = mode === 'ar' ? '' : 'ar'; draw(); });
+    P.addEventListener('click', async e => { const t = e.target;
+      if (t.closest('[data-dx]')) { mode = ''; return draw(); }
+      const cp = t.closest('[data-cp]'); if (cp) { const x = store.get('sk-aisv', [])[+cp.dataset.cp]; try { await navigator.clipboard.writeText(x.t + '\n\nمن «دَليل» في سدرة: ' + SITE); toast('تم النسخ'); } catch { toast('ما قدرت أنسخ'); } return; }
+      const rm = t.closest('[data-rm]'); if (rm) { const L = store.get('sk-aisv', []); L.splice(+rm.dataset.rm, 1); store.set('sk-aisv', L); return draw(); }
+      const dl = t.closest('[data-del]'); if (dl) { const A = store.get('sk-aiarch', []); A.splice(+dl.dataset.del, 1); store.set('sk-aiarch', A); return draw(); }
+      if (t.closest('[data-clr]')) { store.set('sk-aiarch', []); toast('انمسحت المحادثات السابقة'); return draw(); }
+      const op = t.closest('[data-op]'); if (op) { const A = store.get('sk-aiarch', []), x = A[+op.dataset.op]; if (!x) return; $('ainew').click(); const A2 = store.get('sk-aiarch', []).filter(y => y.at !== x.at); store.set('sk-aiarch', A2); $('chat').innerHTML = ''; store.set('sk-aich', x.L); aiRestore(); mode = ''; draw(); toast('رجعت للمحادثة'); } }); }
   { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (SR) { const mb = $('aimic'); mb.hidden = false; let rec = null;
       mb.addEventListener('click', () => { if (rec) { rec.stop(); return; } rec = new SR(); rec.lang = 'ar-SA'; rec.interimResults = true; rec.maxAlternatives = 1; mb.classList.add('on'); let fin = '';
         rec.onresult = e => { let t = ''; for (const r of e.results) { t += r[0].transcript; if (r.isFinal) fin = t; } $('aiin').value = t; };
@@ -5331,6 +5365,7 @@ body.trvon{overflow:hidden}body.trvon .toast{z-index:10080}
       if (T.admin && T.rx && !p.reply_to) R.push([p.pinned ? 'شيل التثبيت' : 'ثبّت المنشور فوق', async () => { try { await fresh(); await sbf('/rest/v1/rpc/post_pin', { method: 'POST', body: { pid: p.id, on_: !p.pinned } }); p.pinned = !p.pinned; toast(p.pinned ? 'تثبّت المنشور' : 'انشال التثبيت'); load(true); } catch { toast('ما صار'); } }]);
       R.push([svHas(p.id) ? 'إزالة من المحفوظة' : 'حفظ', () => svTog(p.id)], ['مشاركة كصورة', () => shareImg(p)]);
       R.push(['نسخ النص', () => { navigator.clipboard.writeText(p.body || '').then(() => toast('تم النسخ')).catch(() => {}); }]);
+      if (p.body && 'speechSynthesis' in window) R.push([speechSynthesis.speaking ? 'أوقف القراءة' : 'استمع للمنشور', () => { const ss = speechSynthesis; if (ss.speaking) { ss.cancel(); return; } const u = new SpeechSynthesisUtterance(String(p.body).replace(/[﴿﴾«»#]/g, ' ')); u.lang = 'ar-SA'; const v = ss.getVoices().find(x => /^ar/i.test(x.lang)); if (v) u.voice = v; u.rate = .95; ss.speak(u); }]);
       m.innerHTML = R.map(([l, , c], i) => `<button type="button" data-i="${i}" class="${c || ''}">${l}</button>`).join(''); m.addEventListener('click', e => { e.stopPropagation(); const b2 = e.target.closest('[data-i]'); if (!b2) return; const keep = R[+b2.dataset.i][1](); if (!keep) closeMenu(); });
       document.body.appendChild(m); const r = btn.getBoundingClientRect(); const w = m.offsetWidth; m.style.top = (r.bottom + scrollY + 4) + 'px'; m.style.left = Math.max(8, Math.min(innerWidth - w - 8, (document.dir === 'rtl' || document.documentElement.dir === 'rtl' ? r.left : r.right - w))) + 'px'; MN = m; };
     document.addEventListener('click', e => { if (MN && !MN.contains(e.target) && !e.target.closest('[data-menu]')) closeMenu(); });
@@ -5998,7 +6033,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796162973'; let pend = false;
+  const BUILD = '1796163155'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -7702,6 +7737,12 @@ self.onmessage = async e => { const m = e.data;
     if (!sessionStorage.getItem('sk-arc') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const R = document.documentElement;
       const len = () => document.querySelectorAll('.parc .aprog').forEach(p => { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 'px'); } catch {} });
       len(); R.classList.add('arcdraw'); try { sessionStorage.setItem('sk-arc', '1'); } catch {} setTimeout(() => R.classList.remove('arcdraw'), 2400); } }
+
+  // ---------- أثر: حجم خط المنشورات ----------
+  { const FS = ['', 'l', 'xl']; const ap = () => { document.documentElement.dataset.twfs = FS[store.get('sk-twfs', 0)] || ''; }; ap(); const b = $('twfsb'); if (b) b.addEventListener('click', () => { const n = (store.get('sk-twfs', 0) + 1) % 3; store.set('sk-twfs', n); ap(); toast(['خط المنشورات: عادي', 'خط المنشورات: كبير', 'خط المنشورات: أكبر'][n]); }); }
+  // ---------- وَمضة: مؤقت النوم ----------
+  { const b = $('rvsl'); if (b) { const ST = [0, 15, 30, 60]; let k = 0, tm = null, end = 0, iv = null; const ui = () => { if (!k) { b.textContent = 'مؤقت'; b.classList.remove('on'); return; } const m = Math.max(1, Math.ceil((end - Date.now()) / 60000)); b.textContent = ar(m) + 'د'; b.classList.add('on'); };
+      b.addEventListener('click', () => { k = (k + 1) % ST.length; clearTimeout(tm); clearInterval(iv); if (ST[k]) { end = Date.now() + ST[k] * 60000; tm = setTimeout(() => { k = 0; clearInterval(iv); ui(); try { document.querySelectorAll('#rvs video').forEach(v => v.pause()); } catch {} if (window.rlClose) window.rlClose(); toast('انتهى مؤقت النوم، تصبح على خير'); }, ST[k] * 60000); iv = setInterval(ui, 30000); toast(`تقف وَمضة بعد ${ar(ST[k])} دقيقة`); } else toast('ألغيت مؤقت النوم'); ui(); }); ui(); } }
 
   // ---------- أقسام مخصصة يضيفها المشرف في الرئيسية ----------
   {
