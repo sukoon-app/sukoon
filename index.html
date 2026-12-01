@@ -4722,9 +4722,10 @@ body[data-pg="ai"] .dlfab,body[data-pg="reels"] .dlfab,body.rvopen .dlfab{displa
   const bellUI = () => { const b = $('bell'); const has = 'Notification' in window; const g = has && Notification.permission === 'granted'; b.classList.toggle('on', g); b.classList.toggle('off', !g); b.setAttribute('aria-label', g ? 'التنبيهات مفعّلة، اضغط لإعداداتها' : 'تفعيل التنبيهات'); };
   $('bell').addEventListener('click', async () => {
     if (!('Notification' in window)) { toast('المتصفح هذا ما يدعم التنبيهات. أضف التذكيرات لتقويم جوالك من قسم التذكيرات.'); go('remind'); return; }
+    if (window.skPushEnable && 'PushManager' in window) { window.skPushEnable(); return; }
     if (Notification.permission === 'granted') { go('remind'); return; }
     if (Notification.permission === 'denied') { toast('التنبيهات مقفلة من إعدادات المتصفح. فعّلها من هناك، أو أضف التذكيرات لتقويم جوالك.'); go('remind'); return; }
-    try { const r = await Notification.requestPermission(); bellUI(); if (r === 'granted') { toast('تم تفعيل التنبيهات. تقدر تحدد أوقاتها من قسم التذكيرات.'); try { new Notification('سدرة', { body: 'تم تفعيل التنبيهات، الله يعينك على الذكر والطاعة.', icon: 'icon.png' }); } catch {} } else toast('ما تم السماح بالتنبيهات. تقدر تضيف التذكيرات لتقويم جوالك من قسم التذكيرات.'); } catch { go('remind'); }
+    try { const r = await Notification.requestPermission(); bellUI(); if (r === 'granted') { toast('تم تفعيل التنبيهات. تقدر تحدد أوقاتها من قسم التذكيرات.'); try { navigator.serviceWorker.ready.then(r => r.showNotification('سدرة', { body: 'تم تفعيل التنبيهات، الله يعينك على الذكر والطاعة.', icon: 'icon-192.png', dir: 'rtl', lang: 'ar' })).catch(() => {}); } catch {} } else toast('ما تم السماح بالتنبيهات. تقدر تضيف التذكيرات لتقويم جوالك من قسم التذكيرات.'); } catch { go('remind'); }
   });
   bellUI();
 
@@ -5766,7 +5767,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796147879'; let pend = false;
+  const BUILD = '1796152300'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -6324,6 +6325,7 @@ self.onmessage = async e => { const m = e.data;
       b.disabled = true; pushSt('يفعّل…'); try { const perm = await Notification.requestPermission(); if (perm !== 'granted') { pushSt('ما سمحت بالإشعارات. فعّلها من إعدادات المتصفح للموقع وجرّب مرة ثانية.'); b.disabled = false; return; }
         swReg = swReg || await navigator.serviceWorker.ready; let sub = await swReg.pushManager.getSubscription(); if (!sub) { let key = null; try { key = await window.skSB.sbf('/rest/v1/rpc/push_public_key', { method: 'POST', body: {}, auth: false }); } catch {} if (!key) { pushSt('خدمة الإشعارات تتجهّز، جرّب بعد دقيقة.'); b.disabled = false; return; } sub = await swReg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(key) }); } store.set('sk-push', 1); await pushSync(true); toast('تفعّلت الإشعارات الحقيقية'); } catch (e) { pushSt('ما قدرت أفعّلها: ' + (e && e.message || 'خطأ')); } b.disabled = false; pushUI(); };
     document.addEventListener('click', e => { if (e.target.closest('#pushbtn')) pushToggle(); });
+    window.skPushEnable = async () => { if (!canSW) { go('remind'); return; } if (store.get('sk-push', 0) === 1 && Notification.permission === 'granted') { go('remind'); toast('الإشعارات الحقيقية مفعّلة. تقدر ترسل إشعار تجريبي من هنا.'); return; } go('remind'); setTimeout(() => { const pb = $('pushbtn'); if (pb) pb.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300); await pushToggle(); };
     document.addEventListener('click', async e => { if (!e.target.closest('#pushtest')) return; const b = $('pushtest'); b.disabled = true; pushSt('نرسل إشعار تجريبي… يوصلك خلال دقيقة تقريباً، تقدر تقفل الموقع.'); const ok = await pushSync('test'); b.disabled = false; if (!ok) pushSt('ما قدرنا نرسل، تأكد من الاتصال وجرّب مرة ثانية.'); setTimeout(pushUI, 90e3); });
     // ---- share-to-Wamda (from the phone's share sheet)
     const takeShared = async () => { if (!new URLSearchParams(location.search).has('shared')) return; try { const c = await caches.open('sukoon-share'); const r = await c.match('./__shared-video'); if (!r) return; const blob = await r.blob(); const name = decodeURIComponent(r.headers.get('X-Name') || 'video.mp4'); await c.delete('./__shared-video'); history.replaceState(null, '', location.pathname + '#/reels'); const f = new File([blob], name, { type: blob.type || 'video/mp4' }); setTimeout(() => window.rlUpload && window.rlUpload(f), 1200); } catch {} };

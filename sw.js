@@ -1,17 +1,30 @@
 // سدرة: service worker (offline basics, share-to-Wamda, push notifications)
-const V = 'sukoon-v2';
-const STATIC = /\/(fonts|images|tafsir|frames|adhan|js\/ort)\/|quran\.json$|\.(png|jpg|woff2?|ttf)$/;
-self.addEventListener('install', e => { self.skipWaiting(); });
+const V = 'sukoon-v3';
+const STATIC = /\/(fonts|images|tafsir|frames|adhan|js)\/|\.(png|jpg|jpeg|svg|webp|woff2?|ttf|mp3)$/;
+const PRE = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'quran.json', 'duas.json', 'adiya.json', 'fadail.json', 'ibadat.json', 'more.json', 'lib.json', 'quiz.json', 'stories.json', 'topics.json', 'dawah.json', 'clips.json', 'i18n.json'];
+const SKIP = /(version|ehsan|gold)\.json$|\/videos\//;
+const keyOf = u => { const x = new URL(u); x.search = ''; x.hash = ''; return x.href; };
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => Promise.all(PRE.map(f => fetch(f, { cache: 'reload' }).then(r => r.ok && c.put(keyOf(new URL(f, self.registration.scope).href), r)).catch(() => {}))))); });
 self.addEventListener('activate', e => { e.waitUntil((async () => { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith('sukoon-') && k !== V && k !== 'sukoon-share').map(k => caches.delete(k))); await self.clients.claim(); })()); });
+// network first (gives up after a few seconds on a weak connection), then the saved copy
+const netFirst = async (req, key, ms) => {
+  const c = await caches.open(V);
+  const net = fetch(req).then(r => { if (r.ok && r.type !== 'opaque') c.put(key, r.clone()); return r; });
+  const hit = () => c.match(key) .then(h => h || caches.match(key, { ignoreSearch: true }));
+  try { return await Promise.race([net, new Promise((_, rj) => setTimeout(() => rj(0), ms))]); }
+  catch { const h = await hit(); if (h) return h; return net; }
+};
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method === 'POST' && u.searchParams.has('share-target')) {
     e.respondWith((async () => { try { const fd = await e.request.formData(); const f = fd.get('video'); if (f && f.size) { const c = await caches.open('sukoon-share'); await c.put('./__shared-video', new Response(f, { headers: { 'Content-Type': f.type || 'video/mp4', 'X-Name': encodeURIComponent(f.name || 'video.mp4') } })); } } catch (err) {} return Response.redirect('./?shared=1#/reels', 303); })());
     return;
   }
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  if (e.request.mode === 'navigate') { e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(V).then(c => c.put('./', cp)); return r; }).catch(() => caches.match('./'))); return; }
-  if (STATIC.test(u.pathname)) e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => { if (r.ok) { const cp = r.clone(); caches.open(V).then(c => c.put(e.request, cp)); } return r; })));
+  if (e.request.method !== 'GET' || u.origin !== location.origin || e.request.headers.has('range')) return;
+  if (e.request.mode === 'navigate') { e.respondWith(netFirst(e.request, keyOf(new URL('./', self.registration.scope).href), 4000)); return; }
+  if (SKIP.test(u.pathname)) return;
+  if (STATIC.test(u.pathname)) { e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(r => { if (r.ok) { const cp = r.clone(); caches.open(V).then(c => c.put(keyOf(e.request.url), cp)); } return r; }))); return; }
+  if (/\.json$/.test(u.pathname)) e.respondWith(netFirst(e.request, keyOf(e.request.url), 3500));
 });
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { title: 'سدرة', body: e.data ? e.data.text() : '' }; }
