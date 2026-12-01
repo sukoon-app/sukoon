@@ -1690,6 +1690,75 @@ body[data-pg="ai"] .dlfab,body[data-pg="reels"] .dlfab,body.rvopen .dlfab{displa
 /* prayer arc draws itself once */
 html.arcdraw .parc .aprog{stroke-dasharray:var(--len,1200);animation:mgDraw 1.8s cubic-bezier(.3,.7,.2,1) .2s both}
 @keyframes mgDraw{from{stroke-dashoffset:var(--len,1200)}to{stroke-dashoffset:0}}
+
+/* ---------- مصحف الترتيل ---------- */
+.tvtop,.tvbot,.tvpnl{display:none}
+.reader.tmv{--rbg:#f7f5f4;--rpg:#f7f5f4;--rink:#0c0c0c;--rnum:#111;background:#f7f5f4;color:#0c0c0c}
+.reader.tmv .rbar,.reader.tmv .rnav,.reader.tmv .credit,.reader.tmv .fphint,.reader.tmv #stitle,.reader.tmv .rthp{display:none!important}
+.reader.tmv .tvtop{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 12px 10px;background:#f1efee;border-bottom:1px solid #dcd8d6;color:#111;flex:0 0 auto}
+.tvib{flex:0 0 auto;width:40px;height:40px;border:0;background:none;color:#111;display:grid;place-items:center;padding:0;cursor:pointer}.tvib svg{width:27px;height:27px}
+.tvinfo{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:9px;border:1px solid #bdb8b5;background:linear-gradient(#e9e6e4,#dedad8);color:#222;font:inherit;text-align:start;cursor:pointer}
+.tvinfo span{flex:1;min-width:0;display:grid}.tvinfo b{font:700 17px/1.25 Amiri,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tvinfo small{font-size:12px;color:#444;white-space:nowrap}
+.tvinfo i{flex:0 0 auto;color:#9a9593;display:grid}.tvinfo i svg{width:26px;height:26px}.tvinfo.mk i{color:#b0892f}
+.reader.tmv .rbody{padding:6px 10px 4px!important;background:#f7f5f4}
+.reader.tmv .page{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;padding:4px 4px!important}
+.reader.tmv .ayat{color:#0c0c0c;text-align:justify;text-align-last:center}
+.reader.tmv .ayat .ay.mark{background:none}
+.reader.tmv .ayat .shead{position:relative;margin:6px 0 4px!important;padding:5px!important;border:2.5px solid #111!important;border-radius:2px!important;background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(0,0,0,.09) 5px 6px),repeating-linear-gradient(-45deg,transparent 0 5px,rgba(0,0,0,.09) 5px 6px)!important;text-align:center}
+.reader.tmv .ayat .shead b{display:block;width:58%;margin:0 auto;padding:.1em 0;border:1.5px solid #111;border-radius:99px;background:#f7f5f4;font:700 1.05em/1.5 "Sukoon Quran",Amiri,serif;color:#111}
+.reader.tmv .ayat .shead small{display:none}
+.reader.tmv .ayat .basm{text-align:center;color:#111}
+.reader.tmv .ayat .m{color:#111;margin:0 .12em}
+.reader.tmv .ayat .m.mc{padding:0!important;box-sizing:border-box;min-height:0!important;max-height:none;display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;border:1.4px solid #222;box-shadow:0 0 0 1.5px #f7f5f4,0 0 0 2.6px #222;font:600 .52em/1 "IBM Plex Sans Arabic",system-ui,sans-serif;vertical-align:.25em;letter-spacing:0}
+.reader.tmv #ayat.tsmon .w{background:linear-gradient(transparent 80%,rgba(0,0,0,.14) 80%)}
+.reader.tmv #ayat.tsmon .w.ok{color:#0c0c0c;background:none}.reader.tmv #ayat.tsmon .w.bad{color:#d0312d;background:rgba(208,49,45,.1)}.reader.tmv #ayat.tsmon .w.skip{color:#c77700;background:rgba(199,119,0,.1)}
+.reader.tmv #ayat.tsmon .w.nx{background:linear-gradient(transparent 76%,#22c55e 76%)}
+.reader.tmv.tvshow #ayat.tsmon .w:not(.ok):not(.bad):not(.skip){color:#0c0c0c!important;opacity:.38}
+.reader.tmv.tvshow #ayat.tsmon .w.nx{opacity:1}
+.reader.tmv .tvbot{display:flex;align-items:center;gap:10px;flex:0 0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#f7f5f4;border-top:1px solid #e6e2e0}
+.tvmic{flex:0 0 auto;width:78px;height:78px;border-radius:50%;border:0;color:#fff;background:radial-gradient(circle at 35% 30%,#9ef0b7,#34d17a 55%,#20b866);box-shadow:0 0 0 0 rgba(52,209,122,.5),0 10px 26px rgba(34,197,94,.45);display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+.tvmic svg{width:38px;height:38px}.tvmic:active{transform:scale(.93)}
+.tvmic[aria-pressed=true]{animation:tmPulse 1.4s ease-out infinite}
+.tvmic.pz{background:radial-gradient(circle at 35% 30%,#d9d9d9,#a7a7a7 60%,#8c8c8c);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+@keyframes tmPulse{0%{box-shadow:0 0 0 0 rgba(52,209,122,.55),0 10px 26px rgba(34,197,94,.45)}100%{box-shadow:0 0 0 22px rgba(52,209,122,0),0 10px 26px rgba(34,197,94,.45)}}
+.tvst{order:-1;flex:1 0 100%;min-width:0;font-size:13px;color:#555;line-height:1.4;text-align:center;margin:-4px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reader.tmv .tvbot{flex-wrap:wrap;padding-top:8px}
+.tvbot .tvmic{margin-inline-end:auto}
+.reader.tmv .ayat .ay{background:none!important;box-shadow:none!important}
+.tvrb{flex:0 0 auto;height:52px;min-width:52px;border-radius:99px;border:0;background:#fff;color:#111;box-shadow:0 2px 10px rgba(0,0,0,.12);display:grid;place-items:center;padding:0 14px;font:700 16px/1 inherit;cursor:pointer}
+.tvrb svg{width:25px;height:25px}.tvrb.tverrb{padding:0 20px}
+#tveye .sl{display:none}#tveye[aria-pressed=true] .sl{display:inline}
+.tverrb.has{color:#c0392b}
+.reader.tmv .tvpnl:not([hidden]){display:block;position:absolute;inset:auto 0 0 0;max-height:78%;overflow-y:auto;z-index:6;background:#fff;color:#111;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.25);padding:16px 16px calc(18px + env(safe-area-inset-bottom));animation:tmUp .25s ease both}
+@keyframes tmUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.tvpnl h4{margin:0 0 10px;font-size:17px;display:flex;align-items:center;justify-content:space-between}
+.tvpnl h4 button{border:0;background:#eee;border-radius:99px;width:34px;height:34px;font-size:18px;cursor:pointer;color:#111}
+.tvpnl input{width:100%;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid #ccc;background:#fafafa;color:#111;margin-bottom:10px}
+.tvpnl .tvsl{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.tvpnl .tvsl button{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid #e3e3e3;background:#fafafa;color:#111;font:inherit;font-size:15px;text-align:start;cursor:pointer}
+.tvpnl .tvsl button small{margin-inline-start:auto;color:#888;font-size:12px}
+.tvpnl .tvsl button i{font-style:normal;color:#888;font-size:12px;min-width:22px}
+.tvpnl .tvrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tvpnl .tvrow button,.tvpnl .tvbtn{padding:10px 14px;border-radius:99px;border:1px solid #ddd;background:#f4f4f4;color:#111;font:inherit;font-size:14px;cursor:pointer}
+.tvpnl .tvbtn.pri{background:#111;color:#fff;border-color:#111}
+.tvpnl .tverr{display:grid;gap:8px;margin-bottom:12px}
+.tvpnl .tverr div{padding:10px 12px;border-radius:12px;background:#fff4f2;border:1px solid #f3d2cc;font-size:14px;line-height:1.8}
+.tvpnl .tverr b{font-family:"Sukoon Quran",Amiri,serif;font-size:17px}
+.tvpnl .tvtg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid #eee;font-size:15px}
+.tvpnl .tvtg input{width:auto;margin:0;transform:scale(1.3)}
+.tvpnl .mn{color:#777;font-size:13px;line-height:1.7;margin:6px 0 0}
+body.tmvon #rtsmbar{left:12px;right:12px;bottom:calc(112px + env(safe-area-inset-bottom));max-width:520px;background:#fff;color:#111;border:1px solid #e3e3e3;border-radius:16px;padding:8px 12px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+body.tmvon #rtsmbar p{margin:4px 0;font-size:13px;color:#333}
+body.tmvon #rtsmbar button{background:#f4f4f4;color:#111;border-color:#ddd;padding:6px 12px;font-size:13px}
+body.tmvon #rtsmbar .rtsmp{background:#eee}body.tmvon #rtsmbar .rtsmp i{background:#22c55e}
+body.tmvon #rtsmmic{display:none}
+body.tvpo #rtsmbar{display:none!important}
+body.tmvon #rtsmbar:not(:has(#rtsmnext)){display:none}
+.tvst{cursor:pointer}
+.tvst small{color:#999;font-size:11.5px;margin-inline-start:6px}
+.tmvopen{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;margin:0 0 14px;border-radius:20px;border:1px solid var(--gold);background:linear-gradient(135deg,rgba(201,178,124,.18),var(--bg2));color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.tmvopen span{flex:1;display:grid;gap:4px}.tmvopen b{font-size:18px}.tmvopen small{font-size:13px;color:var(--mute);line-height:1.6}
+.tmvopen i{flex:0 0 auto;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 30%,#9ef0b7,#34d17a 55%,#20b866)}.tmvopen i svg{width:28px;height:28px}
 </style>
 </head>
 <body>
@@ -2464,6 +2533,7 @@ html.arcdraw .parc .aprog{stroke-dasharray:var(--len,1200);animation:mgDraw 1.8s
   <section class="band tsm" id="tasmee" data-page="tasmee">
     <h2>ترتيل</h2>
     <p class="lead">سمّع من حفظك بصوتك، والآيات تنكشف كلمة كلمة مع قراءتك، ويطلع لك وش الصح ووش الغلط بعد كل آية.</p>
+    <button type="button" class="tmvopen" id="tmvopen"><span><b>مصحف الترتيل</b><small>سمّع على صفحات المصحف نفسها، والكلمات تنكشف مع قراءتك</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i></button>
     <div class="tmcard tmgoal" id="tmgoal"></div>
     <div class="tmcard" id="tmerr"></div>
     <div class="tmcard" id="tmsetup">
@@ -2576,6 +2646,12 @@ html.arcdraw .parc .aprog{stroke-dasharray:var(--len,1200);animation:mgDraw 1.8s
     <div class="raud"><button type="button" id="rplay" class="rplay" aria-label="استمع للسورة"></button><select class="recsel rrec" aria-label="اختر القارئ"></select></div>
   </div>
   <div class="rthp" id="rthp" hidden role="dialog" aria-label="مظهر المصحف"></div>
+  <div class="tvtop" id="tvtop">
+    <button type="button" class="tvib" id="tvmenu" aria-label="السور والصفحات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <button type="button" class="tvinfo" id="tvinfo" aria-label="اختر سورة أو صفحة"><span><b id="tvisur"></b><small id="tviloc"></small></span><i id="tvimark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h9v18l-4.5-3.6L6 21z"/><path d="M15 3h3v18l-3-2.4z" opacity=".6"/></svg></i></button>
+    <button type="button" class="tvib" id="tvsrch" aria-label="ابحث عن سورة أو صفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg></button>
+    <button type="button" class="tvib" id="tvset" aria-label="إعدادات الترتيل"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1L11 21h4l.4-2.9c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
+  </div>
   <div class="fphint" id="fphint">اسحب للتقليب · اضغط على أي آية لتفسيرها · اضغط على عنوان الصفحة لإظهار الأزرار</div>
   <div class="rbody" id="rbody">
     <div class="page">
@@ -2587,6 +2663,14 @@ html.arcdraw .parc .aprog{stroke-dasharray:var(--len,1200);animation:mgDraw 1.8s
     <p class="credit">اضغط على أي آية لقراءة تفسيرها وحفظ موضع وقوفك. التفسير من «التفسير الميسر» (مجمع الملك فهد لطباعة المصحف الشريف).</p>
     <p class="credit">نص المصحف بالرسم العثماني من <a href="https://quranenc.com" rel="noopener">موسوعة القرآن الكريم</a>، عبر مشروع quran-json (CC BY-SA 4.0).</p>
   </div>
+  <div class="tvbot" id="tvbot">
+    <button type="button" class="tvmic" id="tvmic" aria-label="ابدأ التسميع" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+    <span class="tvst" id="tvst">اضغط المايك وسمّع</span>
+    <button type="button" class="tvrb" id="tveye" aria-label="إخفاء النص وإظهاره" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="sl" d="M4 4l16 16"/></svg></button>
+    <button type="button" class="tvrb" id="tvbook" aria-label="المصحف العادي"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 5.5C4.6 4.3 8 4.4 11 6v14c-3-1.6-6.4-1.7-9-.5zM13 6c3-1.6 6.4-1.7 9-.5v14c-2.6-1.2-6-1.1-9 .5z"/></svg></button>
+    <button type="button" class="tvrb tverrb" id="tverrb">أخطاء</button>
+  </div>
+  <div class="tvpnl" id="tvpnl" hidden></div>
 </div>
 
 <nav class="tabbar" id="tabbar" aria-label="التنقل السريع"><a href="#/home" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-5.5h-5V21H5a1 1 0 0 1-1-1z'/></svg><span class="tl">الرئيسية</span></a><a href="#/quran" data-go="quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z'/><path d='M12 6v13.5'/></svg><span class="tl">القرآن</span></a><a href="#/salah" data-go="salah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 21V11l8-5 8 5v10M9 21v-4.5a3 3 0 0 1 6 0V21M12 6V2.5M2.5 21h19'/></svg><span class="tl">الصلاة</span></a><a href="#/tasmee" data-go="tasmee" class="tbtr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg><span class="tl">ترتيل</span></a><a href="#/posts" data-go="posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="tl">أثر</span></a><a href="#/reels" data-go="reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M4 8h16M9 3l3 5M14.5 3l3 5"/><path d="m10.5 12 4 2.5-4 2.5z"/></svg><span class="tl">وَمضة</span></a><button type="button" id="tbsearch" data-gsopen aria-label="البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="tl">بحث</span></button><button type="button" id="tbmore" aria-expanded="false" aria-controls="mpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='4' y='4' width='6.5' height='6.5' rx='1.8'/><rect x='13.5' y='4' width='6.5' height='6.5' rx='1.8'/><rect x='4' y='13.5' width='6.5' height='6.5' rx='1.8'/><rect x='13.5' y='13.5' width='6.5' height='6.5' rx='1.8'/></svg><span class="tl">المزيد</span></button></nav>
@@ -3017,7 +3101,7 @@ html.arcdraw .parc .aprog{stroke-dasharray:var(--len,1200);animation:mgDraw 1.8s
   const locTxt = (s2, a) => { const abs = CUM[s2] + a, hz = hizbOf(abs); return { page: pageOfSA(s2, a), juz: juzOf(abs), hizb: hz.h, q: hz.q, txt: `صفحة ${ar(pageOfSA(s2, a))} · الجزء ${ar(juzOf(abs))} · ${QTR[hz.q]}الحزب ${ar(hz.h)}` }; };
   const openS = async (i, ayah) => { await loadQ(); const s2 = Math.max(0, Math.min(113, i)), a = Math.max(1, Math.min(VC[s2], ayah || 1)); return openP(pageOfSA(s2, a), s2, a); };
   const openP = async (p, fs, fa) => {
-    await loadQ(); p = Math.max(1, Math.min(604, p)); rPage = p;
+    await loadQ(); p = Math.max(1, Math.min(604, p)); rPage = p; window.skRP = p;
     const from = PG[p - 1], to = (p < 604 ? PG[p] : 6237) - 1; const [s1, a1] = absSA(from); cur = s1;
     let h = '', open = false;
     for (let abs = from; abs <= to; abs++) { const [s2, a] = absSA(abs);
@@ -3040,7 +3124,7 @@ html.arcdraw .parc .aprog{stroke-dasharray:var(--len,1200);animation:mgDraw 1.8s
   let qmWL = null; const qmLock = async () => { try { if (navigator.wakeLock && !qmWL) { qmWL = await navigator.wakeLock.request('screen'); qmWL.addEventListener('release', () => { qmWL = null; }); } } catch {} };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && document.body.classList.contains('qmode')) qmLock(); });
   $('qmode').addEventListener('click', async () => { document.body.classList.add('qmode'); const g = store.get('sk-mark', null) || store.get('sk-pos', null) || { s: store.get('sk-last', 0), a: 1 }; await openS(g.s || 0, g.a || 1); qmLock(); toast('وضع القرآن: «استمع» للتلاوة، واضغط أي آية لتفسيرها'); });
-  const closeR = () => { if (window.rtsmStop) window.rtsmStop(); document.body.classList.remove('qmode'); try { if (qmWL) { qmWL.release(); qmWL = null; } } catch {} closeT(); fpExitFS(); const r = $('reader'); r.classList.remove('open'); r.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; };
+  const closeR = () => { if (window.rtsmStop) window.rtsmStop(); if (window.tmvLeave) window.tmvLeave(true); document.body.classList.remove('qmode'); try { if (qmWL) { qmWL.release(); qmWL = null; } } catch {} closeT(); fpExitFS(); const r = $('reader'); r.classList.remove('open'); r.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; };
   const setQs = n => { qs = Math.max(20, Math.min(48, n)); if (!$('reader').classList.contains('fp')) $('reader').style.setProperty('--qs', qs + 'px'); store.set('sk-qs', qs); };
   setQs(qs);
   $('slist').addEventListener('click', e => { const b = e.target.closest('.sbtn'); if (b) openS(+b.dataset.s); });
@@ -3095,6 +3179,7 @@ html.arcdraw .parc .aprog{stroke-dasharray:var(--len,1200);animation:mgDraw 1.8s
     if (on) { if (!quiet && R.requestFullscreen && R.classList.contains('open')) R.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); const h = $('fphint'), nH = +(store.get('sk-fph', 0) || 0); h.classList.remove('on'); if (nH < 4) { store.set('sk-fph', nH + 1); void h.offsetWidth; h.classList.add('on'); clearTimeout(fpHT); fpHT = setTimeout(() => h.classList.remove('on'), 3500); const off = () => { h.classList.remove('on'); ['pointerdown', 'keydown', 'wheel'].forEach(ev => document.removeEventListener(ev, off, true)); }; ['pointerdown', 'keydown', 'wheel'].forEach(ev => document.addEventListener(ev, off, true)); } requestAnimationFrame(fpFit); }
     else { fpExitFS(); R.style.setProperty('--qs', qs + 'px'); } }
   $('rfp').addEventListener('click', e => { e.stopPropagation(); fpSet(!$('reader').classList.contains('fp')); });
+  window.skFp = (on, q) => fpSet(on, q); window.skFpFit = () => fpFit();
   $('rbody').addEventListener('click', e => { const R = $('reader'); if (!R.classList.contains('fp') || e.target.closest('.ay,button,a')) return; R.classList.toggle('bars'); });
   addEventListener('resize', () => { if ($('reader').classList.contains('fp')) { clearTimeout(fpHT); fpHT = setTimeout(fpFit, 120); } });
   document.addEventListener('fullscreenchange', () => { if ($('reader').classList.contains('fp')) setTimeout(fpFit, 150); });
@@ -5789,7 +5874,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796154005'; let pend = false;
+  const BUILD = '1796155809'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -7013,12 +7098,15 @@ self.onmessage = async e => { const m = e.data;
     const prog = () => { const n = RT.W.length, d = RT.i; const pb = $('rtsmpb'); if (pb) pb.style.width = (n ? Math.round(d / n * 100) : 0) + '%'; const bad = RT.W.filter(w => w.st === 'bad' || w.st === 'skip').length; const st = $('rtsmst'); if (st) st.textContent = d >= n ? 'خلصت الصفحة' : `${ar(d)} من ${ar(n)} كلمة${bad ? ' · ' + (bad === 1 ? 'خطأ واحد' : bad === 2 ? 'خطآن' : ar(bad) + (bad <= 10 ? ' أخطاء' : ' خطأ')) : ''}`; const nx = RT.W[RT.i]; document.querySelectorAll('#ayat .w.nx').forEach(x => x.classList.remove('nx')); if (nx) { nx.el.classList.add('nx'); if (nx.el.getBoundingClientRect().top > innerHeight * .65) nx.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
     const mark = (w, st, said) => { w.st = st; w.el.classList.add(st); if (said) w.said = said; if (st === 'bad' || st === 'skip') { RT.mistakes.push({ s: w.s, a: w.a, k: st === 'bad' ? 'b' : 's', said: said || '', r: w.t }); if (navigator.vibrate && store.get('sk-tmset', {}).vib) navigator.vibrate(60); } };
     const feed = word => { if (RT.i >= RT.W.length) return; const cur = RT.W[RT.i]; const m0 = same(word, cur.t);
-      if (m0 === 1) { mark(cur, 'ok'); RT.i++; }
+      if (m0 === 1) { mark(cur, 'ok'); RT.i++; RT.miss = ''; }
       else { let k = -1; for (let j = 1; j <= 3 && RT.i + j < RT.W.length; j++) if (same(word, RT.W[RT.i + j].t) === 1) { k = j; break; }
-        if (k > 0) { for (let j = 0; j < k; j++) mark(RT.W[RT.i + j], 'skip'); mark(RT.W[RT.i + k], 'ok'); RT.i += k + 1; }
-        else if (m0 === .5) { mark(cur, 'bad', word); RT.i++; } }
+        if (k > 0) { for (let j = 0; j < k; j++) { if (j === k - 1 && RT.miss) mark(RT.W[RT.i + j], 'bad', RT.miss); else mark(RT.W[RT.i + j], 'skip'); } mark(RT.W[RT.i + k], 'ok'); RT.i += k + 1; RT.miss = ''; }
+        else if (m0 === .5) { mark(cur, 'bad', word); RT.i++; RT.miss = ''; }
+        else RT.miss = word; }
       prog(); if (RT.i >= RT.W.length) setTimeout(() => { const last = PG[rPage] ? PG[rPage] - 1 : 6236; if (RT.rg && RT.rg[1] > last && rPage < 604) { save(); RT.mistakesAll = (RT.mistakesAll || 0) + RT.mistakes.length; RT.mistakes = []; openP(rPage + 1).then(() => { build(); toast('الصفحة التالية'); }); } else finish(false); }, 400); };
-    const onRes = e => { for (let r = e.resultIndex; r < e.results.length; r++) { const res = e.results[r], words = res[0].transcript.trim().split(/\s+/).filter(Boolean); const upto = res.isFinal ? words.length : Math.max(0, words.length - 1); const done = RT.proc[r] || 0; for (let k = done; k < upto; k++) feed(words[k]); RT.proc[r] = Math.max(done, upto); } };
+    const onRes = e => { for (let r = e.resultIndex; r < e.results.length; r++) { const res = e.results[r], words = res[0].transcript.trim().split(/\s+/).filter(Boolean); let upto = res.isFinal ? words.length : Math.max(0, words.length - 1); const done = RT.proc[r] || 0; for (let k = done; k < upto; k++) feed(words[k]); upto = Math.max(done, upto);
+        if (!res.isFinal && words.length > upto) { const lw = words[words.length - 1], cw = RT.W[RT.i]; if (cw) { const a = NRM(lw), b = NRM(cw.t); if (a && (a === b || (a.length >= 3 && SK(a) === SK(b)))) { feed(lw); upto = words.length; } } }
+        RT.proc[r] = upto; } };
     const startRec = () => { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { toast('متصفحك ما يدعم التعرّف على الصوت، جرّب Chrome أو Safari'); return; } const r = new SR(); r.lang = 'ar-SA'; r.continuous = true; r.interimResults = true; RT.proc = {}; r.onresult = onRes; r.onerror = ev => { if (ev.error === 'not-allowed') { toast('اسمح للموقع يستخدم المايك'); stopRec(); } }; r.onend = () => { if (RT.rec === r && RT.on) { RT.proc = {}; try { r.start(); } catch {} } }; RT.rec = r; try { r.start(); } catch {} const b = $('rtsmmic'); b.textContent = 'وقّف الاستماع'; b.classList.add('on'); };
     const stopRec = () => { const r = RT.rec; RT.rec = null; if (r) { r.onend = null; try { r.stop(); } catch {} } const b = $('rtsmmic'); if (b) { b.textContent = 'كمّل الاستماع'; b.classList.remove('on'); } };
     const hint = () => { const w = RT.W[RT.i]; if (!w) return; w.el.classList.add('hint'); setTimeout(() => w.el.classList.remove('hint'), 1800); };
@@ -7038,8 +7126,70 @@ self.onmessage = async e => { const m = e.data;
     const start = () => { RT.on = true; RT.mistakes = []; RT.mistakesAll = 0; bar(); build(); startRec(); const t = $('rtsm'); if (t) t.setAttribute('aria-pressed', 'true'); };
     document.addEventListener('click', e => { if (!e.target.closest('#rtsm')) return; if (RT.on) finish(true); else start(); });
     window.rtsmStop = () => { if (RT.on || $('rtsmbar')) close(false); };
+    window.rtsmApi = { RT, start, startRec, stopRec, finish, close, hint, revealAyah };
     window.rtsmStartAt = async (from, to) => { await loadQ(); if (RT.on || $('rtsmbar')) close(false); RT.rg = [from, to]; const [s0, a0] = absSA(from); await openP(pageOfSA(s0, a0)); start(); };
     document.addEventListener('click', e => { if (e.target.closest('#rtsm')) RT.rg = null; }, true);
+  }
+
+  // ---------- مصحف الترتيل: صفحة المصحف نفسها مع المايك والأخطاء ----------
+  {
+    const R = () => $('reader'); let prevFp = null;
+    const eyeOn = () => store.get('sk-tmeye', 1) === 1;
+    const eyeUI = () => { $('tveye').setAttribute('aria-pressed', String(eyeOn())); R().classList.toggle('tvshow', !eyeOn()); };
+    const curPage = () => window.skRP || 1;
+    const markCircles = () => { document.querySelectorAll('#ayat .m:not(.mc)').forEach(m => { m.textContent = m.textContent.replace(/[﴿﴾\s]/g, ''); m.classList.add('mc'); }); };
+    const info = () => { if (!R().classList.contains('tmv')) return; const p = curPage(); const from = PG[p - 1]; const [s1] = absSA(from); const abs = from;
+      $('tvisur').textContent = 'سُورَةُ ' + Q[s1][0]; const hz = (() => { try { return hizbOf(abs).h; } catch { return Math.ceil(juzOf(abs) * 2); } })();
+      $('tviloc').textContent = `صفحة ${ar(p)} | جزء ${ar(juzOf(abs))} | حزب ${ar(hz)}`;
+      $('tvinfo').classList.toggle('mk', $('rmark').getAttribute('aria-pressed') === 'true'); errBadge(); };
+    const api = () => window.rtsmApi;
+    const micUI = () => { const A = api(), b = $('tvmic'); if (!A || !b) return; const on = A.RT.on, lis = on && !!A.RT.rec; b.setAttribute('aria-pressed', String(lis)); b.classList.toggle('pz', on && !lis); const st = $('rtsmst'), pr = on && st ? st.textContent : ''; $('tvst').innerHTML = !on ? 'اضغط المايك وسمّع من حفظك' : `${lis ? 'أسمعك…' : 'موقوف'} ${esc(pr)}<small>اضغط هنا للتلميح</small>`; };
+    const pageErr = () => { const E = store.get('sk-tmerr', {}), p = curPage(), from = PG[p - 1], to = (p < 604 ? PG[p] : 6237) - 1, L = []; for (let abs = from; abs <= to; abs++) { const [s2, a] = absSA(abs); const x = E[s2] && E[s2][abs]; if (x && x.n && !x.fixed) L.push({ abs, s: s2, a, x }); } return L; };
+    const errBadge = () => { const n = pageErr().reduce((t, o) => t + o.x.n, 0); const b = $('tverrb'); b.textContent = n ? `أخطاء ${ar(n)}` : 'أخطاء'; b.classList.toggle('has', !!n); };
+    const pnl = (h) => { const P = $('tvpnl'); P.innerHTML = h; P.hidden = false; document.body.classList.add('tvpo'); };
+    const pnlClose = () => { $('tvpnl').hidden = true; document.body.classList.remove('tvpo'); };
+    const SUR = () => Q.map((q, i) => [i, q[0], pageOfSA(i, 1)]);
+    const surPanel = focus => { pnl(`<h4>السور والصفحات<button type="button" data-tmx aria-label="إغلاق">×</button></h4><input id="tvq2" type="search" inputmode="search" placeholder="اسم السورة أو رقم الصفحة (١ إلى ٦٠٤)" autocomplete="off"><div class="tvrow"><button type="button" data-tmleave>المصحف العادي</button><button type="button" data-tmclose>اقفل المصحف</button></div><div class="tvsl" id="tvsl"></div>`);
+      const draw = () => { const q = ($('tvq2').value || '').trim(), n = +q.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); const nq = q.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه');
+        let L = SUR(); if (q && !n) L = L.filter(x => x[1].replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').includes(nq)); const pg = n >= 1 && n <= 604 ? `<button type="button" data-tmp="${n}"><i>ص</i>اذهب لصفحة ${ar(n)}</button>` : '';
+        $('tvsl').innerHTML = pg + L.map(x => `<button type="button" data-tmp="${x[2]}"><i>${ar(x[0] + 1)}</i>${esc(x[1])}<small>ص ${ar(x[2])}</small></button>`).join(''); };
+      $('tvq2').addEventListener('input', draw); draw(); if (focus) setTimeout(() => $('tvq2').focus(), 60); };
+    const errPanel = () => { const L = pageErr(); const nm = s2 => Q[s2][0];
+      pnl(`<h4>أخطاء هذي الصفحة<button type="button" data-tmx aria-label="إغلاق">×</button></h4>${L.length ? `<div class="tverr">${L.map(o => `<div>سورة ${esc(nm(o.s))}، الآية ${ar(o.a)} · ${o.x.n === 1 ? 'خطأ واحد' : ar(o.x.n) + ' أخطاء'}<br>${(o.x.L || []).slice(0, 3).map(m => m.k === 's' ? `نسيت: <b>${esc(m.r)}</b>` : `قلت «${esc(m.s || '؟')}» والصح <b>${esc(m.r)}</b>`).join('<br>')}</div>`).join('')}</div><div class="tvrow"><button type="button" class="tvbtn" data-tmzero>صفّر أخطاء الصفحة</button><button type="button" class="tvbtn" data-tmall>سجل الأخطاء كامل</button></div>` : '<p class="mn">ما فيه أخطاء محفوظة في هذي الصفحة. سمّعها بالمايك، وأي خطأ ينحفظ هنا لحاله.</p><div class="tvrow"><button type="button" class="tvbtn" data-tmall>سجل الأخطاء كامل</button></div>'}`); };
+    const setPanel = () => { const S = store.get('sk-tmset', {});
+      pnl(`<h4>إعدادات الترتيل<button type="button" data-tmx aria-label="إغلاق">×</button></h4>
+        <label class="tvtg">إخفاء الآيات وكشفها مع قراءتك<input type="checkbox" id="tvo1" ${eyeOn() ? 'checked' : ''}></label>
+        <label class="tvtg">اهتزاز الجوال عند الخطأ<input type="checkbox" id="tvo2" ${S.vib ? 'checked' : ''}></label>
+        <label class="tvtg">كمّل للصفحة اللي بعدها تلقائياً<input type="checkbox" id="tvo3" ${S.nx !== 0 ? 'checked' : ''}></label>
+        <p class="mn">التعرّف على الصوت من متصفح جوالك، ويشتغل أدق إذا قرأت بصوت واضح وبدون سرعة. على الآيفون استخدم Safari، وعلى أندرويد Chrome.</p>`);
+      $('tvo1').onchange = e => { store.set('sk-tmeye', e.target.checked ? 1 : 0); eyeUI(); };
+      $('tvo2').onchange = e => { store.set('sk-tmset', Object.assign(store.get('sk-tmset', {}), { vib: e.target.checked ? 1 : 0 })); };
+      $('tvo3').onchange = e => { store.set('sk-tmset', Object.assign(store.get('sk-tmset', {}), { nx: e.target.checked ? 1 : 0 })); }; };
+    const enter = () => { const r = R(); if (r.classList.contains('tmv')) { info(); return; } prevFp = r.classList.contains('fp'); r.classList.add('tmv'); document.body.classList.add('tmvon'); if (!prevFp && window.skFp) window.skFp(true, true); eyeUI(); markCircles(); info(); micUI(); setTimeout(() => window.skFpFit && window.skFpFit(), 60); };
+    const leave = closing => { const r = R(); if (!r.classList.contains('tmv')) return; r.classList.remove('tmv', 'tvshow'); document.body.classList.remove('tmvon'); pnlClose(); if (prevFp === false && window.skFp && !closing) window.skFp(false, true); prevFp = null; if (!closing && window.skRP) openP(window.skRP); };
+    window.tmvLeave = leave;
+    window.tmvOpen = async p => { await loadQ(); const g = store.get('sk-pos', null); await openP(p || (g && g.p) || 1); enter(); };
+    // keep the page in mushaf form after every page change
+    new MutationObserver(() => { if (!R().classList.contains('tmv')) return; markCircles(); info(); micUI(); if (window.skFpFit) requestAnimationFrame(window.skFpFit); }).observe($('ayat'), { childList: true });
+    const startHere = () => { const A = api(); if (!A) return; const p = curPage(), S = store.get('sk-tmset', {}); window.rtsmStartAt(PG[p - 1], S.nx === 0 ? (p < 604 ? PG[p] : 6237) - 1 : 6236).then(() => { enter(); micUI(); }); };
+    $('tvmic').addEventListener('click', () => { const A = api(); if (!A) return; if (!A.RT.on) startHere(); else if (A.RT.rec) A.stopRec(); else A.startRec(); setTimeout(micUI, 50); });
+    { let lt = 0; $('tvst').addEventListener('click', () => { const A = api(); if (!A || !A.RT.on) return; const n = Date.now(); if (n - lt < 450) A.revealAyah(); else A.hint(); lt = n; }); }
+    $('tveye').addEventListener('click', () => { store.set('sk-tmeye', eyeOn() ? 0 : 1); eyeUI(); toast(eyeOn() ? 'الآيات مخفية وتنكشف مع قراءتك' : 'الآيات ظاهرة وتتلوّن مع قراءتك'); });
+    $('tvbook').addEventListener('click', () => { const A = api(); if (A && A.RT.on) A.finish(true); const b = $('rtsmbar'); if (b) b.remove(); leave(false); });
+    $('tverrb').addEventListener('click', errPanel);
+    $('tvmenu').addEventListener('click', () => surPanel(false)); $('tvinfo').addEventListener('click', () => surPanel(false)); $('tvsrch').addEventListener('click', () => surPanel(true)); $('tvset').addEventListener('click', setPanel);
+    $('tvpnl').addEventListener('click', async e => { const t = e.target;
+      if (t.closest('[data-tmx]')) return pnlClose();
+      const pb = t.closest('[data-tmp]'); if (pb) { pnlClose(); const A = api(); if (A && A.RT.on) A.close(false); await openP(+pb.dataset.tmp); micUI(); return; }
+      if (t.closest('[data-tmleave]')) { pnlClose(); const A = api(); if (A && A.RT.on) A.close(false); leave(false); return; }
+      if (t.closest('[data-tmclose]')) { pnlClose(); $('rclose').click(); return; }
+      if (t.closest('[data-tmzero]')) { const E = store.get('sk-tmerr', {}); pageErr().forEach(o => { if (E[o.s]) delete E[o.s][o.abs]; }); store.set('sk-tmerr', E); errBadge(); errPanel(); toast('صفّرت أخطاء الصفحة'); return; }
+      if (t.closest('[data-tmall]')) { pnlClose(); $('rclose').click(); go('tasmee'); setTimeout(() => { const el = $('tmerr'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 300); } });
+    // the engine's own state changes (finish, auto page) refresh the mic
+    setInterval(() => { if (R().classList.contains('tmv')) micUI(); }, 400);
+    $('tmvopen').addEventListener('click', () => window.tmvOpen());
+    // تسميع من صفحة ترتيل (وضع «في المصحف») يفتح مصحف الترتيل
+    const _sa = window.rtsmStartAt; window.rtsmStartAt = async (a, b) => { await _sa(a, b); enter(); micUI(); };
   }
 
   // ---------- التجويد التفاعلي: الحكم، مثال مسموع، موضعه في الآية، اختبار، وسجّل صوتك وقارنه ----------
