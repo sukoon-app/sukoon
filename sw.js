@@ -4,12 +4,14 @@ const STATIC = /\/(fonts|images|tafsir|frames|adhan|js)\/|\.(png|jpg|jpeg|svg|we
 const PRE = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'quran.json', 'duas.json', 'adiya.json', 'fadail.json', 'ibadat.json', 'more.json', 'lib.json', 'quiz.json', 'stories.json', 'topics.json', 'dawah.json', 'clips.json', 'i18n.json'];
 const SKIP = /(version|ehsan|gold)\.json$|\/videos\//;
 const keyOf = u => { const x = new URL(u); x.search = ''; x.hash = ''; return x.href; };
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(V).then(c => Promise.all(PRE.map(f => fetch(f, { cache: 'reload' }).then(r => r.ok && c.put(keyOf(new URL(f, self.registration.scope).href), r)).catch(() => {}))))); });
+const precache = () => caches.open(V).then(c => Promise.all(PRE.map(f => fetch(f, { cache: 'reload' }).then(r => r.ok && !r.redirected && c.put(keyOf(new URL(f, self.registration.scope).href), r)).catch(() => {}))));
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(precache()); });
+self.addEventListener('message', e => { if (e.data === 'precache') e.waitUntil(precache().then(() => { if (e.source) e.source.postMessage('precached'); })); });
 self.addEventListener('activate', e => { e.waitUntil((async () => { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith('sukoon-') && k !== V && k !== 'sukoon-share').map(k => caches.delete(k))); await self.clients.claim(); })()); });
 // network first (gives up after a few seconds on a weak connection), then the saved copy
 const netFirst = async (req, key, ms) => {
   const c = await caches.open(V);
-  const net = fetch(req).then(r => { if (r.ok && r.type !== 'opaque') c.put(key, r.clone()); return r; });
+  const net = fetch(req).then(r => { if (r.ok && r.type !== 'opaque' && !r.redirected) c.put(key, r.clone()); return r; });
   const hit = () => c.match(key) .then(h => h || caches.match(key, { ignoreSearch: true }));
   try { return await Promise.race([net, new Promise((_, rj) => setTimeout(() => rj(0), ms))]); }
   catch { const h = await hit(); if (h) return h; return net; }

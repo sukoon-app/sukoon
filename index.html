@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#022b2a">
@@ -1667,6 +1668,9 @@ body[data-pg="ai"] .dlfab,body[data-pg="reels"] .dlfab,body.rvopen .dlfab{displa
 .mpin .mgh{margin:12px 2px 6px!important;font-size:13px}
 .mfoot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
 .mfoot a{font-size:13px;color:var(--mute);text-decoration:none;padding:4px 2px}.mfoot a[aria-current=page]{color:var(--gold)}
+.offcard{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;margin:0 0 14px;border-radius:16px;border:1px solid var(--line);background:var(--bg2)}
+.offcard>div{display:grid;gap:3px}.offcard b{font-size:15px}.offcard small{font-size:13px;color:var(--mute);line-height:1.6}
+.offcard.ok{border-color:var(--gold)}.offcard.ok small{color:var(--gold)}.offcard .dl{margin:0;flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -2332,6 +2336,7 @@ body[data-pg="ai"] .dlfab,body[data-pg="reels"] .dlfab,body.rvopen .dlfab{displa
     <h2>ثبّت سدرة</h2>
     <p class="lead">ثبّت سدرة كتطبيق على جوالك أو الآيباد أو اللابتوب: يفتح من أيقونته بدون شريط المتصفح، وأسرع، ويوصلك الأذان والتذكيرات. ومجاني وما ياخذ مساحة تذكر.</p>
     <div id="instnow"></div>
+    <div class="offcard" id="offcard"><div><b>الاستخدام بدون نت</b><small id="offst">يفحص…</small></div><button type="button" class="dl ghost" id="offbtn">جهّزه الحين</button></div>
     <div class="seg" id="insttabs"><button type="button" data-it="iphone">آيفون</button><button type="button" data-it="ipad">آيباد</button><button type="button" data-it="android">أندرويد</button><button type="button" data-it="pc">لابتوب ويندوز</button><button type="button" data-it="mac">ماك</button></div>
     <div class="inststeps" id="inststeps"></div>
   </section>
@@ -5767,7 +5772,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796152300'; let pend = false;
+  const BUILD = '1796152988'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -7123,6 +7128,18 @@ self.onmessage = async e => { const m = e.data;
     document.addEventListener('click', e => { const b = e.target.closest('[data-so]'); if (!b) return; const v = b.dataset.so; if (v.startsWith('open:')) { const [, s, a] = v.split(':'); openS(+s, +a); } else location.hash = v; });
     window.soneRender = render; setTimeout(render, 1500); setInterval(() => { if (document.body.dataset.pg === 'home' && !document.hidden) render(); }, 60e3);
   }
+
+  // ---------- offline readiness ----------
+  { const PREF = ['./', 'quran.json', 'duas.json', 'adiya.json', 'fadail.json', 'ibadat.json', 'more.json', 'lib.json', 'stories.json'];
+    const offChk = async () => { const el = $('offst'); if (!el) return; if (!('serviceWorker' in navigator) || !window.caches) { el.textContent = 'متصفحك ما يدعم الاستخدام بدون نت.'; return; }
+      let n = 0; for (const f of PREF) { try { if (await caches.match(new URL(f, location.href).href.split('#')[0].split('?')[0], { ignoreSearch: true })) n++; } catch {} }
+      const ctl = !!navigator.serviceWorker.controller; const ok = ctl && n === PREF.length;
+      el.textContent = ok ? 'جاهز: تقدر تفتح سدرة بدون نت (المصحف والأذكار والقصص والمواقيت).' : !ctl ? 'مو جاهز بعد: سكّر التطبيق وافتحه مرة ثانية وأنت متصل بالنت.' : `يتجهّز… (${ar(n)} من ${ar(PREF.length)}) اضغط «جهّزه الحين» وانتظر شوي.`;
+      $('offcard').classList.toggle('ok', ok); return ok; };
+    window.skOffChk = offChk;
+    const ob = $('offbtn'); if (ob) ob.addEventListener('click', async () => { if (!navigator.onLine) { toast('لازم تكون متصل بالنت عشان يتجهّز'); return; } ob.disabled = true; $('offst').textContent = 'يحمّل الملفات للجوال…'; try { const r = await navigator.serviceWorker.ready; (navigator.serviceWorker.controller || r.active).postMessage('precache'); } catch {} let t = 0; const iv = setInterval(async () => { t++; const ok = await offChk(); if (ok || t > 30) { clearInterval(iv); ob.disabled = false; if (ok) toast('جاهز للاستخدام بدون نت'); } }, 1500); });
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'precached') offChk(); }); navigator.serviceWorker.addEventListener('controllerchange', offChk); }
+    setTimeout(offChk, 1500); }
 
   // ---------- أقسام مخصصة يضيفها المشرف في الرئيسية ----------
   {
