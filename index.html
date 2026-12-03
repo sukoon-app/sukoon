@@ -4388,7 +4388,9 @@ html[data-twfs=l] .twt{font-size:19.5px!important;line-height:1.85}html[data-twf
   ];
   const nf = n => ar(Math.round(n).toLocaleString('en'));
   window.skSetCases = L => { const keep = FCASES.filter(c => !c.no); const old = {}; FCASES.forEach(c => { if (c.no) old[c.no] = c; }); const N = L.filter(c => c && c.title && /^https:\/\/ehsan\.sa\//.test(c.url || '')).map(c => { const o = old[c.no] || {}; const orph = c.kind === 'orphan'; return Object.assign({ tag: orph ? 'كفالة يتيم من إحسان' : 'حالة مميزة من إحسان', btn: orph ? 'اكفله الآن' : 'تبرّع لهذه الحالة', icon: orph ? 'family' : 'house', ai: orph && /13to15|\d+to\d+\./.test(c.img || '') ? 1 : 0 }, o.got != null ? { got: o.got, left: o.left, asof: o.asof } : {}, o.mo != null ? { mo: o.mo, mleft: o.mleft, done: o.done, asof: o.asof } : {}, { title: c.title, desc: c.desc || '', no: c.no || '', url: c.url, img: c.img || '', kind: orph ? 'orphan' : undefined }); }); if (!N.length) return; FCASES.splice(0, FCASES.length, ...N, ...keep); renderFC(); try { window.ehsanReady = loadEhsan(); } catch {} };
-  const renderFC = () => { $('efeat').innerHTML = FCASES.map((c, i) => { const orph = c.kind === 'orphan', tot = orph ? (c.mo || 0) + (c.mleft || 0) : (c.got || 0) + (c.left || 0), pct = tot ? Math.round((orph ? c.mo : c.got) / tot * 100) : 0, fin = orph ? !!(c.done || (tot && !c.mleft)) : !!(tot && !c.left), MO = n => ar(n) + (n === 1 ? ' شهر' : n === 2 ? ' شهرين' : n <= 10 ? ' شهور' : ' شهراً');
+  const caseActive = c => { if (c.kind === 'orphan') { const t = (c.mo || 0) + (c.mleft || 0); return !(c.done || (t && !c.mleft)); } const t = (c.got || 0) + (c.left || 0); return !(t && !c.left); };
+  window.skCaseActive = caseActive;
+  const renderFC = () => { const order = FCASES.map((c, i) => i).sort((a, b) => caseActive(FCASES[b]) - caseActive(FCASES[a]) || a - b); $('efeat').innerHTML = order.map(i => { const c = FCASES[i]; const orph = c.kind === 'orphan', tot = orph ? (c.mo || 0) + (c.mleft || 0) : (c.got || 0) + (c.left || 0), pct = tot ? Math.round((orph ? c.mo : c.got) / tot * 100) : 0, fin = orph ? !!(c.done || (tot && !c.mleft)) : !!(tot && !c.left), MO = n => ar(n) + (n === 1 ? ' شهر' : n === 2 ? ' شهرين' : n <= 10 ? ' شهور' : ' شهراً');
     return `<article class="fcase"><div class="fimg">${ICO[c.icon] || ''}<img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0">${c.ai ? '<small class="fai">صورة توضيحية</small>' : ''}</div>
     <div class="fbody"><span class="etag">${esc(c.tag)}</span><h3>${esc(c.title)}</h3><p class="fno">${c.no ? `رقم الحالة ${esc(c.no)}` : esc(c.org || '')}</p><p>${esc(c.desc)}</p>
     ${tot ? `<div class="fprog"><div class="bar"><i style="width:${pct}%"></i></div><div class="nums">${orph ? `<span>مكفولة <b>${MO(c.mo || 0)}</b> (${ar(pct)}٪)</span><span>${c.mleft ? 'المتبقي ' + MO(c.mleft) : 'مكفولة سنة كاملة'}</span>` : `<span>تم جمع <b>${nf(c.got)} ﷼</b> (${ar(pct)}٪)</span><span>المتبقي ${nf(c.left)} ﷼</span>`}</div><small style="color:var(--mute);font-size:12px">آخر تحديث للأرقام ${esc(agoAr(c.asof))} · تتحدث تلقائياً كل ساعة</small></div>` : ''}
@@ -6069,7 +6071,7 @@ self.onmessage = async e => { const m = e.data;
     w.addEventListener('click', e => { if (e.target.closest('[data-lggo]')) { close(); try { openSet(true); spShow('acct'); } catch { location.hash = '#/backup'; } return; }
       if (e.target.closest('[data-lgno]')) { try { localStorage.setItem('sukoon-lgsn', today()); } catch {} close(); return; }
       if (e.target === w || e.target.closest('[data-lgx]')) close(); }); };
-  const showAd = () => { let seen = false;  if (seen) { setTimeout(showLogin, 600); return; } const c = FCASES.find(x => x.no) || FCASES[0]; if (!c) { showLogin(); return; }
+  const showAd = () => { if (store.get('sk-adday', '') === today()) { setTimeout(showLogin, 600); return; } const act = FCASES.filter(x => (window.skCaseActive ? window.skCaseActive(x) : true) && x.url); if (!act.length) { showLogin(); return; } const an = +store.get('sk-adn', 0) || 0; const c = act[an % act.length]; store.set('sk-adn', an + 1); store.set('sk-adday', today());
     const tot = (c.got || 0) + (c.left || 0), pct = tot ? Math.round(c.got / tot * 100) : 0;
     const w = document.createElement('div'); w.className = 'adpop'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'فرصة صدقة');
     w.innerHTML = `<div class="in"><button type="button" class="adx" data-adx="1" aria-label="إغلاق">✕</button>
@@ -6082,12 +6084,12 @@ self.onmessage = async e => { const m = e.data;
     const close = () => { store.set('sk-adday', today()); w.classList.remove('on'); setTimeout(() => { w.remove(); setTimeout(showLogin, 700); }, 300); };
     w.addEventListener('click', e => { if (e.target === w || e.target.closest('[data-adx]') || e.target.closest('[data-adgo]')) close(); });
     document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', k); } }); };
-  setTimeout(() => Promise.race([window.ehsanReady || Promise.resolve(), new Promise(r => setTimeout(r, 2000))]).then(showAd), 900);
+  setTimeout(() => Promise.race([window.ehsanReady || Promise.resolve(), new Promise(r => setTimeout(r, 3500))]).then(() => setTimeout(() => Promise.race([window.ehsanReady || Promise.resolve(), new Promise(r => setTimeout(r, 1500))]).then(showAd), 300)), 1200);
   }
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796257537'; let pend = false;
+  const BUILD = '1796340929'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
