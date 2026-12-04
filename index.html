@@ -3987,13 +3987,17 @@ html[data-twfs=l] .twt{font-size:19.5px!important;line-height:1.85}html[data-twf
   let K = store.get('sk-kh', null), kCount = store.get('sk-khc', 0), kMode = 30;
   const kDays = () => K.ppd ? Math.ceil(604 / K.ppd) : K.days;
   const kExpected = di => Math.min(604, K.ppd ? (di + 1) * K.ppd : Math.round((di + 1) * 604 / K.days));
+  // الورد يمشي مع مكانك: لو تأخرت ما يتراكم عليك، تقرأ وردك العادي من حيث وصلت
+  const kFix = () => { if (!K) return; K.log = K.log || {}; let sum = Object.values(K.log).reduce((a, v) => a + v, 0); const ds = Object.keys(K.log).sort().reverse(); for (const d of ds) { if (sum <= K.done) break; const cut = Math.min(K.log[d], sum - K.done); K.log[d] -= cut; sum -= cut; if (!K.log[d]) delete K.log[d]; } };
   const kInfo = () => {
-    const di = Math.max(0, dBetween(K.start, today())), days = kDays(), exp = kExpected(Math.min(di, days - 1));
-    const doneToday = (K.log[today()] || 0) > 0 && K.done >= exp;
-    const step = K.ppd || Math.round(604 / K.days);
-    const from = Math.min(604, K.done + 1), to = Math.min(604, Math.max(exp, K.done + step));
-    return { di, days, exp, doneToday, from, to, pct: Math.round(K.done / 604 * 100), behind: exp - K.done };
+    const di = Math.max(0, dBetween(K.start, today())), step = K.ppd || Math.round(604 / K.days);
+    if (!K.tg || K.tg.d !== today()) { K.tg = { d: today(), from: Math.min(604, K.done + 1), to: Math.min(604, K.done + step) }; kSave(); }
+    const doneToday = K.done >= K.tg.to && K.done > 0;
+    const from = doneToday ? Math.min(604, K.done + 1) : K.tg.from, to = doneToday ? Math.min(604, K.done + step) : K.tg.to;
+    const left = Math.max(0, Math.ceil((604 - K.done) / step));
+    return { di, step, left, doneToday, from, to, pct: Math.round(K.done / 604 * 100) };
   };
+  if (K) { kFix(); }
   const sName = s => (Q ? `سورة ${Q[s][0]}` : `السورة ${ar(s + 1)}`);
   const kSave = () => store.set('sk-kh', K);
   window.skKh = { get: () => K, set: o => { K = o; kSave(); try { renderK(); } catch {} } };
@@ -4010,10 +4014,10 @@ html[data-twfs=l] .twt{font-size:19.5px!important;line-height:1.85}html[data-twf
       return;
     }
     const I = kInfo(); const [fs, fa] = pStart(I.from), [ts, ta] = pEnd(I.to); const C2 = 2 * Math.PI * 54;
-    const st = K.done >= 604 ? 'أتممت الختمة، الحمد لله' : I.doneToday ? 'أنجزت ورد اليوم، بارك الله فيك' : I.behind > 0 ? `باقي عليك ${ar(I.behind)} صفحة لتلحق جدولك` : 'أنت متقدم على جدولك، ما شاء الله';
+    const st = K.done >= 604 ? 'أتممت الختمة، الحمد لله' : I.doneToday ? 'أنجزت ورد اليوم، بارك الله فيك' : `وردك اليوم ${ar(I.to - I.from + 1)} ${I.to - I.from + 1 > 10 ? 'صفحة' : 'صفحات'}، من حيث وصلت`;
     const week = Array.from({ length: 7 }, (_, i) => addDays(today(), i - 6)).map(d => { const n = K.log[d] || 0; return `<div class="${n ? 'on' : ''}${d === today() ? ' td' : ''}"><i>${n ? ar(n) : '·'}</i><small>${fmtWd(d)}</small></div>`; }).join('');
     box.innerHTML = `<div class="kcard"><div class="kring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="trk"/><circle cx="60" cy="60" r="54" class="prg" style="stroke-dasharray:${C2};stroke-dashoffset:${C2 * (1 - I.pct / 100)}"/></svg><b>${nd(I.pct)}٪</b></div>
-      <div class="kinfo"><b>نسبة الإنجاز</b> <span>قرأت ${ar(K.done)} من ٦٠٤ صفحة</span><span>اليوم ${ar(Math.min(I.di + 1, I.days))} من ${ar(I.days)} · ${K.ppd ? `${ar(K.ppd)} صفحات يومياً` : `ختمة ${ar(K.days)} يوماً`}</span><span class="kst${I.behind > 0 && !I.doneToday ? ' late' : ''}">${st}</span></div></div>
+      <div class="kinfo"><b>نسبة الإنجاز</b> <span>قرأت ${ar(K.done)} من ٦٠٤ صفحة</span><span>${ar(I.step)} ${I.step > 10 ? 'صفحة' : 'صفحات'} يومياً · باقي تقريباً ${ar(I.left)} ${I.left === 1 ? 'يوم' : I.left === 2 ? 'يومين' : I.left <= 10 ? 'أيام' : 'يوماً'} على الختمة</span><span class="kst">${st}</span></div></div>
       ${K.done >= 604 ? `<div class="kwird"><b>﴿ ذَٰلِكَ فَضۡلُ ٱللَّهِ يُؤۡتِيهِ مَن يَشَآءُ ﴾</b> <span>اللهم تقبّل منا، واجعل القرآن ربيع قلوبنا.</span><div class="row"><button type="button" class="dl" id="knew">ابدأ ختمة جديدة</button><button type="button" class="dl ghost" id="kcard">بطاقة ختمتك</button></div></div>` :
       `<div class="kwird"><small>${I.doneToday ? 'وردك القادم' : 'وردك اليوم'}</small><b>من صفحة ${ar(I.from)} إلى صفحة ${ar(I.to)}</b> <span>من ${sName(fs)} آية ${ar(fa)} إلى ${sName(ts)} آية ${ar(ta)}</span>
       <div class="row"><button type="button" class="dl" id="kread" data-s="${fs}" data-a="${fa}">ابدأ القراءة</button><button type="button" class="dl ghost" id="kdone" data-to="${I.to}">قرأت ${I.doneToday ? 'الورد القادم' : 'ورد اليوم'} ✓</button></div></div>`}
@@ -4022,14 +4026,14 @@ html[data-twfs=l] .twt{font-size:19.5px!important;line-height:1.85}html[data-twf
       ${kCount ? `<p class="kc">ختمات مكتملة: ${ar(kCount)}</p>` : ''}`;
   };
   const fmtWd = d => { try { return new Intl.DateTimeFormat(LOC(), { weekday: 'short', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z')); } catch { return d.slice(5); } };
-  const kSetDone = to => { to = Math.max(0, Math.min(604, to)); const delta = to - K.done; if (delta > 0) K.log[today()] = (K.log[today()] || 0) + delta; const was = K.done; K.done = to; if (was < 604 && to >= 604) { kCount++; store.set('sk-khc', kCount); } kSave(); renderK(); };
+  const kSetDone = (to, manual) => { to = Math.max(0, Math.min(604, to)); const delta = to - K.done; K.log = K.log || {}; if (delta > 0) K.log[today()] = (K.log[today()] || 0) + delta; else if (delta < 0 && K.log[today()]) { K.log[today()] = Math.max(0, K.log[today()] + delta); if (!K.log[today()]) delete K.log[today()]; } const was = K.done; K.done = to; kFix(); if (manual) { const step = K.ppd || Math.round(604 / K.days); K.tg = { d: today(), from: Math.min(604, to + 1), to: Math.min(604, to + step) }; } if (was < 604 && to >= 604) { kCount++; store.set('sk-khc', kCount); } kSave(); renderK(); };
   $('kbox').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.d) { kMode = b.dataset.d === 'c' ? 'c' : +b.dataset.d; renderK(); return; }
     if (b.id === 'kstart') { const f = Math.max(1, Math.min(604, +$('kfrom').value || 1)); const ppd = kMode === 'c' ? Math.max(1, Math.min(604, +$('kppd').value || 5)) : 0; K = { start: today(), days: ppd ? 0 : kMode, ppd, done: f - 1, log: {} }; kSave(); renderK(); return; }
     if (b.id === 'kread') { openS(+b.dataset.s, +b.dataset.a); return; }
     if (b.id === 'kdone') { kSetDone(+b.dataset.to); return; }
-    if (b.id === 'ksetp') { kSetDone(+$('kat').value || 0); return; }
+    if (b.id === 'ksetp') { kSetDone(+$('kat').value || 0, true); toast('حفظت مكانك، وردك يبدأ من الصفحة اللي بعدها'); return; }
     if (b.id === 'kreset') { if (b.dataset.sure) { K = null; store.set('sk-kh', null); renderK(); } else { b.dataset.sure = 1; b.textContent = 'متأكد؟ اضغط مرة ثانية'; } return; }
     if (b.id === 'knew') { K = null; store.set('sk-kh', null); renderK(); }
     if (b.id === 'kcard') { if (!$('kcname')) kCardUI(b.closest('.kwird'), K && K.start); b.remove(); return; }
@@ -6089,7 +6093,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796340929'; let pend = false;
+  const BUILD = '1796344861'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
