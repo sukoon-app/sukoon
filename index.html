@@ -1949,6 +1949,7 @@ html[data-twfs=l] .twt{font-size:19.5px!important;line-height:1.85}html[data-twf
 .trtmr button{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .trtmr button[aria-pressed=true]{background:var(--tra);border-color:var(--tra);color:#fff}
 @media(max-width:380px){.trclk{min-width:0}.trv .trclk span{display:inline!important}}
+#clipofday,#clipday{display:none!important}
 </style>
 </head>
 <body>
@@ -3033,7 +3034,7 @@ html[data-twfs=l] .twt{font-size:19.5px!important;line-height:1.85}html[data-twf
     return dd === 0 ? `نُشر <b>اليوم</b> · ${g}` : dd === 1 ? `نُشر <b>أمس</b> · ${g}` : `نُشر في ${g}`; };
   const renderCOD = () => { const box = $('codbox'); if (!box) return; if (!clips.length) { $('clipofday').hidden = true; return; }
     const c = byDate(clips)[0]; if (box.dataset.id === c.id && box.dataset.dl === String(downloads)) return; box.dataset.id = c.id; box.dataset.dl = String(downloads);
-    box.innerHTML = clipCard(c); $('clipofday').hidden = false; if ($('clipday')) { $('cdt').textContent = c.title || 'تلاوة'; $('clipday').dataset.id = c.id; $('clipday').hidden = false; } try { renderARC(); } catch {} };
+    box.innerHTML = clipCard(c); $('clipofday').hidden = true; if (false && $('clipday')) { $('cdt').textContent = c.title || 'تلاوة'; $('clipday').dataset.id = c.id; $('clipday').hidden = false; } try { renderARC(); } catch {} };
   const renderIOD = () => {};
   let arcF = 'all';
   function renderARC() { const el = $('arclist'); if (!el) return; const ad0 = typeof adhkar !== 'undefined' ? adhkar : [];
@@ -6093,7 +6094,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796344861'; let pend = false;
+  const BUILD = '1796363352'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -6208,7 +6209,7 @@ self.onmessage = async e => { const m = e.data;
       const sec = (ic, t, body, open) => `<details class="rupd"${open ? ' open' : ''}><summary>${ic} ${t}</summary><div class="rupdb">${body}</div></details>`;
       const seg = (id, items, cur) => `<div class="rupseg" id="${id}">${items.map(([k, n]) => `<button type="button" data-v="${k}" aria-pressed="${String(k) === String(cur)}">${n}</button>`).join('')}</div>`;
       $('rupbody').innerHTML = `<div class="rupv" id="rupvw"><div class="rvfb" id="rupfb" hidden></div><video id="rupvid" playsinline muted loop src="${U.url}"></video><div class="rvcap" id="rupcap" hidden></div></div>
-        <span class="rupl">العنوان *</span><input type="text" id="ruptitle" maxlength="120" value="${esc(nm.length > 3 && /[؀-ۿ]/.test(nm) ? nm : '')}" placeholder="مثل: تلاوة خاشعة من سورة الرحمن">
+        <span class="rupl">العنوان (اختياري)</span><input type="text" id="ruptitle" maxlength="120" value="${esc(nm.length > 3 && /[؀-ۿ]/.test(nm) ? nm : '')}" placeholder="مثل: تلاوة خاشعة من سورة الرحمن">
         <span class="rupl">الموضوع</span><div class="rupseg" id="ruptop">${TOPICS.map(t => `<button type="button" data-tp="${t}" aria-pressed="${U.t === t}">${t}</button>`).join('')}</div>
         <p class="rupq">جاهز؟ أكّد تحت واضغط «انشر». أو عدّل من الأقسام هذي:</p>
         ${sec('✂', 'القص والمقاس', `<span class="rupl">القص (حد أقصى دقيقة)</span>
@@ -6266,7 +6267,7 @@ self.onmessage = async e => { const m = e.data;
       $('rupsend').addEventListener('click', () => { if (seq) seq.stop(); send(); }); U.stopSeq = () => { if (seq) seq.stop(); }; look(); };
     const putObj = (path, blob, onp) => new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open('POST', `${SB.url}/storage/v1/object/reels/${path}`); x.setRequestHeader('apikey', SB.key); x.setRequestHeader('Authorization', 'Bearer ' + AUg().at); x.setRequestHeader('Content-Type', blob.type || 'video/mp4'); x.setRequestHeader('x-upsert', 'false'); if (onp) x.upload.onprogress = e => e.lengthComputable && onp(e.loaded / e.total); x.onload = () => x.status < 300 ? res() : rej(new Error(x.responseText || ('HTTP ' + x.status))); x.onerror = () => rej(new Error('network')); x.send(blob); });
     const send = async () => { const st = $('rupst'), title = $('ruptitle').value.trim();
-      if (title.length < 2) { st.textContent = 'اكتب عنوان للمقطع.'; $('ruptitle').focus(); return; }
+      
       if (!$('rupok').checked) { st.textContent = 'أكّد إن المقطع بدون موسيقى ومن حقك تنشره.'; return; }
       { const d0 = (U.e || U.dur || 0) - (U.s || 0); if (d0 > 180.5) { st.textContent = `المقطع ${ar(Math.round(d0))} ثانية، والحد الأقصى ٣ دقايق. قصّه من «القص والمقاس».`; return; } }
       const btn = $('rupsend'); btn.disabled = true; $('rupprog').hidden = false; const bar = $('rupprog').querySelector('i');
@@ -6277,7 +6278,7 @@ self.onmessage = async e => { const m = e.data;
         st.textContent = 'يرفع الغلاف…'; await putObj(pp, U.cover); bar.style.width = '97%';
         const sN = +$('rupsurah').value, aN = +$('rupay').value; const ay = sN && aN && Q && aN <= VC[sN - 1] ? [sN, aN] : undefined;
         const edit = Object.assign(editOf(), { ay: U.au && U.au.s ? [U.au.s, U.au.a1] : ay }); store.set('sk-rupdef', { t: U.t || '', r: U.au ? U.au.r : (store.get('sk-rupdef', {}).r || '') });
-        await sbf('/rest/v1/reels', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: { status: 'approved', path: vp, poster: pp, title, surah: (U.au && U.au.s && Q) ? 'سورة ' + Q[U.au.s - 1][0] : (sN && Q) ? 'سورة ' + Q[sN - 1][0] : null, reciter: $('ruprec').value.trim() || null, edit, username: AUg().name } });
+        await sbf('/rest/v1/reels', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: { status: 'approved', path: vp, poster: pp, title: title || ((U.au && U.au.s && Q) ? 'سورة ' + Q[U.au.s - 1][0] : (sN && Q) ? 'سورة ' + Q[sN - 1][0] : 'وَمضة'), surah: (U.au && U.au.s && Q) ? 'سورة ' + Q[U.au.s - 1][0] : (sN && Q) ? 'سورة ' + Q[sN - 1][0] : null, reciter: $('ruprec').value.trim() || null, edit, username: AUg().name } });
         bar.style.width = '100%'; $('ruph').textContent = 'نزل مقطعك'; $('rupbody').innerHTML = '<p>جزاك الله خير، مقطعك نزل الحين باسمك. تقدر تحذفه متى ما بغيت من «مقاطعي».</p><button type="button" class="dl" id="rupdone">شوفه</button>'; $('rupdone').onclick = async () => { rupClose(); closeV(true); await fetchUser(); build(); grid(); const k = RL.list.findIndex(x => !x.off); openV(RL.list, Math.max(0, k)); }; headUI();
       } catch (err) { btn.disabled = false; const m = String(err && err.message || ''); st.textContent = /relation|reels|404|bucket/i.test(m) ? 'الرفع قيد التفعيل وبيشتغل قريباً بإذن الله.' : /size|large|413/i.test(m) ? 'المقطع أكبر من المسموح (٥٠ ميقا).' : 'ما تم الرفع، تأكد من اتصالك وجرّب مرة ثانية.'; } };
 
