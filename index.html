@@ -2268,6 +2268,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
 .hq-bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0}.hq-bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a24a,#e8cf8a);transition:width .5s}
 .hq-lb{display:grid;gap:6px;margin-top:10px}.hq-lb div{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:var(--bg)}.hq-lb div.me{outline:2px solid #c9a24a}
 .agoo{width:100%;margin:0 0 4px;display:flex;align-items:center;justify-content:center}
+.trv .trw.unc{color:#b7791f;text-decoration:underline dotted 2px;text-underline-offset:6px}.trv .trw.unc:not(.ok){animation:trunc 1.2s ease-in-out infinite}@keyframes trunc{50%{opacity:.55}}.trmb{margin-inline-start:8px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:3px 12px;font:inherit;font-size:.9em;cursor:pointer}.trstats .trun b{color:#b7791f}
 </style>
 </head>
 <body>
@@ -6584,7 +6585,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796727660'; let pend = false;
+  const BUILD = '1796728384'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -7950,7 +7951,7 @@ self.onmessage = async e => { const m = e.data;
     V.innerHTML = `<div class="trtop"><button type="button" class="trx" id="trx" aria-label="خروج من التسميع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>خروج</span></button>
       <div class="trti"><b id="trtt"></b><small id="trts"></small></div>
       <button type="button" class="trib trclk" id="trclk" aria-label="المؤقت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span id="trclkt">٠:٠٠</span></button>
-      <button type="button" class="trib" id="treye" aria-label="إخفاء الآيات وإظهارها"></button>
+      <button type="button" class="trib" id="trredo" aria-label="أعد الآية من أولها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4"/></svg><span>أعد الآية</span></button><button type="button" class="trib" id="treye" aria-label="إخفاء الآيات وإظهارها"></button>
       <button type="button" class="trib" id="trcog" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
       <div class="trpb"><i id="trpbi"></i></div>
       <div class="trbody" id="trbody"><div class="trtext" id="trtext"></div><div class="trpad"></div></div>
@@ -7981,8 +7982,8 @@ self.onmessage = async e => { const m = e.data;
         ws.forEach((t, wi) => { T.W.push({ abs, s, a, wi, t, F: forms(t), last: wi === ws.length - 1 }); h += `<span class="trw${wi === 0 ? ' f' : ''}" data-k="${k++}">${esc(t)}</span> `; });
         h += `<span class="trn">۝${ar(a)}</span></span> `; });
       close(); $('trtext').innerHTML = h; const els = $('trtext').querySelectorAll('.trw'); T.W.forEach((w, n) => { w.el = els[n]; }); };
-    const prog = () => { const n = T.W.length || 1, d = T.i, e = T.err.filter(x => x.k !== 'h').length; $('trpbi').style.width = (d / n * 100) + '%';
-      const W = cur(); if (W) $('trts').textContent = `سورة ${SN(W.s)}، الآية ${ar(W.a)} · ${ar(d)} من ${ar(T.W.length)} كلمة${e ? ' · ' + ar(e) + (e === 1 ? ' خطأ' : ' أخطاء') : ''}`;
+    const prog = () => { const n = T.W.length || 1, d = T.i, e = T.err.filter(x => x.k === 'b' || x.k === 's').length, u = T.err.filter(x => x.k === 'u').length; $('trpbi').style.width = (d / n * 100) + '%';
+      const W = cur(); if (W) $('trts').textContent = `سورة ${SN(W.s)}، الآية ${ar(W.a)} · ${ar(d)} من ${ar(T.W.length)} كلمة${e ? ' · ' + (e === 1 ? 'خطأ واحد' : e === 2 ? 'خطآن' : ar(e) + (e <= 10 ? ' أخطاء' : ' خطأ')) : ''}${u ? ' · ' + ar(u) + ' غير واضحة' : ''}`;
       if (T.curEl) T.curEl.classList.remove('cur'); T.curEl = W && T.on && !T.done ? W.el : null; if (T.curEl) T.curEl.classList.add('cur'); };
     const follow = () => { const W = cur(); if (!W) return; const B = $('trbody'), r = W.el.getBoundingClientRect(), rb = B.getBoundingClientRect(); if (r.top > rb.top + rb.height * .55 || r.top < rb.top + 10) B.scrollTo({ top: B.scrollTop + r.top - rb.top - rb.height * .3, behavior: 'smooth' }); };
     let AC = null; const tone = k => { if (!TS().snd) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
@@ -7990,10 +7991,16 @@ self.onmessage = async e => { const m = e.data;
       N.forEach(([f, d]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t0 + d); g.gain.linearRampToValueAtTime(.2, t0 + d + .02); g.gain.exponentialRampToValueAtTime(.0008, t0 + d + len); o.connect(g); g.connect(AC.destination); o.start(t0 + d); o.stop(t0 + d + len + .05); }); } catch {} };
     const buzz = () => { if (TS().vib && navigator.vibrate) try { navigator.vibrate(60); } catch {} };
     const addErr = (W, k, said) => { if (W.ek) return; W.ek = k; T.err.push({ abs: W.abs, wi: W.wi, r: W.t, s: said || '', k }); };
-    const step = () => { const P = T.W[T.i]; if (P && P.last) { const a = P.el.closest('.tra'); if (a) a.classList.add('done'); } T.i++; T.miss = ''; T.pend = ''; prog(); follow(); if (T.i >= T.W.length) setTimeout(() => finish(), 350); };
+    const step = () => { const P = T.W[T.i]; if (P && P.last) { const a = P.el.closest('.tra'); if (a) a.classList.add('done'); } T.i++; T.miss = ''; T.pend = ''; prog(); follow(); if (T.i % 5 === 0) savePos(); if (T.i >= T.W.length) setTimeout(() => finish(), 350); };
     const markBad = (W, said) => { addErr(W, 'b', said); W.el.classList.add('bad', 'ok'); buzz(); msg(`قلت «${esc(said)}» والصح <b>${esc(W.t)}</b>`, 'er'); };
     const markSkip = W => { addErr(W, 's'); W.el.classList.add('skip', 'ok'); buzz(); msg(`نسيت <b>${esc(W.t)}</b>`, 'wa'); };
     // ----- المطابقة: تعيد ترتيب كل اللي سمعه المتصفح من بداية الجملة كل مرة، فما يضيع لو المتصفح صحّح كلامه -----
+    // مستويات الثقة: الكلمة القريبة من الصح أو اللي ثقة المتصفح فيها ضعيفة = «غير واضحة» (ما تنحسب خطأ)، والبعيدة بوضوح = خطأ
+    const CONF_LOW = 0.5;
+    const judge = (j, x, said) => { const sp = spoken(said || ''), F = T.W[j].F; let d = 9; for (const f of F) d = Math.min(d, lev(sp, f));
+      const L = Math.max(sp.length, Math.min(...F.map(f => f.length)));
+      if (!sp || sp.length <= 1 || d <= Math.max(1, Math.ceil(L * 0.4)) || (T.conf > 0 && T.conf < CONF_LOW)) return { k: 'u', j, x, said, why: 'near' };
+      return { k: 'b', j, x, said }; };
     const RECENT = (j, w) => { for (let q = 1; q <= 4 && j - q >= 0; q++) if (match(w, T.W[j - q].F) === 1) return true; return false; };
     const align = (words, base, fin) => { const ops = []; let j = base, pend = '', miss = null, unk = 0;
       for (let x = 0; x < words.length && j < T.W.length; x++) { const w = spoken(words[x]); if (!w) continue;
@@ -8005,18 +8012,21 @@ self.onmessage = async e => { const m = e.data;
         // تجاوز كلمة أو كلمتين: لازم الكلمة اللي بعدها تأكده
         let hit = false; for (let s2 = 1; s2 <= 3 && j + s2 < T.W.length; s2++) if (match(sp, T.W[j + s2].F) === 1) { const nx = x + 1 < words.length ? spoken(words[x + 1]) : ''; const endR = j + s2 + 1 >= T.W.length;
           const conf = endR || (nx && match(nx, T.W[j + s2 + 1].F) !== 0); if (!conf) continue;
-          for (let q = 0; q < s2; q++) ops.push(q === s2 - 1 && miss ? { k: 'b', j: j + q, x, said: miss } : { k: 's', j: j + q, x }); ops.push({ k: 'ok', j: j + s2, x, conf: x + 1 }); j += s2 + 1; miss = null; unk = 0; hit = true; break; }
+          for (let q = 0; q < s2; q++) ops.push(q === s2 - 1 && miss ? judge(j + q, x, miss) : { k: s2 === 1 ? 'u' : 's', j: j + q, x, why: 'drop' }); ops.push({ k: 'ok', j: j + s2, x, conf: x + 1 }); j += s2 + 1; miss = null; unk = 0; hit = true; break; }
         if (hit) continue;
         if (RECENT(j, sp)) continue; // يعيد كلمة قالها قبل شوي: عادي
         if (miss === null) miss = words[x]; unk++; }
       return { ops, j, unk }; };
     const commit = (ops, words, fin) => { for (const o of ops) { if (o.j < T.i) continue; if (o.j !== T.i) break;
         const errOp = o.k !== 'ok' || !!o.conf; if (errOp && !fin) { const cIdx = o.k === 'ok' ? o.conf : o.x + 1; if (cIdx >= words.length - 1) break; }
-        const W = T.W[T.i]; if (o.k === 'ok') { W.el.classList.add('ok'); W.el.classList.remove('try'); }
+        const W = T.W[T.i]; if (o.k === 'ok') { W.el.classList.add('ok'); if (W.el.classList.contains('unc') && !W.ek) msg(''); W.el.classList.remove('try', 'unc'); if (W.ek === 'u') { T.err = T.err.filter(e => !(e.abs === W.abs && e.wi === W.wi)); W.ek = null; } }
+        else if (o.k === 'u') { W.ut = W.ut || new Set(); W.ut.add(T.curR + ':' + o.x); W.el.classList.add('unc');
+          if (W.ut.size < 2 && !W.uskip) { msg(`ما سمعت <b>${esc(W.t)}</b> بوضوح. أعدها، وما تنحسب عليك خطأ <button type="button" class="trmb" data-unskip>تجاوزها</button>`, 'in'); return false; }
+          addErr(W, 'u', o.said || ''); W.el.classList.add('ok'); msg(`<b>${esc(W.t)}</b> ما كانت واضحة، علّمتها «غير واضحة» وكمّلنا. ما تنحسب خطأ`, 'in'); }
         else if (TS().strict) { if (!W.ek) { addErr(W, o.k === 'b' ? 'b' : 's', o.said || ''); buzz(); } W.el.classList.add('try'); msg(o.k === 'b' ? `مو «${esc(o.said)}»، حاول مرة ثانية أو اضغط «تلميح»` : 'فيه كلمة قبلها، ارجع لها أو اضغط «تلميح»', 'er'); setTimeout(() => W.el.classList.remove('try'), 900); return false; }
         else if (o.k === 'b') markBad(W, String(o.said).replace(/[^ء-يً-ْ]/g, '')); else markSkip(W);
         step(); if (T.done) return true; } return true; };
-    const onRes = e => { for (let r = e.resultIndex; r < e.results.length; r++) { const res = e.results[r], words = String(res[0].transcript || '').trim().split(/\s+/).filter(Boolean);
+    const onRes = e => { for (let r = e.resultIndex; r < e.results.length; r++) { const res = e.results[r], words = String(res[0].transcript || '').trim().split(/\s+/).filter(Boolean); T.curR = r; T.conf = res.isFinal && typeof res[0].confidence === 'number' ? res[0].confidence : 0;
         if (T.rb[r] == null) T.rb[r] = T.i; const base = Math.min(T.rb[r], T.i), fin = !!res.isFinal;
         let A = align(words, base, fin);
         // إذا المتصفح سمع احتمال ثاني يطابق أكثر، ناخذه
@@ -8027,39 +8037,56 @@ self.onmessage = async e => { const m = e.data;
     const micUI = () => { const b = $('trmic'), lis = !!T.rec && T.want; b.setAttribute('aria-pressed', String(lis)); b.classList.toggle('pz', T.on && !lis && !T.done); b.setAttribute('aria-label', lis ? 'إيقاف مؤقت' : 'ابدأ التسميع'); };
     const startRec = () => { if (!SRC) { msg('متصفحك ما يدعم التعرّف على الصوت. على الآيفون افتح سدرة من Safari، وعلى أندرويد من Chrome.', 'er'); return; }
       if (T.rec) return; T.want = true; T.rb = {}; const r = new SRC(); r.lang = 'ar-SA'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 3; T.proc = {};
-      r.onresult = ev => { T.lastRes = Date.now(); T.restarts = 0; try { onRes(ev); } catch (err) { console.error(err); } }; r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { T.want = false; const sa = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone; msg(sa ? 'التسميع بالصوت ما يشتغل من أيقونة التطبيق في الآيفون. افتح sidraapp.com من Safari نفسه وسمّع من هناك.' : 'اسمح لسدرة تستخدم المايك: من إعدادات Safari ثم «الميكروفون»، وبعدها اضغط المايك.', 'er'); } else if (e.error === 'network') { msg('التعرّف على الصوت يحتاج نت. تأكد من اتصالك وكمّل.', 'er'); } };
+      r.onresult = ev => { T.lastRes = Date.now(); T.restarts = 0; T.silMsg = 0; try { onRes(ev); } catch (err) { console.error(err); } }; r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { T.want = false; const sa = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone; msg(sa ? 'التسميع بالصوت ما يشتغل من أيقونة التطبيق في الآيفون. افتح sidraapp.com من Safari نفسه وسمّع من هناك.' : 'اسمح لسدرة تستخدم المايك: من إعدادات Safari ثم «الميكروفون»، وبعدها اضغط المايك.', 'er'); } else if (e.error === 'network') { msg('انقطع الاتصال. موضعك محفوظ، وأول ما يرجع النت كمّل من نفس الكلمة.', 'er'); savePos(); } else if (e.error === 'no-speech') { msg('ما قدرت أسمعك، حاول مرة ثانية وقرّب الجوال شوي.', 'in'); } else if (e.error === 'audio-capture') { msg('ما لقيت مايك شغّال. تأكد إنه موصول ومو مكتوم.', 'er'); } };
       r.onend = () => { if (T.rec === r) T.rec = null; T.proc = {}; T.pend = ''; if (T.want && T.on && !T.done) { T.restarts = (T.restarts || 0) + 1; if (T.restarts > 6) { T.want = false; msg('المايك وقف أكثر من مرة. اضغطه مرة ثانية وكمّل.', 'in'); micUI(); return; } setTimeout(() => { if (T.want && !T.rec) startRec(); }, 250); } micUI(); };
       try { r.start(); T.rec = r; T.recAt = Date.now(); if (!T.lastRes) T.lastRes = Date.now(); } catch { T.rec = null; } T.on = true; if (!T.t0) T.t0 = Date.now(); prog(); micUI();
       try { if (navigator.wakeLock && !T.lock) navigator.wakeLock.request('screen').then(l => { T.lock = l; }).catch(() => {}); } catch {} };
-    setInterval(() => { if (!T.want || !T.rec || T.done || V.hidden) return; const now = Date.now(); if (now - (T.lastRes || 0) > 12000 && now - (T.recAt || 0) > 12000) { T.lastRes = now; T.restarts = 0; try { T.rec.abort(); } catch {} } }, 3000);
+    setInterval(() => { if (!T.want || !T.rec || T.done || V.hidden) return; const now = Date.now(); if (now - Math.max(T.lastRes || 0, T.recAt || 0) > 7000 && !T.silMsg) { T.silMsg = 1; msg('ما أسمع صوتك. لم أتمكن من سماعك، حاول مرة ثانية وتأكد إن المايك مو مكتوم.', 'in'); } if (now - (T.lastRes || 0) > 12000 && now - (T.recAt || 0) > 12000) { T.lastRes = now; T.restarts = 0; try { T.rec.abort(); } catch {} } }, 3000);
     const stopRec = () => { T.want = false; const r = T.rec; T.rec = null; try { r && r.stop(); } catch {} micUI(); };
+    // حفظ الموضع: لو انقطع التسميع يرجع من نفس الكلمة بدل البداية
+    const POSK = 'sk-trpos';
+    const savePos = () => { try { if (!T.W.length || T.done || T.i < 1) return; store.set(POSK, { a: T.L[0], b: T.L[T.L.length - 1], n: T.L.length, i: T.i, err: T.err.map(x => ({ abs: x.abs, wi: x.wi, r: x.r, s: x.s, k: x.k })), t: Date.now() }); } catch {} };
+    const clearPos = () => { try { store.set(POSK, null); } catch {} };
+    const restorePos = () => { const P = store.get(POSK, null); if (!P || !P.i || P.a !== T.L[0] || P.b !== T.L[T.L.length - 1] || P.n !== T.L.length || P.i >= T.W.length || Date.now() - P.t > 14 * 864e5) return false;
+      for (let k = 0; k < P.i; k++) { const W = T.W[k]; W.el.classList.add('ok'); if (W.last) { const a = W.el.closest('.tra'); if (a) a.classList.add('done'); } }
+      (P.err || []).forEach(x => { const W = T.W.find(w => w.abs === x.abs && w.wi === x.wi); if (!W) return; W.ek = x.k; T.err.push(x); W.el.classList.add(x.k === 'b' ? 'bad' : x.k === 's' ? 'skip' : x.k === 'u' ? 'unc' : 'peek'); });
+      T.i = P.i; prog(); setTimeout(follow, 120); msg(`كمّلنا من حيث وقفت (الكلمة ${ar(P.i + 1)}) <button type="button" class="trmb" data-fresh>ابدأ من البداية</button>`, 'in'); return true; };
+    // أعد الآية: يمسح نتيجة الآية الحالية ويرجعك لأولها
+    const redoAyah = () => { if (T.done || !T.W.length) return; let k = Math.min(T.i, T.W.length - 1); if (k > 0 && T.W[k].wi === 0 && T.i > 0) k--; const abs = T.W[k].abs; let k0 = k; while (k0 > 0 && T.W[k0 - 1].abs === abs) k0--;
+      for (let q = k0; q < T.W.length && T.W[q].abs === abs; q++) { const W = T.W[q]; W.el.classList.remove('ok', 'bad', 'skip', 'unc', 'peek', 'try'); W.ek = null; W.ut = null; W.uskip = 0; }
+      T.err = T.err.filter(x => x.abs !== abs); const a = T.W[k0].el.closest('.tra'); if (a) a.classList.remove('done'); T.i = k0; T.pend = ''; T.miss = ''; T.rb = {};
+      if (T.rec && T.want) { const r = T.rec; T.rec = null; try { r.abort(); } catch {} setTimeout(() => { if (T.want && !T.rec) startRec(); }, 200); }
+      prog(); follow(); msg('أعد قراءة الآية من أولها', 'in'); };
+    $('trtext').closest('.trv').addEventListener('click', e => { if (e.target.closest('[data-unskip]')) { const W = cur(); if (W && !T.done) { W.uskip = 1; addErr(W, 'u', ''); W.el.classList.add('unc', 'ok'); msg(''); step(); } }
+      if (e.target.closest('[data-fresh]')) { clearPos(); open(T.L, { fresh: 1 }); } if (e.target.closest('#trredo')) redoAyah(); });
     const hint = () => { const W = cur(); if (!W || T.done) return; W.el.classList.add('peek'); if (!W.ek) addErr(W, 'h'); msg(`الكلمة: <b>${esc(W.t)}</b>`, 'in'); prog(); };
     const save = partial => { if (T.saved || !T.W.length) return; const n = partial ? T.i : T.W.length; if (n < 3) return; T.saved = true;
-      const L = SESS(); L.unshift({ id: Date.now(), t: Date.now(), L: T.L.length > 40 && T.L[T.L.length - 1] - T.L[0] + 1 === T.L.length ? [T.L[0], T.L[T.L.length - 1]] : T.L, c: T.L[T.L.length - 1] - T.L[0] + 1 === T.L.length ? 1 : 0, n, N: T.W.length, e: T.err.filter(x => x.k !== 'h' && (!partial || T.W.findIndex(w => w.abs === x.abs && w.wi === x.wi) < T.i)), d: Math.round((T.el || 0) / 1000), p: partial ? 1 : 0 });
+      const L = SESS(); L.unshift({ id: Date.now(), t: Date.now(), L: T.L.length > 40 && T.L[T.L.length - 1] - T.L[0] + 1 === T.L.length ? [T.L[0], T.L[T.L.length - 1]] : T.L, c: T.L[T.L.length - 1] - T.L[0] + 1 === T.L.length ? 1 : 0, n, N: T.W.length, u: T.err.filter(x => x.k === 'u').length, e: T.err.filter(x => (x.k === 'b' || x.k === 's') && (!partial || T.W.findIndex(w => w.abs === x.abs && w.wi === x.wi) < T.i)), d: Math.round((T.el || 0) / 1000), p: partial ? 1 : 0 });
       saveSess(L); try { store.set('sk-trlast', { L: [T.L[0], T.L[T.L.length - 1]], c: L[0].c }); } catch {} };
     const sessList = o => o.c && o.L.length === 2 ? rangeList(o.L[0], o.L[1]) : o.L;
     const acc = o => Math.max(0, Math.round((o.n - o.e.length) / Math.max(1, o.n) * 100));
-    const errLine = x => { const [s, a] = absSA(x.abs); const where = `سورة ${esc(SN(s))}، الآية ${ar(a)}`; return x.k === 'b' ? `${where}: قلت «${esc(x.s || '؟')}» والصح <b>${esc(x.r)}</b>` : x.k === 's' ? `${where}: نسيت <b>${esc(x.r)}</b>` : `${where}: استعنت بالتلميح في <b>${esc(x.r)}</b>`; };
+    const errLine = x => { const [s, a] = absSA(x.abs); const where = `سورة ${esc(SN(s))}، الآية ${ar(a)}`; return x.k === 'b' ? `${where}: قلت «${esc(x.s || '؟')}» والصح <b>${esc(x.r)}</b>` : x.k === 's' ? `${where}: نسيت <b>${esc(x.r)}</b>` : x.k === 'u' ? `${where}: ما سمعت <b>${esc(x.r)}</b> بوضوح (ما تنحسب خطأ)` : `${where}: استعنت بالتلميح في <b>${esc(x.r)}</b>`; };
     const play = abs => { try { const a = new Audio(aURL(abs)); a.play().catch(() => toast('ما قدرت أشغّل التلاوة، تأكد من النت')); } catch {} };
     const sheet = h => { const S = $('trsheet'); S.innerHTML = h; S.hidden = false; };
     const sheetClose = () => { $('trsheet').hidden = true; };
     const errAyat = E => [...new Set(E.map(x => x.abs))].sort((a, b) => a - b);
-    const finish = () => { if (T.done || !T.W.length) return; stopRec(); T.done = true; tone('done'); save(false); prog(); T.W.forEach(w => { if (!w.el.classList.contains('ok')) w.el.classList.add('peek'); });
-      const E = T.err, real = E.filter(x => x.k !== 'h'), H = E.filter(x => x.k === 'h'), a = Math.max(0, Math.round((T.W.length - real.length) / Math.max(1, T.W.length) * 100)), mm = Math.max(1, Math.round((T.el || 0) / 60000));
+    const finish = () => { if (T.done || !T.W.length) return; stopRec(); T.done = true; tone('done'); save(false); clearPos(); prog(); T.W.forEach(w => { if (!w.el.classList.contains('ok')) w.el.classList.add('peek'); });
+      const E = T.err, real = E.filter(x => x.k === 'b' || x.k === 's'), H = E.filter(x => x.k === 'h'), UN = E.filter(x => x.k === 'u'), a = Math.max(0, Math.round((T.W.length - real.length) / Math.max(1, T.W.length) * 100)), mm = Math.max(1, Math.round((T.el || 0) / 60000));
       const contig = T.L[T.L.length - 1] - T.L[0] + 1 === T.L.length;
       sheet(`<div class="trsum"><div class="trring" style="--p:${a}"><b>${ar(a)}٪</b><small>الدقة</small></div>
         <h3>${a === 100 ? 'ما شاء الله، تسميع بدون أخطاء' : a >= 90 ? 'ممتاز، أخطاء بسيطة' : a >= 70 ? 'زين، راجع الأخطاء تحت' : 'يبي لها مراجعة'}</h3>
         <p class="trsub">${esc(label(T.L))} · ${ar(T.W.length)} كلمة · الوقت ${fmt(T.el || 0)}</p>
-        <div class="trstats"><span><b>${ar(real.filter(x => x.k === 'b').length)}</b>غلط</span><span><b>${ar(real.filter(x => x.k === 's').length)}</b>نسيت</span><span><b>${ar(H.length)}</b>تلميح</span></div>
+        <div class="trstats"><span><b>${ar(real.filter(x => x.k === 'b').length)}</b>غلط</span><span><b>${ar(real.filter(x => x.k === 's').length)}</b>نسيت</span><span><b>${ar(H.length)}</b>تلميح</span><span class="trun"><b>${ar(UN.length)}</b>غير واضحة</span></div>${UN.length ? '<p class="trnote">الكلمات «غير الواضحة» هي اللي ما قدر النظام يسمعها بوضوح، وما تنحسب عليك أخطاء ولا تنقص دقتك.</p>' : ''}
         ${E.length ? `<div class="trel">${E.map(x => `<div><p>${errLine(x)}</p><button type="button" data-play="${x.abs}" aria-label="استمع للآية"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>`).join('')}</div>` : ''}
         <div class="tracts">${E.length ? `<button type="button" class="trbtn pri" data-again="err">سمّع الأخطاء بس</button>` : ''}<button type="button" class="trbtn" data-again="all">أعد التسميع</button>${contig && T.L[T.L.length - 1] < lastAbs() ? `<button type="button" class="trbtn${E.length ? '' : ' pri'}" data-again="next">اللي بعدها</button>` : ''}<button type="button" class="trbtn" data-again="exit">خروج</button></div></div>`);
       micUI(); pageUI(); };
     const open = (L, opts) => { if (!L || !L.length) return; loadQ().then(() => { stopRec(); Object.assign(T, { on: false, L, i: 0, err: [], pend: '', miss: '', missR: '', missN: 0, t0: 0, done: false, saved: false, any: false, sel: 0, restarts: 0, lastRes: 0, rb: {}, el: 0 }); sheetClose(); msg('');
       render(); look(); $('trtt').textContent = label(L); V.hidden = false; document.body.classList.add('trvon'); $('trbody').scrollTop = 0; prog();
       if (!history.state || !history.state.trv) history.pushState({ trv: 1 }, '', location.href);
+      if (!(opts && opts.fresh)) restorePos(); else clearPos();
       if (!(opts && opts.idle)) startRec(); else micUI(); store.set('sk-trlast', { L: [L[0], L[L.length - 1]], c: L[L.length - 1] - L[0] + 1 === L.length ? 1 : 0 }); }); };
     const close = fromPop => { if (V.hidden) return; if (!fromPop && history.state && history.state.trv) { history.back(); return; }
-      stopRec(); stopAud(); if (!T.done && T.any) save(true); T.on = false; V.hidden = true; document.body.classList.remove('trvon'); sheetClose(); try { T.lock && T.lock.release(); } catch {} T.lock = null; pageUI(); };
+      stopRec(); stopAud(); savePos(); if (!T.done && T.any) save(true); T.on = false; V.hidden = true; document.body.classList.remove('trvon'); sheetClose(); try { T.lock && T.lock.release(); } catch {} T.lock = null; pageUI(); };
     window.addEventListener('popstate', () => { if (!V.hidden) close(true); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !V.hidden) { if (!$('trsheet').hidden && !T.done) sheetClose(); else close(); } });
     $('trx').addEventListener('click', () => close());
@@ -8181,7 +8208,7 @@ self.onmessage = async e => { const m = e.data;
       const l10 = L.slice(0, 10), av = l10.length ? Math.round(l10.reduce((a, o) => a + acc(o), 0) / l10.length) : null;
       $('trstat').innerHTML = `<div><b>${ar(tw)}</b><small>كلمة سمّعتها اليوم</small></div><div><b>${ar(st)}</b><small>${st === 1 ? 'يوم' : 'أيام'} متتالية</small></div><div><b>${av == null ? '—' : ar(av) + '٪'}</b><small>متوسط الدقة</small></div>`;
       $('trclr').hidden = !L.length; try { window.trHz && window.trHz(); } catch {} try { window.trRvCard && window.trRvCard(); } catch {}
-      $('trlog').innerHTML = L.length ? L.slice(0, 40).map((o, i) => { const a = acc(o), ls = sessList(o); return `<details class="trs"><summary><span class="trs1"><b>${esc(label(ls))}</b><small>${ago(o.t)}${o.p ? ' · ما كمّلته' : ''} · ${ar(o.n)} كلمة</small></span><span class="trac ${a >= 90 ? 'g' : a >= 70 ? 'y' : 'r'}">${ar(a)}٪</span></summary>
+      $('trlog').innerHTML = L.length ? L.slice(0, 40).map((o, i) => { const a = acc(o), ls = sessList(o); return `<details class="trs"><summary><span class="trs1"><b>${esc(label(ls))}</b><small>${ago(o.t)}${o.p ? ' · ما كمّلته' : ''} · ${ar(o.n)} كلمة${o.u ? ' · ' + ar(o.u) + ' غير واضحة (ما تنحسب)' : ''}</small></span><span class="trac ${a >= 90 ? 'g' : a >= 70 ? 'y' : 'r'}">${ar(a)}٪</span></summary>
         <div class="trsd">${o.e.length ? `<div class="trel">${o.e.map(x => `<div><p>${errLine(x)}</p><button type="button" data-play="${x.abs}" aria-label="استمع للآية"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>`).join('')}</div>` : '<p class="trnote">بدون أخطاء.</p>'}
         <div class="tracts"><button type="button" class="trbtn pri" data-ls="${i}" data-k="all">أعد هذا التسميع</button>${o.e.length ? `<button type="button" class="trbtn" data-ls="${i}" data-k="err">سمّع أخطاءه بس</button><button type="button" class="trbtn" data-ls="${i}" data-k="zero">صفّر أخطاءه</button>` : ''}<button type="button" class="trbtn dn" data-ls="${i}" data-k="del">احذفه</button></div></div></details>`; }).join('')
         : '<p class="trnote">ما سمّعت شي للحين. اختار سورة أو صفحات فوق واضغط «ابدأ التسميع»، وكل تسميع ينحفظ هنا مع أخطائه.</p>';
