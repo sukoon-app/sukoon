@@ -6416,7 +6416,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796712198'; let pend = false;
+  const BUILD = '1796712319'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -7422,7 +7422,6 @@ self.onmessage = async e => { const m = e.data;
       if (k === 0) { const d = DEEDS[Math.floor(n / 4) % DEEDS.length]; return { kind: 'عمل صالح لليوم', t: d[0], x: d[1], s: d[2] }; }
       if (k === 1) { const A = L('ahadith'); if (A.length) { const h = A[Math.floor(n / 4) % A.length]; return { kind: 'حديث اليوم', t: '', x: '«' + h.t + '»', s: h.src }; } }
       if (k === 2) { const Q = L('quranic'); if (Q.length) { const q = Q[Math.floor(n / 4) % Q.length]; return { kind: 'دعاء من القرآن', t: '', x: q.t, s: q.src, q: 1 }; } }
-      if (window.qsAt) { const st = await window.qsAt(53); if (st) return { kind: 'قصة لك اليوم', t: st.t, x: st.sub, s: 'من قسم القصص في سدرة', story: st.id }; }
       const d = DEEDS[n % DEEDS.length]; return { kind: 'عمل صالح لليوم', t: d[0], x: d[1], s: d[2] }; };
     const card = async () => { const el = $('msgday'); if (!el) return; const opened = store.get('sk-msgd', '') === day(); const m = await pick(); el.hidden = false;
       el.innerHTML = `<div class="msgenv ${opened ? 'open' : ''}" id="msgenv"><button type="button" class="msgseal" id="msgopen" ${opened ? 'hidden' : ''}><span class="msgflap"></span><b>رسالتك اليوم</b><small>رسالة مغلقة تنفتح مرة كل يوم، اضغط وافتحها</small></button>
