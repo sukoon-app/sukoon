@@ -1941,7 +1941,7 @@ html[data-twfs=l] .twt{font-size:19.5px!important;line-height:1.85}html[data-twf
 .trv .trn{color:var(--trmk)!important}
 /* المخفي: يختفي النص تماماً */
 .trv.h1 .trw:not(.ok):not(.peek),.trv.h2 .trw:not(.ok):not(.peek):not(.f),.trv.dk.h1 .trw:not(.ok):not(.peek),.trv.dk.h2 .trw:not(.ok):not(.peek):not(.f){color:transparent!important;text-shadow:none!important;opacity:1}
-.trv.h1 .tra:not(.done) .trn,.trv.h2 .tra:not(.done) .trn{visibility:hidden}
+.trv.h1 .trn,.trv.h2 .trn,.trv.h3 .trn{visibility:visible!important;color:#8a6a22!important;text-shadow:none!important;opacity:1!important}.trv.dk.h1 .trn,.trv.dk.h2 .trn,.trv.dk.h3 .trn{color:#d6b866!important}
 .trv .trw.ok:not(.bad):not(.skip):not(.peek){color:inherit}
 .trv .trw.cur{box-shadow:0 .1em 0 var(--frd);background:none}
 .trv.h1 .trw.cur,.trv.h2 .trw.cur:not(.f){box-shadow:none;background:repeating-linear-gradient(90deg,var(--frd) 0 3px,transparent 3px 7px) left 88%/100% 2px no-repeat}
@@ -1949,6 +1949,7 @@ html[data-twfs=l] .twt{font-size:19.5px!important;line-height:1.85}html[data-twf
 .trv #treye span{display:none}.trv #treye{padding:0 10px}.trclk{direction:ltr;font-variant-numeric:tabular-nums;min-width:74px;justify-content:center}.trclk span{font-weight:700;font-size:13.5px}
 .trclk.warn{background:#fff!important;color:#c0392b!important;animation:trBlink 1s steps(2) infinite}
 @keyframes trBlink{50%{opacity:.55}}
+.trclk.off{opacity:.55}.trclksw{display:flex;gap:6px;margin:4px 0 10px}.trclksw button{flex:1}
 .trtmr{display:flex;flex-wrap:wrap;gap:6px;padding:4px 2px 12px;border-bottom:1px solid var(--line)}
 .trtmr button{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .trtmr button[aria-pressed=true]{background:var(--tra);border-color:var(--tra);color:#fff}
@@ -6699,7 +6700,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796747033'; let pend = false;
+  const BUILD = '1796758720'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -8209,7 +8210,7 @@ self.onmessage = async e => { const m = e.data;
         commit(A.ops, words, fin); T.any = T.any || A.ops.length > 0;
         if (fin) { T.rb[r] = null; if (A.unk >= 2 && !T.done) msg('ما ضبطت معي. أعد الكلمة المحددة بهدوء، أو اضغط «تلميح»', 'in'); } } };
 
-    const micUI = () => { const b = $('trmic'), lis = !!T.rec && T.want; b.setAttribute('aria-pressed', String(lis)); b.classList.toggle('pz', T.on && !lis && !T.done); b.setAttribute('aria-label', lis ? 'إيقاف مؤقت' : 'ابدأ التسميع'); };
+    const micUI = () => { const b = $('trmic'), lis = !!T.rec && T.want; const act = !!(T.want && T.on); if (T.wasAct && !act && !T.done) { if (!T.manStop) { tone('stop'); buzz(); } } T.wasAct = act; T.manStop = 0; b.setAttribute('aria-pressed', String(lis)); b.classList.toggle('pz', T.on && !lis && !T.done); b.setAttribute('aria-label', lis ? 'إيقاف مؤقت' : 'ابدأ التسميع'); };
     // التعرّف الدقيق: نموذج قرآني على جهازك بنفس واجهة التعرّف في المتصفح، فتنطبق عليه نفس قواعد العدل
     const RDB = (() => { let p = null; const db = () => p || (p = new Promise((res, rej) => { const q = indexedDB.open('sidra-rec', 1); q.onupgradeneeded = () => q.result.createObjectStore('r', { keyPath: 'id' }); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }));
       const tx = (m, f) => db().then(d => new Promise((res, rej) => { const t = d.transaction('r', m), o = f(t.objectStore('r')); t.oncomplete = () => res(o && o.result); t.onerror = () => rej(t.error); }));
@@ -8241,7 +8242,7 @@ self.onmessage = async e => { const m = e.data;
       try { r.start(); T.rec = r; T.recAt = Date.now(); if (!T.lastRes) T.lastRes = Date.now(); } catch { T.rec = null; } T.on = true; if (!T.t0) T.t0 = Date.now(); prog(); micUI();
       try { if (navigator.wakeLock && !T.lock) navigator.wakeLock.request('screen').then(l => { T.lock = l; }).catch(() => {}); } catch {} };
     setInterval(() => { if (!T.want || !T.rec || T.done || V.hidden) return; const now = Date.now(); if (now - Math.max(T.lastRes || 0, T.recAt || 0) > 7000 && !T.silMsg) { T.silMsg = 1; msg('ما أسمع صوتك. لم أتمكن من سماعك، حاول مرة ثانية وتأكد إن المايك مو مكتوم.', 'in'); } if (now - (T.lastRes || 0) > 12000 && now - (T.recAt || 0) > 12000) { T.lastRes = now; T.restarts = 0; try { T.rec.abort(); } catch {} } }, 3000);
-    const stopRec = () => { T.want = false; const r = T.rec; T.rec = null; try { r && r.stop(); } catch {} micUI(); };
+    const stopRec = () => { T.manStop = 1; T.want = false; const r = T.rec; T.rec = null; try { r && r.stop(); } catch {} micUI(); };
     // حفظ الموضع: لو انقطع التسميع يرجع من نفس الكلمة بدل البداية
     const POSK = 'sk-trpos';
     const savePos = () => { try { if (!T.W.length || T.done || T.i < 1) return; store.set(POSK, { a: T.L[0], b: T.L[T.L.length - 1], n: T.L.length, i: T.i, err: T.err.map(x => ({ abs: x.abs, wi: x.wi, r: x.r, s: x.s, k: x.k })), t: Date.now() }); } catch {} };
@@ -8292,7 +8293,7 @@ self.onmessage = async e => { const m = e.data;
     window.addEventListener('popstate', () => { if (!V.hidden) close(true); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !V.hidden) { if (!$('trsheet').hidden && !T.done) sheetClose(); else close(); } });
     $('trx').addEventListener('click', () => close());
-    $('trmic').addEventListener('click', () => { if (T.done) return; if (T.rec && T.want) { stopRec(); tone('stop'); msg('موقوف. اضغط المايك وكمّل من نفس المكان', 'in'); } else { stopAud(); startRec(); tone('start'); } });
+    $('trmic').addEventListener('click', () => { if (T.done) return; if (T.rec && T.want) { T.manStop = 1; stopRec(); tone('stop'); msg('موقوف. اضغط المايك وكمّل من نفس المكان', 'in'); } else { stopAud(); startRec(); tone('start'); } });
     $('trhint').addEventListener('click', hint);
     // ----- أدوات الآية: استمع، تفسير، تجويد -----
     const RL = [...RECS, ['ar.husarymujawwad', 'الحصري (مجوّد للتعليم)', 128], ['ar.minshawimujawwad', 'المنشاوي (مجوّد)', 64]];
@@ -8345,12 +8346,12 @@ self.onmessage = async e => { const m = e.data;
     const fmt = ms => { const t = Math.max(0, Math.round(ms / 1000)), m = Math.floor(t / 60), x = t % 60; return ar(m) + ':' + ar(String(x).padStart(2, '0')); };
     let lastTick = Date.now();
     const clk = () => { const now = Date.now(), dt = now - lastTick; lastTick = now; if (V.hidden) return; if (!T.done && T.rec && T.want) T.el = (T.el || 0) + dt;
-      const b = $('trclk'); b.hidden = TS().clk === 0; if (TS().clk === 0) return; const lim = (TS().tmr || 0) * 60000; if (lim && !T.done) { const left = lim - (T.el || 0); $('trclkt').textContent = fmt(left); b.classList.toggle('warn', left <= 60000); if (left <= 0) { tone('done'); msg('انتهى وقت التسميع', 'in'); if (T.i === 0) { stopRec(); return; } endNow(); } }
+      const b = $('trclk'); b.hidden = false; b.classList.toggle('off', TS().clk === 0); if (TS().clk === 0) { $('trclkt').textContent = 'مطفي'; b.classList.remove('warn'); return; } const lim = (TS().tmr || 0) * 60000; if (lim && !T.done) { const left = lim - (T.el || 0); $('trclkt').textContent = fmt(left); b.classList.toggle('warn', left <= 60000); if (left <= 0) { tone('done'); msg('انتهى وقت التسميع', 'in'); if (T.i === 0) { stopRec(); return; } endNow(); } }
       else { $('trclkt').textContent = fmt(T.el || 0); b.classList.remove('warn'); } };
     setInterval(clk, 500);
     const TMRS = [0, 5, 10, 15, 20, 30];
     const tmrRow = () => `<label class="trtg"><span>إظهار المؤقت<small>إذا قفلته يختفي ويوقف العدّ التنازلي</small></span><input type="checkbox" data-clk ${TS().clk === 0 ? '' : 'checked'}></label><div class="trtg"><span>مؤقت التسميع<small>عدّ تنازلي، ولما يخلص الوقت يطلع لك النتيجة</small></span></div><div class="trtmr">${TMRS.map(m => `<button type="button" data-tmr="${m}" aria-pressed="${(TS().tmr || 0) === m}">${m ? ar(m) + ' د' : 'بدون'}</button>`).join('')}</div>`;
-    $('trclk').addEventListener('click', () => sheet(`<h3 class="trsh">المؤقت<button type="button" data-shx aria-label="إغلاق">×</button></h3><p class="trsub">وقت التسميع الحين: ${fmt(T.el || 0)}. يحسب بس والمايك شغّال.</p>${tmrRow()}`));
+    $('trclk').addEventListener('click', () => sheet(`<h3 class="trsh">المؤقت<button type="button" data-shx aria-label="إغلاق">×</button></h3><div class="trpp trclksw"><button type="button" data-clksw="1" aria-pressed="${TS().clk !== 0}">شغّال</button><button type="button" data-clksw="0" aria-pressed="${TS().clk === 0}">مطفي</button></div><p class="trsub">وقت التسميع الحين: ${fmt(T.el || 0)}. يحسب بس والمايك شغّال.</p>${tmrRow()}`));
     $('treye').addEventListener('click', () => { const S = TS(); setTS({ hide: (S.hide + 1) % 4 }); look(); if (TS().hide === 3) { const r = grRound(); T.W.forEach((W, n) => W.el.classList.toggle('gh', GORD[n % 4] < r)); msg(`حفظ تدريجي: المرحلة ${ar(r)} من ٤، مخفي ${ar(r * 25)}٪ من الكلمات. كل ما سمّعت بدقة ٩٠٪ أو أكثر تنتقل للمرحلة اللي بعدها`, 'in'); return; } msg(['الآيات ظاهرة، والكلمة اللي تقرأها تتحدد', 'الآيات مخفية وتنكشف مع قراءتك', 'تظهر أول كلمة من كل آية بس'][TS().hide], 'in'); });
     $('trcog').addEventListener('click', () => { const S = TS(); sheet(`<h3 class="trsh">إعدادات التسميع<button type="button" data-shx aria-label="إغلاق">×</button></h3>
       <label class="trtg"><span>توقف عند الخطأ<small>ما ينتقل للكلمة اللي بعدها لين تقولها صح</small></span><input type="checkbox" id="tro1" ${S.strict ? 'checked' : ''}></label>
@@ -8368,6 +8369,7 @@ self.onmessage = async e => { const m = e.data;
       $('tro1').onchange = e => setTS({ strict: e.target.checked ? 1 : 0 }); $('tro2').onchange = e => setTS({ vib: e.target.checked ? 1 : 0 }); $('tro3').onchange = e => { setTS({ dark: e.target.checked ? 1 : 0 }); look(); }; $('tro4').onchange = e => setTS({ snd: e.target.checked ? 1 : 0 }); $('tro5').onchange = e => { setTS({ srec: e.target.checked ? 1 : 0 }); if (e.target.checked && TS().eng !== 'ai') toast('التسجيل يشتغل مع التعرّف «الدقيق»، اختاره من نفس الإعدادات'); }; });
     $('trsheet').addEventListener('click', e => { const t = e.target;
       if (t.closest('[data-shx]')) { stopAud(); T.sel = 0; return sheetClose(); }
+      const sw = t.closest('button[data-clksw]'); if (sw) { const on = sw.dataset.clksw === '1'; setTS({ clk: on ? 1 : 0 }); $('trsheet').querySelectorAll('button[data-clksw]').forEach(x => x.setAttribute('aria-pressed', String(x === sw))); const c2 = $('trsheet').querySelector('input[data-clk]'); if (c2) c2.checked = on; clk(); toast(on ? 'المؤقت شغّال' : 'المؤقت مطفي'); return; }
       const ck = t.closest('input[data-clk]'); if (ck) { setTS({ clk: ck.checked ? 1 : 0 }); clk(); toast(ck.checked ? 'المؤقت ظاهر' : 'المؤقت مقفل'); return; }
       const tb = t.closest('button[data-tmr]'); if (tb) { setTS({ tmr: +tb.dataset.tmr }); $('trsheet').querySelectorAll('button[data-tmr]').forEach(x => x.setAttribute('aria-pressed', String(x === tb))); clk(); toast(+tb.dataset.tmr ? `المؤقت ${ar(+tb.dataset.tmr)} دقائق` : 'بدون مؤقت'); return; }
       const egb = t.closest('button[data-eng]'); if (egb) { const was = !!(T.rec && T.want); if (was) stopRec(); setTS({ eng: egb.dataset.eng }); $('trsheet').querySelectorAll('button[data-eng]').forEach(b => b.setAttribute('aria-pressed', String(b === egb))); toast(egb.dataset.eng === 'ai' ? 'التعرّف الدقيق: اضغط المايك وابدأ' : 'التعرّف السريع'); if (was) startRec(); return; }
