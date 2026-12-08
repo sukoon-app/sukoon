@@ -915,6 +915,7 @@ footer .fdesc{max-width:560px;margin:10px auto 4px;line-height:1.9}footer .fdua{
 .tsheet .tt{margin:0;font-size:17px;line-height:1.95}
 .tsheet .tsrc{margin:8px 0 12px;font-size:12px;color:#5c6f6b}
 .tsheet .row{display:flex;gap:8px;flex-wrap:wrap}
+.tgh{margin:0 0 12px;border:1px solid #e3d3a8;border-radius:14px;background:#fff6e2;padding:4px 12px}.tgh summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:700;color:#8a6d2b}.tgh dl{margin:4px 0 0}.tgh dt{font-family:"Sukoon Quran","Amiri Quran",Amiri,serif;font-size:19px;color:#022b2a;margin-top:8px}.tgh dd{margin:2px 0 0;font-size:15px;line-height:1.8}
 .tsheet .row button{flex:1 1 120px;min-height:46px;border-radius:12px;border:1px solid #c9b27c;background:#022b2a;color:#eeede6;font-size:15px}
 .tsheet .row button.g{background:transparent;color:#022b2a}
 .ayday .tafs{margin:14px auto 0;max-width:760px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.18);font-size:16px;line-height:1.9;text-align:start;color:var(--ink)}
@@ -3044,6 +3045,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
       <li><b>نص القرآن الكريم</b> بالرسم العثماني، رواية حفص عن عاصم، من <a href="https://quranenc.com" target="_blank" rel="noopener">موسوعة القرآن الكريم</a> عبر مشروع quran-json. وتقدر تقارن أي آية في <a href="https://quran.com" target="_blank" rel="noopener">quran.com</a>.</li>
       <li><b>ترقيم الصفحات والأجزاء والأحزاب</b> حسب مصحف المدينة النبوية (٦٠٤ صفحات) الصادر عن <a href="https://qurancomplex.gov.sa" target="_blank" rel="noopener">مجمع الملك فهد لطباعة المصحف الشريف</a>.</li>
       <li><b>التفسير</b>: التفسير الميسر، إصدار مجمع الملك فهد. للمراجعة: <a href="https://tafsir.app" target="_blank" rel="noopener">tafsir.app</a>.</li>
+      <li><b>معاني الكلمات</b>: «الميسر في غريب القرآن الكريم»، إصدار مجمع الملك فهد لطباعة المصحف الشريف، عبر مشروع tafsir_api المفتوح.</li>
       <li><b>التلاوات الصوتية وتحميل السور</b>: من <a href="https://alquran.cloud" target="_blank" rel="noopener">alquran.cloud</a> و<a href="https://quranicaudio.com" target="_blank" rel="noopener">quranicaudio.com</a> و<a href="https://quran.com" target="_blank" rel="noopener">quran.com</a>.</li>
       <li><b>خطوط المصحف</b>: «أميري قرآن» و«شهرزاد الجديد» (Scheherazade New من SIL)، وكلاهما برخصة الخطوط المفتوحة OFL.</li>
       <li><b>أصوات الأذان</b>: أذان الحرم المكي بصوت الشيخ علي بن أحمد ملا، وأذان الفجر بالحرم المكي، وأذان المسجد النبوي، من مجموعة <a href="https://github.com/Kiwifu/adhan-mp3" target="_blank" rel="noopener">Adhan MP3</a> المتاحة مجاناً للتطبيقات الإسلامية. وأذان الفجر بصوت المؤذن هاشم السقاف من الحرم المكي (٢٨ شوال ١٤٤٠هـ)، وتسجيلان من المسجد النبوي، أرسلها لنا صاحب الموقع.</li>
@@ -3347,6 +3349,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
 <div class="tdbdlg" id="tdbdlg" hidden role="dialog" aria-modal="true" aria-labelledby="tdbt"><div class="in"><h4 id="tdbt">تدبّر</h4><p class="tdbay" id="tdbay"></p><textarea id="tdbtx" maxlength="2000" rows="5" placeholder="وش وقفت عنده في هذي الآية؟ وش المعنى اللي لمس قلبك؟ وش بتطبّق؟"></textarea><p class="snote">خاطرة شخصية لك، تنحفظ على جهازك، وليست تفسيراً للآية.</p><div class="row"><button type="button" class="dl" id="tdbsave">احفظ</button><button type="button" class="dl ghost" id="tdbx">إلغاء</button></div></div></div>
 <div class="tsheet" id="tsheet" role="dialog" aria-modal="false" aria-labelledby="tsh">
   <div class="in"><h4 id="tsh"></h4><p class="tv" id="tsv"></p><p class="tt" id="tst">…</p><p class="tsrc">التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف</p>
+  <details class="tgh" id="tgh" hidden><summary>معاني الكلمات</summary><dl id="tghl"></dl><p class="tsrc">المصدر: الميسر في غريب القرآن الكريم — مجمع الملك فهد لطباعة المصحف الشريف</p></details>
   <div class="row"><button type="button" id="tsplay">▶ استمع من هذه الآية</button><button type="button" id="tsmark">حفظ موضع الوقوف هنا</button><button type="button" id="tsfav">♡ المفضلة</button><button type="button" id="tsnote">تدبّر</button><button type="button" class="g" id="tscopy">نسخ الآية والتفسير</button><button type="button" class="g" id="tsclose">إغلاق</button></div></div>
 </div>
 
@@ -4264,6 +4267,8 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
   // tafsir + reading position
   const TAF = {};
   const loadTaf = s => TAF[s] ? Promise.resolve(TAF[s]) : fetch(`tafsir/${s}.json`).then(r => r.json()).then(d => (TAF[s] = d));
+  const GH = {};
+  const loadGh = s => GH[s] ? Promise.resolve(GH[s]) : fetch(`gharib/${s}.json`).then(r => r.json()).then(d => (GH[s] = d));
   let tsel = null;
   const closeT = () => { $('tsheet').classList.remove('open'); document.querySelectorAll('.ay.sel').forEach(x => x.classList.remove('sel')); };
   $('ayat').addEventListener('click', async e => {
@@ -4272,6 +4277,11 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
     $('tsh').textContent = `تفسير الآية ${ar(a)} — سورة ${Q[sS][0]}`; $('tsv').textContent = `${Q[sS][2][a - 1]} ﴿${ar(a)}﴾`; $('tst').textContent = 'جاري التحميل…';
     $('tsmark').textContent = hasMark(sS, a) ? 'إزالة علامة الحفظ' : 'حفظ علامة هنا';
     fsCarry(); $('tsheet').classList.add('open');
+    $('tgh').hidden = true; $('tgh').open = false; $('tghl').textContent = '';
+    loadGh(sS + 1).then(g => { if (!tsel || tsel.a !== a || tsel.s !== sS) return; const t = (g[a - 1] || '').trim(); if (!t) return;
+      const dl = $('tghl'); t.split(/\n+/).map(x => x.trim()).filter(Boolean).forEach(ln => { const m = ln.match(/^﴿([^﴾]+)﴾\s*:?\s*(.*)$/); const dt = document.createElement('dt'), dd = document.createElement('dd');
+        if (m) { dt.textContent = m[1]; dd.textContent = m[2]; dl.append(dt, dd); } else { dd.textContent = ln; dl.append(dd); } });
+      $('tgh').hidden = false; }).catch(() => {});
     try { const t = await loadTaf(sS + 1); if (tsel && tsel.a === a) $('tst').textContent = t[a - 1] || 'لا يوجد تفسير لهذه الآية.'; } catch { $('tst').textContent = 'ما قدرت أحمّل التفسير، تأكد من الاتصال.'; }
   });
   $('tsclose').addEventListener('click', closeT);
@@ -6550,7 +6560,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796725423'; let pend = false;
+  const BUILD = '1796725651'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -8703,7 +8713,7 @@ self.onmessage = async e => { const m = e.data;
     // تجهيز كل شي بدون نت
     const od = $('offdl'); if (od) { const r = document.createElement('div'); r.className = 'odrow'; r.innerHTML = `<div><b>كل سِدرة بدون نت</b><small id="odall">التفسير والأحاديث والقصص والأذكار والخطوط، قرابة ٦ ميجا</small><div class="bar" hidden id="odallw"><i id="odallb"></i></div></div><button type="button" class="dl" id="odallg">حمّل الكل</button>`; od.querySelector('h3').after(r);
       document.addEventListener('click', async e => { const b = e.target.closest('#odallg'); if (!b || b.disabled) return; if (!window.caches) { toast('متصفحك ما يدعم هذا'); return; } if (!navigator.onLine) { toast('لازم تكون متصل بالنت'); return; }
-        const F = ['./', 'hadith.json', 'quran.json', 'lib.json', 'more.json', 'stories.json', 'adiya.json', 'duas.json', 'fadail.json', 'ibadat.json', 'quiz.json', 'topics.json', 'dawah.json', 'i18n.json', 'fonts/amiri-quran.woff2', 'fonts/scheherazade.woff2', 'icon-192.png', ...Array.from({ length: 114 }, (_, i) => `tafsir/${i + 1}.json`)];
+        const F = ['./', 'hadith.json', 'quran.json', 'lib.json', 'more.json', 'stories.json', 'adiya.json', 'duas.json', 'fadail.json', 'ibadat.json', 'quiz.json', 'topics.json', 'dawah.json', 'i18n.json', 'fonts/amiri-quran.woff2', 'fonts/scheherazade.woff2', 'icon-192.png', ...Array.from({ length: 114 }, (_, i) => `tafsir/${i + 1}.json`), ...Array.from({ length: 114 }, (_, i) => `gharib/${i + 1}.json`)];
         b.disabled = true; $('odallw').hidden = false; const c = await caches.open('sukoon-dl'); let done = 0, fail = 0, idx = 0; const abs = f => new URL(f, location.href).href.split('#')[0].split('?')[0];
         const wk = async () => { while (idx < F.length) { const f = F[idx++]; try { const r = await fetch(f, { cache: 'reload' }); if (!r.ok) throw 0; await c.put(abs(f), r); } catch { fail++; } done++; $('odallb').style.width = (done / F.length * 100) + '%'; $('odall').textContent = `يحمّل… ${ar(done)} من ${ar(F.length)}`; } };
         await Promise.all([wk(), wk(), wk(), wk()]); b.disabled = false; $('odallw').hidden = true; $('odall').textContent = fail ? `تحمّل الأغلب، و${ar(fail)} ملف ما تحمّل. جرّب مرة ثانية.` : 'جاهز: سدرة كلها تشتغل بدون نت (ما عدا التلاوات والبث).'; toast(fail ? 'تحمّل الأغلب' : 'تم التجهيز بدون نت، الحمد لله'); }); }
