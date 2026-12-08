@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>try{window.__skC=new URLSearchParams(location.search).get('c')}catch(e){}</script>
+<script>try{window.__skC=new URLSearchParams(location.search).get('c')}catch(e){}try{if(/(^|[#&])(access_token|error_description)=/.test(location.hash)){window.__skOA=new URLSearchParams(location.hash.slice(1));history.replaceState(null,'',location.pathname+'#/home')}}catch(e){}</script>
 <script>(()=>{const of=window.fetch.bind(window),M=new Map();window.fetch=(u,o)=>{try{if(typeof u==='string'&&(!o||((!o.method||o.method==='GET')&&!o.cache&&!o.signal))&&/^[a-z0-9_\/-]+\.json$/i.test(u)){let p=M.get(u);if(!p){p=of(u,o);M.set(u,p);p.then(r=>{if(!r.ok)M.delete(u)},()=>M.delete(u))}return p.then(r=>r.clone())}}catch(e){}return of(u,o)}})();</script>
 <script>try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}</script>
 <meta charset="utf-8">
@@ -2267,6 +2267,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
 .hq-j.tk{border-color:#c9b27c;background:rgba(201,162,74,.12)}.hq-j.me{border:2px solid #c9a24a}.hq-j.dn{background:linear-gradient(135deg,#c9a24a,#8a6d2b);color:#fff;border-color:transparent}.hq-j small{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hq-bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0}.hq-bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a24a,#e8cf8a);transition:width .5s}
 .hq-lb{display:grid;gap:6px;margin-top:10px}.hq-lb div{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:12px;background:var(--bg)}.hq-lb div.me{outline:2px solid #c9a24a}
+.agoo{width:100%;margin:0 0 4px;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -3304,6 +3305,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
     <div class="spn" data-spn="acct" hidden><button type="button" class="spback" data-spback>‹ الإعدادات</button><h4 id="actitle">حسابي</h4>
 <div id="acout">
   <p class="snote">الموقع يشتغل كامل بدون حساب، وتقدّمك ينحفظ على جهازك. الحساب اختياري: يحفظ تقدّمك أونلاين ويزامنه بين جوالك وكمبيوترك، ويرجّعه لو غيّرت جهازك.</p>
+  <button type="button" class="dl ghost agoo" id="agoogle" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>الدخول بحساب قوقل</button><p class="snote" id="agoor" hidden style="text-align:center;margin:6px 0">أو بالإيميل</p>
   <div class="seg" id="atabs"><button type="button" data-at2="up" aria-pressed="true">إنشاء حساب</button><button type="button" data-at2="in" aria-pressed="false">تسجيل دخول</button></div>
   <form class="aform" id="aform" novalidate>
     <label id="auw"><span>اسم المستخدم</span><input type="text" id="au" autocomplete="username" maxlength="30" placeholder="مثلاً: khalid"></label>
@@ -5618,7 +5620,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
     const r = await fetch(SB.url.replace(/\/$/, '') + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined, keepalive });
     const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch {}
     if (!r.ok) { const e = new Error((j && (j.msg || j.error_description || j.message || j.error)) || ('HTTP ' + r.status)); e.status = r.status; throw e; } return j; };
-  const sess = j => ({ at: j.access_token, rt: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000 - 60000, id: j.user.id, email: j.user.email, name: (j.user.user_metadata && j.user.user_metadata.username) || (AU && AU.name) || j.user.email.split('@')[0], last: AU && AU.last });
+  const sess = j => ({ at: j.access_token, rt: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000 - 60000, id: j.user.id, email: j.user.email, name: (j.user.user_metadata && (j.user.user_metadata.username || j.user.user_metadata.full_name || j.user.user_metadata.name)) || (AU && AU.name) || j.user.email.split('@')[0], last: AU && AU.last });
   const fresh = async () => { if (!AU) throw new Error('no session'); if (Date.now() < AU.exp) return; const j = await sbf('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: AU.rt }, auth: false }); auSave(sess(j)); };
   const localData = () => { const d = {}; Object.keys(localStorage).filter(k => k.startsWith('sk-') && !SKIP.includes(k)).forEach(k => { d[k] = localStorage.getItem(k); }); return d; };
   const AERR = m => /already registered|already exists/i.test(m) ? 'البريد هذا مسجّل من قبل، جرّب تسجيل الدخول.' : /invalid login|invalid credentials/i.test(m) ? 'البريد أو كلمة المرور غلط.' : /not confirmed/i.test(m) ? 'أكّد بريدك أول من الرسالة اللي وصلتك.' : /password/i.test(m) ? 'كلمة المرور لازم تكون ٦ أحرف أو أكثر.' : /rate|too many/i.test(m) ? 'محاولات كثيرة، انتظر شوي وجرّب.' : /fetch|network|load failed/i.test(m) ? 'ما قدرنا نتصل، تأكد من الإنترنت.' : 'صار خطأ: ' + m;
@@ -5670,6 +5672,13 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
   $('adel').addEventListener('click', async e => { const b = e.currentTarget, st = $('ast2'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'متأكد؟ اضغط مرة ثانية للحذف'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'حذف بياناتي المحفوظة في الحساب'; }, 5000); return; }
     try { await fresh(); await sbf(`/rest/v1/progress?user_id=eq.${AU.id}`, { method: 'DELETE' }); st.textContent = 'تم حذف بياناتك من الحساب. تقدّمك باقي على هذا الجهاز.'; } catch (err) { st.textContent = AERR(err.message); } });
   acUI();
+  // الدخول بقوقل: يظهر الزر بس إذا كان مفعّل في Supabase
+  if (SBON && !(window.claude && claude.use)) { sbf('/auth/v1/settings', { auth: false }).then(j => { if (j && j.external && j.external.google) { $('agoogle').hidden = false; $('agoor').hidden = false; } }).catch(() => {}); }
+  $('agoogle').addEventListener('click', () => { if (offline()) return; location.href = SB.url.replace(/\/$/, '') + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(location.origin + '/'); });
+  if (SBON && window.__skOA) { const q = window.__skOA; window.__skOA = null;
+    if (q.get('error_description')) setTimeout(() => toast('ما تم الدخول بقوقل: ' + q.get('error_description')), 800);
+    else (async () => { try { const at = q.get('access_token'); const u = await sbf('/auth/v1/user', { auth: false, headers: { Authorization: 'Bearer ' + at } });
+      auSave(sess({ access_token: at, refresh_token: q.get('refresh_token'), expires_in: +q.get('expires_in') || 3600, user: u })); await afterLogin(); toast('أهلاً ' + AU.name + '، سجّلت دخولك'); } catch { toast('ما قدرت أكمل الدخول بقوقل، جرّب مرة ثانية'); } })(); }
   if (SBON && AU) { (async () => { try { const row = await pull(); if (row && AU.last && Date.parse(row.updated_at) > AU.last + 5000) applyRemote(row); } catch {} })(); }
   window.skSB = { SB, SBON, sbf, fresh, get AU() { return AU; } };
   { let lastSeen = 0; const ping = async () => { if (!SBON || !AU || document.hidden || Date.now() - lastSeen < 120e3) return; lastSeen = Date.now(); try { await fresh(); await sbf('/rest/v1/rpc/seen', { method: 'POST', body: {} }); } catch {} }; setTimeout(ping, 3000); setInterval(ping, 150e3); document.addEventListener('visibilitychange', ping); window.addEventListener('sk-profile', () => { lastSeen = 0; ping(); }); }
@@ -6575,7 +6584,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796727039'; let pend = false;
+  const BUILD = '1796727660'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
