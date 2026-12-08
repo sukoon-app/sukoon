@@ -2251,6 +2251,9 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
 .bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-width:760px;margin:0 auto}.bd{border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;display:grid;justify-items:center;gap:3px;background:var(--bg2);opacity:.45;filter:grayscale(1)}.bd.on{opacity:1;filter:none;border-color:#d4ad55;background:linear-gradient(160deg,rgba(212,173,85,.18),var(--bg2))}.bd i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f6e3a1,#c9a14a);color:#2a1d05}.bd i svg{width:22px;height:22px}.bd b{font-size:13.5px;color:var(--ink)}.bd small{font-size:11px;color:var(--mute);line-height:1.5}
 /* دقيقة مع الله */
 .minpop .in{max-width:520px;padding:24px 20px 20px;box-sizing:border-box}.minpop .mk{display:block;padding-inline-end:36px}.minpop .mk{color:var(--gold);font-weight:700}.minpop .mq{font-family:var(--qf,"Amiri Quran",serif);font-size:24px;line-height:2.2;margin:10px 0 4px;color:var(--ink)}.minpop .mt{font-size:19px;line-height:2;margin:10px 0 4px;color:var(--ink)}.minpop .ms{color:var(--mute)}.minpop .mx{font-size:14.5px;line-height:1.9;color:var(--mute);margin:10px 0 0}.minpop .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+.trv2 .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.trbox{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--bg2);margin:8px 0}.trbox.on{border-color:#d4ad55;background:linear-gradient(160deg,rgba(212,173,85,.16),var(--bg2))}.trbox b{color:var(--ink)}.trbox p{color:var(--mute);margin:6px 0;line-height:1.9}
+.trml{list-style:none;padding:0;margin:8px 0;display:grid;gap:7px}.trml a{display:block;border:1px solid var(--line);border-radius:14px;padding:10px 13px;text-decoration:none;background:var(--bg2)}.trml b{display:block;color:var(--ink)}.trml small{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -6545,7 +6548,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796718359'; let pend = false;
+  const BUILD = '1796718417'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -8632,6 +8635,27 @@ self.onmessage = async e => { const m = e.data;
     const close = () => { const d = $('minw'); if (d) { d.classList.remove('on'); setTimeout(() => d.remove(), 300); } };
     document.addEventListener('click', e => { if (e.target.closest('[data-minopen1]')) { open(); return; } const d = $('minw'); if (!d) return; if (e.target === d || e.target.closest('[data-minx]')) close(); else if (e.target.closest('[data-minnext]')) open(); else if (e.target.closest('[data-mindone]')) { store.set('sk-min', (+store.get('sk-min', 0) || 0) + 1); toast('تقبّل الله منك'); close(); } else { const o = e.target.closest('[data-minopen]'); if (o) { const [s0, a] = o.dataset.minopen.split(':').map(Number); close(); openS(s0, a); } } });
     window.minOpen = open;
+  }
+  // ---------- وضع المسافر + أقرب مسجد ----------
+  {
+    const sec = document.createElement('section'); sec.className = 'band trv2'; sec.id = 'trvmode'; sec.dataset.page = 'salah';
+    sec.innerHTML = `<h2>المسافر وأقرب مسجد</h2><p class="lead">حدّد موقعك ويقولك إذا كنت مسافر عن مدينتك، ويعدّل المواقيت لمكانك، ويطلع لك أقرب المساجد.</p><div class="row"><button type="button" class="dl" id="trgo">حدّد موقعي</button><a class="dl ghost" href="https://www.google.com/maps/search/مسجد" target="_blank" rel="noopener">المساجد في الخرائط</a></div><div id="trout" aria-live="polite"></div>`;
+    const anchor = $('qibla'); if (anchor) anchor.before(sec);
+    const R2 = x => x * Math.PI / 180, dist = (a, b, c, d) => { const R = 6371, x = R2(c - a), y = R2(d - b), h = Math.sin(x / 2) ** 2 + Math.cos(R2(a)) * Math.cos(R2(c)) * Math.sin(y / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+    const brg = (a, b, c, d) => { const y = Math.sin(R2(d - b)) * Math.cos(R2(c)), x = Math.cos(R2(a)) * Math.sin(R2(c)) - Math.sin(R2(a)) * Math.cos(R2(c)) * Math.cos(R2(d - b)); const t = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360; return ['شمال', 'شمال شرق', 'شرق', 'جنوب شرق', 'جنوب', 'جنوب غرب', 'غرب', 'شمال غرب'][Math.round(t / 45) % 8]; };
+    const km = v => v < 1 ? `${ar(Math.round(v * 1000))} م` : `${ar(Math.round(v * 10) / 10).replace('.', '٫')} كم`;
+    const mosques = async (la, lo) => { const box = document.createElement('div'); box.className = 'trms'; box.innerHTML = '<p class="mnote">نبحث عن المساجد القريبة…</p>'; $('trout').appendChild(box);
+      try { const q = `[out:json][timeout:20];(node["amenity"="place_of_worship"]["religion"="muslim"](around:3000,${la},${lo});way["amenity"="place_of_worship"]["religion"="muslim"](around:3000,${la},${lo}););out center 40;`; const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: 'data=' + encodeURIComponent(q) }); if (!r.ok) throw 0; const j = await r.json();
+        const L = (j.elements || []).map(e => { const a = e.lat || (e.center || {}).lat, b = e.lon || (e.center || {}).lon; return { n: (e.tags || {})['name:ar'] || (e.tags || {}).name || 'مسجد', a, b, d: dist(la, lo, a, b) }; }).filter(x => x.a).sort((x, y) => x.d - y.d).slice(0, 8);
+        box.innerHTML = L.length ? `<h3>أقرب المساجد</h3><ul class="trml">${L.map(x => `<li><a href="https://www.google.com/maps/dir/?api=1&destination=${x.a},${x.b}&travelmode=walking" target="_blank" rel="noopener"><b>${esc(x.n)}</b><small>${km(x.d)} · جهة ${brg(la, lo, x.a, x.b)} · الاتجاهات ‹</small></a></li>`).join('')}</ul><p class="snote">بيانات المساجد من خرائط OpenStreetMap المفتوحة، وقد ينقصها بعض المساجد.</p>` : '<p class="mnote">ما لقينا مساجد مسجّلة قريب منك في الخرائط المفتوحة. جرّب زر «المساجد في الخرائط».</p>'; }
+      catch { box.innerHTML = '<p class="mnote">ما قدرنا نجيب المساجد الحين. جرّب زر «المساجد في الخرائط».</p>'; } };
+    document.addEventListener('click', e => { if (e.target.closest('#trgo')) { const o = $('trout'); if (!navigator.geolocation) { o.innerHTML = '<p class="mnote">جهازك ما يدعم تحديد الموقع.</p>'; return; } o.innerHTML = '<p class="mnote">نحدد موقعك…</p>';
+        navigator.geolocation.getCurrentPosition(p => { const la = p.coords.latitude, lo = p.coords.longitude, home = CITY, d = dist(la, lo, home[1], home[2]); let near = -1, nd = 1e9; try { (typeof CITIES !== 'undefined' ? CITIES : []).forEach((c, i) => { const x = dist(la, lo, c[1], c[2]); if (x < nd) { nd = x; near = i; } }); } catch {}
+          const trav = d >= 80; o.innerHTML = `<div class="trbox${trav ? ' on' : ''}"><b>${trav ? `أنت مسافر: تبعد ${km(d)} عن ${esc(home[0])}` : `أنت في ${esc(home[0])} أو قريب منها (${km(d)})`}</b>${trav ? `<p>المسافة تتجاوز ٨٠ كم تقريباً، فلك رخص السفر من قصر الرباعية والجمع، وللعلماء تفصيل في مدة الإقامة. اقرأ أحكام المسافر بأدلتها قبل ما تعمل بها.</p><div class="row">${near >= 0 && nd < 60 ? `<button type="button" class="dl" data-trcity="${near}">اضبط المواقيت على ${esc(CITIES[near][0])}</button>` : ''}<button type="button" class="dl ghost" data-trib="1">أحكام المسافر</button><button type="button" class="dl ghost" data-trdua="1">دعاء السفر</button></div>` : ''}</div>`;
+          mosques(la, lo); }, () => { o.innerHTML = '<p class="mnote">ما سمحت بتحديد الموقع. فعّله من إعدادات المتصفح وجرب مرة ثانية.</p>'; }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 300000 }); return; }
+      const c = e.target.closest('[data-trcity]'); if (c) { try { S.country = 'SA'; S.zone = 'Asia/Riyadh'; S.city = +c.dataset.trcity; applyS(); toast('ضبطنا المواقيت على مكانك الحالي'); } catch { toast('غيّر المدينة من أعلى صفحة الصلاة'); } return; }
+      if (e.target.closest('[data-trib]')) { go('ibadat'); setTimeout(() => { try { window.openIB('travel'); } catch {} }, 300); return; }
+      if (e.target.closest('[data-trdua]')) { go('adhkar'); setTimeout(() => { const o = $('moreopen'); if (o) o.click(); setTimeout(() => { const t = [...document.querySelectorAll('#mbody [data-m]')].find(b => /دعاء السفر/.test(b.textContent)); if (t) t.click(); }, 500); }, 300); } });
   }
   // ---------- أقسام مخصصة يضيفها المشرف في الرئيسية ----------
   {
