@@ -2301,10 +2301,21 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
 .trv .trw.xo{opacity:.35}.trv .trn.xo{opacity:.45}
 .trv .trpgL .trhs2{font-size:var(--trlfs,26px)}.trv .trpgL .trbs{font-size:var(--trlfs,26px);line-height:2.05;margin:0}
 
-.tsheet .in{position:relative}.tsheet button.tsx{position:absolute;top:12px;left:12px;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;border:1px solid #d9c79b!important;background:#fff6e2!important;color:#5a4310!important;display:grid;place-items:center;cursor:pointer;z-index:2;flex:none}.tsheet .tsx svg{width:20px;height:20px}.tsheet h4{padding-left:52px}
+.tsheet .in{position:relative}.tsheet .tshd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.tsheet .tshd h4{flex:1;margin:4px 0 0;padding:0!important}.tsheet button.tsx{position:static;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;border:1px solid #d9c79b!important;background:#fff6e2!important;color:#5a4310!important;display:grid;place-items:center;cursor:pointer;flex:none}.tsheet .tsx svg{width:20px;height:20px}
 .tspl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.tspl>span{font-weight:700;font-size:14px;color:#8a6d2b;margin-inline-end:4px}
 .tsseg{display:inline-flex;border:1px solid #e3d3a8;border-radius:999px;overflow:hidden;background:#fff6e2}.tsseg[hidden]{display:none}.tsseg button{border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:8px 14px;min-height:40px;cursor:pointer}.tsseg button[aria-pressed=true]{background:linear-gradient(135deg,#c9a24a,#8a6d2b);color:#fff;font-weight:700}
 #ayat .ay{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#ayat .ay.lp{background:rgba(201,162,74,.18);border-radius:8px;transition:background .45s}
+
+.tsheet .tv .tvw{cursor:pointer;border-radius:6px;padding:0 1px;transition:background .2s}.tsheet .tv .tvw:hover{background:rgba(201,162,74,.12)}.tsheet .tv .tvw.on{background:rgba(201,162,74,.28);box-shadow:0 2px 0 #c9a24a}
+.tsheet .tvh{margin:-6px 0 8px;font-size:12.5px;color:var(--mute,#888)}
+.tsheet .twm{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#fff6e2;border:1px solid #e3d3a8;font-size:15.5px;line-height:1.9;color:#2b2b2b}.tsheet .twm b{font-family:"Sukoon Quran","Sukoon Quran Amiri",Amiri,serif;color:#8a6d2b;font-weight:400;font-size:1.15em}.tsheet .twm small{display:block;font-size:11.5px;color:#9a8a60;margin-top:4px}
+
+.hmcase .hcin{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:12px;background:var(--bg2);max-width:1040px;margin:0 auto;box-sizing:border-box}
+.hmcase .hcimg{width:110px;height:110px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#e8dcc0,#c9a24a)}.hmcase .hcimg img{width:100%;height:100%;object-fit:cover;display:block}
+.hmcase h3{margin:4px 0 6px;font-size:17px}.hmcase .bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden}.hmcase .bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a24a,#e8cf8a)}
+.hmcase .hcn{margin:6px 0 2px;font-size:14px}.hmcase small{font-size:11.5px;color:var(--mute)}.hmcase .row{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.hmcase .hcdone{display:inline-block;margin-inline-start:6px;padding:2px 10px;border-radius:999px;background:#2f7d4f;color:#fff;font-size:12px;font-weight:700}.hmcase .done .bar i{background:#2f7d4f}
+@media(max-width:480px){.hmcase .hcin{grid-template-columns:76px 1fr}.hmcase .hcimg{width:76px;height:76px}}
 </style>
 </head>
 <body>
@@ -3402,7 +3413,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
 
 <div class="tdbdlg" id="tdbdlg" hidden role="dialog" aria-modal="true" aria-labelledby="tdbt"><div class="in"><h4 id="tdbt">تدبّر</h4><p class="tdbay" id="tdbay"></p><textarea id="tdbtx" maxlength="2000" rows="5" placeholder="وش وقفت عنده في هذي الآية؟ وش المعنى اللي لمس قلبك؟ وش بتطبّق؟"></textarea><p class="snote">خاطرة شخصية لك، تنحفظ على جهازك، وليست تفسيراً للآية.</p><div class="row"><button type="button" class="dl" id="tdbsave">احفظ</button><button type="button" class="dl ghost" id="tdbx">إلغاء</button></div></div></div>
 <div class="tsheet" id="tsheet" role="dialog" aria-modal="false" aria-labelledby="tsh">
-  <div class="in"><button type="button" class="tsx" id="tsx" aria-label="إغلاق التفسير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><h4 id="tsh"></h4><p class="tv" id="tsv"></p><p class="tt" id="tst">…</p><p class="tsrc">التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف</p>
+  <div class="in"><div class="tshd"><h4 id="tsh"></h4><button type="button" class="tsx" id="tsx" aria-label="إغلاق التفسير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><p class="tv" id="tsv"></p><p class="tvh">اضغط على أي كلمة في الآية تشوف معناها</p><div class="twm" id="twm" hidden aria-live="polite"></div><p class="tt" id="tst">…</p><p class="tsrc">التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف</p>
   <details class="tgh" id="tgh" hidden><summary>معاني الكلمات</summary><dl id="tghl"></dl><p class="tsrc">المصدر: الميسر في غريب القرآن الكريم — مجمع الملك فهد لطباعة المصحف الشريف</p></details>
   <div class="tspl"><span>الاستماع</span><div class="tsseg" role="group" aria-label="ماذا تسمع"><button type="button" data-tsm="one" aria-pressed="true">هذه الآية فقط</button><button type="button" data-tsm="on" aria-pressed="false">من هنا وتكمل</button></div><div class="tsseg" role="group" aria-label="عدد مرات التكرار" id="tsrepw"><button type="button" data-tsr="1" aria-pressed="true">مرة</button><button type="button" data-tsr="2" aria-pressed="false">مرتين</button><button type="button" data-tsr="3" aria-pressed="false">٣ مرات</button></div></div>
   <div class="row"><button type="button" id="tsplay">▶ استمع للآية</button><button type="button" id="tsmark">حفظ موضع الوقوف هنا</button><button type="button" id="tsfav">♡ المفضلة</button><button type="button" id="tsnote">تدبّر</button><button type="button" class="g" id="tscopy">نسخ الآية والتفسير</button><button type="button" class="g" id="tsclose">إغلاق</button></div></div>
@@ -4338,7 +4349,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
   const openAyahSheet = async el => {
     const a = +el.dataset.a, sS = +el.dataset.s; tsel = { s: sS, a };
     document.querySelectorAll('.ay.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel');
-    $('tsh').textContent = `تفسير الآية ${ar(a)} — سورة ${Q[sS][0]}`; $('tsv').textContent = `${Q[sS][2][a - 1]} ﴿${ar(a)}﴾`; $('tst').textContent = 'جاري التحميل…';
+    $('tsh').textContent = `تفسير الآية ${ar(a)} — سورة ${Q[sS][0]}`; $('tsv').innerHTML = Q[sS][2][a - 1].split(/\s+/).filter(Boolean).map((w, i) => /[\u0621-\u064A\u0671]/.test(w) ? `<span class="tvw" data-w="${i}" role="button" tabindex="0">${esc(w)}</span>` : esc(w)).join(' ') + ` ﴿${ar(a)}﴾`; $('twm').hidden = true; $('tst').textContent = 'جاري التحميل…';
     $('tsmark').textContent = hasMark(sS, a) ? 'إزالة علامة الحفظ' : 'حفظ علامة هنا';
     fsCarry(); $('tsheet').classList.add('open');
     $('tgh').hidden = true; $('tgh').open = false; $('tghl').textContent = '';
@@ -4350,6 +4361,17 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
   };
   window.skOpenAyahSheet = openAyahSheet;
   $('tsclose').addEventListener('click', closeT); $('tsx').addEventListener('click', closeT);
+  // معنى الكلمة: من «الميسر في غريب القرآن» إن وُجدت، وإلا نوضح إن معناها داخل تفسير الآية
+  const wN = t => String(t || '').replace(/[ً-ٰٟۖ-ۭـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^ء-ي]/g, '');
+  const wordMeaning = (w, lines) => { const n = wN(w); if (!n) return null; const strip = x => x.replace(/^(و|ف)/, '').replace(/^(ال|ب|ل|ك)/, '');
+    let best = null; lines.forEach(ln => { const m = ln.match(/^﴿([^﴾]+)﴾\s*:?\s*(.*)$/); if (!m) return; const toks = m[1].split(/\s+/).map(wN);
+      let sc = toks.includes(n) ? 3 : toks.some(t => t && (strip(t) === strip(n) || (n.length > 3 && t.includes(n)) || (t.length > 3 && n.includes(t)))) ? 2 : 0; if (sc && toks.length === 1) sc += 1; if (sc && (!best || sc > best.sc)) best = { sc, ph: m[1], mean: m[2] }; }); return best; };
+  $('tsv').addEventListener('click', async e => { const sp = e.target.closest('.tvw'); if (!sp || !tsel) return; $('tsv').querySelectorAll('.tvw.on').forEach(x => x.classList.remove('on')); sp.classList.add('on');
+    const box = $('twm'), w = sp.textContent, { s: sS, a } = tsel; box.hidden = false; box.innerHTML = `<b>${esc(w)}</b>: <span>…</span>`;
+    let lines = []; try { const g = await loadGh(sS + 1); lines = String(g[a - 1] || '').split(/\n+/).map(x => x.trim()).filter(Boolean); } catch {}
+    if (!tsel || tsel.s !== sS || tsel.a !== a) return; const r = wordMeaning(w, lines);
+    box.innerHTML = r ? `<b>﴿${esc(r.ph)}﴾</b>: ${esc(r.mean)}<small>الميسر في غريب القرآن، مجمع الملك فهد</small>` : `<b>${esc(w)}</b>: ما لها شرح مستقل في «الميسر في غريب القرآن» لأنها كلمة واضحة، ومعناها ضمن تفسير الآية تحت.<small>ما نكتب معاني من عندنا، كله من مصادر معتمدة</small>`; });
+  $('tsv').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.tvw')) { e.preventDefault(); e.target.click(); } });
   // full-screen shows only the reader: carry the tafsir sheet, player bar and toasts inside it, and back out on exit
   const fsCarry = () => { const fs = document.fullscreenElement || document.webkitFullscreenElement; ['tsheet', 'qp', 'toast'].forEach(id => { const el = $(id); if (!el) return; if (fs && !fs.contains(el)) fs.appendChild(el); else if (!fs && el.parentElement !== document.body) document.body.appendChild(el); }); };
   document.addEventListener('fullscreenchange', fsCarry); document.addEventListener('webkitfullscreenchange', fsCarry); window.skFsCarry = fsCarry;
@@ -4889,14 +4911,24 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
   window.skSetCases = L => { const keep = FCASES.filter(c => !c.no); const old = {}; FCASES.forEach(c => { if (c.no) old[c.no] = c; }); const N = L.filter(c => c && c.title && /^https:\/\/ehsan\.sa\//.test(c.url || '')).map(c => { const o = old[c.no] || {}; const orph = c.kind === 'orphan'; return Object.assign({ tag: orph ? 'كفالة يتيم من إحسان' : 'حالة مميزة من إحسان', btn: orph ? 'اكفله الآن' : 'تبرّع لهذه الحالة', icon: orph ? 'family' : 'house', ai: orph && /13to15|\d+to\d+\./.test(c.img || '') ? 1 : 0 }, o.got != null ? { got: o.got, left: o.left, asof: o.asof } : {}, o.mo != null ? { mo: o.mo, mleft: o.mleft, done: o.done, asof: o.asof } : {}, { title: c.title, desc: c.desc || '', no: c.no || '', url: c.url, img: c.img || '', kind: orph ? 'orphan' : undefined }); }); if (!N.length) return; FCASES.splice(0, FCASES.length, ...N, ...keep); renderFC(); try { window.ehsanReady = loadEhsan(); } catch {} };
   const caseActive = c => { if (c.kind === 'orphan') { const t = (c.mo || 0) + (c.mleft || 0); return !(c.done || (t && !c.mleft)); } const t = (c.got || 0) + (c.left || 0); return !(t && !c.left); };
   window.skCaseActive = caseActive;
-  const renderFC = () => { const order = FCASES.map((c, i) => i).sort((a, b) => caseActive(FCASES[b]) - caseActive(FCASES[a]) || a - b); $('efeat').innerHTML = order.map(i => { const c = FCASES[i]; const orph = c.kind === 'orphan', tot = orph ? (c.mo || 0) + (c.mleft || 0) : (c.got || 0) + (c.left || 0), pct = tot ? Math.round((orph ? c.mo : c.got) / tot * 100) : 0, fin = orph ? !!(c.done || (tot && !c.mleft)) : !!(tot && !c.left), MO = n => ar(n) + (n === 1 ? ' شهر' : n === 2 ? ' شهرين' : n <= 10 ? ' شهور' : ' شهراً');
+  let renderFC = () => { const order = FCASES.map((c, i) => i).sort((a, b) => caseActive(FCASES[b]) - caseActive(FCASES[a]) || a - b); $('efeat').innerHTML = order.map(i => { const c = FCASES[i]; const orph = c.kind === 'orphan', tot = orph ? (c.mo || 0) + (c.mleft || 0) : (c.got || 0) + (c.left || 0), pct = tot ? Math.round((orph ? c.mo : c.got) / tot * 100) : 0, fin = orph ? !!(c.done || (tot && !c.mleft)) : !!(tot && !c.left), MO = n => ar(n) + (n === 1 ? ' شهر' : n === 2 ? ' شهرين' : n <= 10 ? ' شهور' : ' شهراً');
     return `<article class="fcase"><div class="fimg">${ICO[c.icon] || ''}<img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy" onerror="this.remove()" style="position:absolute;inset:0">${c.ai ? '<small class="fai">صورة توضيحية</small>' : ''}</div>
     <div class="fbody"><span class="etag">${esc(c.tag)}</span><h3>${esc(c.title)}</h3><p class="fno">${c.no ? `رقم الحالة ${esc(c.no)}` : esc(c.org || '')}</p><p>${esc(c.desc)}</p>
     ${tot ? `<div class="fprog"><div class="bar"><i style="width:${pct}%"></i></div><div class="nums">${orph ? `<span>مكفولة <b>${MO(c.mo || 0)}</b> (${ar(pct)}٪)</span><span>${c.mleft ? 'المتبقي ' + MO(c.mleft) : 'مكفولة سنة كاملة'}</span>` : `<span>تم جمع <b>${nf(c.got)} ﷼</b> (${ar(pct)}٪)</span><span>المتبقي ${nf(c.left)} ﷼</span>`}</div><small style="color:var(--mute);font-size:12px">آخر تحديث للأرقام ${esc(agoAr(c.asof))} · تتحدث تلقائياً كل ساعة</small></div>` : ''}
     <div class="row">${fin ? `<span class="fdone">✓ ${orph ? 'اكتملت كفالته، جزى الله الكافلين خير' : 'اكتملت الحالة، جزى الله المتبرعين خير'}</span>` : `<a class="dl" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.btn)} ←</a>`}<button type="button" class="dl ghost" data-fshare="${i}">مشاركة</button></div><p class="status" id="fst${i}" aria-live="polite"></p></div></article>`; }).join('');
   };
-  const agoAr = iso => { const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000)); return m < 2 ? 'الآن' : m < 60 ? `قبل ${ar(m)} دقيقة` : m < 1440 ? `قبل ${ar(Math.round(m / 60))} ساعة` : `قبل ${ar(Math.round(m / 1440))} يوم`; };
-  renderFC();
+  const agoAr = iso => { const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000)); return m < 2 ? 'الآن' : m < 60 ? `قبل ${ar(m)} دقيقة` : m < 1440 ? (h => h === 1 ? 'قبل ساعة' : h === 2 ? 'قبل ساعتين' : h <= 10 ? `قبل ${ar(h)} ساعات` : `قبل ${ar(h)} ساعة`)(Math.round(m / 60)) : (d => d === 1 ? 'قبل يوم' : d === 2 ? 'قبل يومين' : d <= 10 ? `قبل ${ar(d)} أيام` : `قبل ${ar(d)} يوماً`)(Math.round(m / 1440)); };
+  // حالة إحسان في الرئيسية: الحالة الحالية بأرقامها الحية، وإذا اكتملت تظهر «مكتملة» لين تستبدلها من لوحة التحكم
+  const homeCase = () => { let sec = $('hmcase'); const C = FCASES.filter(c => c.no && /^https:\/\/ehsan\.sa\//.test(c.url || '')); if (!C.length) { if (sec) sec.remove(); return; }
+    const c = C.find(caseActive) || C[C.length - 1], i = FCASES.indexOf(c), orph = c.kind === 'orphan', tot = orph ? (c.mo || 0) + (c.mleft || 0) : (c.got || 0) + (c.left || 0), pct = tot ? Math.round((orph ? c.mo : c.got) / tot * 100) : 0, fin = tot ? !caseActive(c) : false;
+    const r1 = document.querySelector('body .hgrid.r1'); if (sec && r1 && sec.previousElementSibling !== r1) r1.after(sec);
+    if (!sec) { sec = document.createElement('section'); sec.className = 'band hmcase'; sec.id = 'hmcase'; sec.dataset.page = 'home'; const at = document.querySelector('body .hgrid.r1') || $('hmrem'); if (at) at.after(sec); else { const h = document.querySelector('[data-page="home"]'); if (!h) return; h.after(sec); } }
+    sec.innerHTML = `<div class="hcin${fin ? ' done' : ''}"><div class="hcimg"><img src="${esc(c.img || '')}" alt="" loading="lazy" onerror="this.remove()"></div><div class="hcb"><span class="etag">${esc(c.tag || 'حالة من إحسان')}</span>${fin ? '<span class="hcdone">مكتملة</span>' : ''}<h3>${esc(c.title)}</h3>
+      ${tot ? `<div class="bar"><i style="width:${pct}%"></i></div><p class="hcn">${orph ? `مكفولة ${ar(c.mo || 0)} من ${ar(tot)} شهر` : `تم جمع <b>${nf(c.got)} ﷼</b> من ${nf(tot)} ﷼`} · ${ar(pct)}٪${!fin && !orph && c.left ? ` · المتبقي ${nf(c.left)} ﷼` : ''}</p><small>آخر تحديث ${esc(agoAr(c.asof || new Date().toISOString()))} · الأرقام تتحدث تلقائياً كل ساعة من موقع إحسان</small>` : '<p class="hcn">نجيب الأرقام من موقع إحسان…</p>'}
+      <div class="row">${fin ? '<span class="fdone">اكتملت الحالة، جزى الله المتبرعين خير</span>' : `<a class="dl" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.btn || 'تبرّع لهذه الحالة')} ←</a>`}<a class="dl ghost" href="#/sadaqa" data-go="sadaqa">كل الحالات</a></div></div></div>`; };
+  window.skHomeCase = homeCase;
+  const renderFC0 = renderFC; renderFC = () => { renderFC0(); try { homeCase(); } catch (e) { console.error(e); } };
+  renderFC(); setTimeout(() => { try { homeCase(); } catch {} }, 1500);
   const loadEhsan = () => fetch('ehsan.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.cases) return; let ch = 0; FCASES.forEach(c => { const x = c.no && j.cases[c.no]; if (!x) return; if (x.kind === 'orphan' && x.mo >= 0 && x.mleft >= 0) { c.mo = x.mo; c.mleft = x.mleft; c.done = x.done ? 1 : 0; c.asof = x.asof; ch = 1; } else if (x.got >= 0 && x.left >= 0) { c.got = x.got; c.left = x.left; c.asof = x.asof; ch = 1; } }); if (ch) renderFC(); }).catch(() => {});
   window.ehsanReady = loadEhsan(); setInterval(loadEhsan, 15 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) loadEhsan(); });
   $('efeat').addEventListener('click', async e => { const b = e.target.closest('[data-fshare]'); if (!b) return; const c = FCASES[+b.dataset.fshare], st = $('fst' + b.dataset.fshare), txt = `${c.title}\n${c.desc}\n\nتبرّع من هنا:\n${c.url}`;
@@ -6645,7 +6677,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796744065'; let pend = false;
+  const BUILD = '1796745910'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
