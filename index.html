@@ -6461,7 +6461,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796713893'; let pend = false;
+  const BUILD = '1796714186'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -8460,8 +8460,9 @@ self.onmessage = async e => { const m = e.data;
       ['التحية', 'السلام عليكم ورحمة الله وبركاته', 'سنن أبي داود (5195)، سنن الترمذي (2689)'],
       ['الشكر', 'جزاك الله خيراً', 'سنن الترمذي (2035)'],
       ['الاستغفار', 'أستغفر الله', 'صحيح مسلم (2702)']];
+    { const old = store.get('sk-kids', 0); if (old && typeof old === 'object') { if (!store.get('sk-kidp', null)) store.set('sk-kidp', old); store.set('sk-kids', 0); } }
     const SR = Array.from({ length: 22 }, (_, i) => 113 - i);
-    const KS = () => Object.assign({ dz: {}, sr: {}, an: {} }, store.get('sk-kids', {}));
+    const KS = () => { const v = store.get('sk-kidp', {}); return Object.assign({ dz: {}, sr: {}, an: {} }, v && typeof v === 'object' ? v : {}); };
     const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2 6.3 20.3l1.2-6.4L2.8 9.5l6.4-.8z" fill="currentColor"/></svg>';
     const say = t => { if (!('speechSynthesis' in window)) { toast('جهازك ما يدعم القراءة الصوتية'); return; } speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ar-SA'; const v = speechSynthesis.getVoices().find(x => /^ar/i.test(x.lang)); if (v) u.voice = v; u.rate = .85; speechSynthesis.speak(u); };
     let AN = null;
@@ -8474,10 +8475,10 @@ self.onmessage = async e => { const m = e.data;
       const last = store.get('sk-kidsl', ''); $('kpar').innerHTML = `<ul class="srclist"><li><b>الأذكار المحفوظة:</b> ${ar(Object.keys(k.dz).length)} من ${ar(DZ.length)}${Object.keys(k.dz).length ? ' (' + Object.keys(k.dz).map(i => DZ[i][0]).join('، ') + ')' : ''}</li><li><b>السور المحفوظة:</b> ${ar(Object.keys(k.sr).length)} من ${ar(SR.length)}${Object.keys(k.sr).length ? ' (' + Object.keys(k.sr).map(s => Q[s][0]).join('، ') + ')' : ''}</li><li><b>قصص الأنبياء:</b> ${ar(Object.keys(k.an).length)} من ${ar(AN.length)}</li>${last ? `<li><b>آخر نشاط:</b> ${esc(last)}</li>` : ''}</ul><button type="button" class="dl ghost" data-kreset="1">صفّر تقدّم الطفل</button>`; };
     document.addEventListener('click', e => { if (!e.target.closest('#kids')) return; const k = KS();
       const s = e.target.closest('[data-ksay]'); if (s) { const [t, i] = s.dataset.ksay.split(':'); say(t === 'dz' ? DZ[i][1] : (AN[i].n + '. ' + (AN[i].s || ''))); return; }
-      const o = e.target.closest('[data-kok]'); if (o) { const [t, i] = o.dataset.kok.split(':'); if (k[t][i]) delete k[t][i]; else { k[t][i] = 1; try { if (navigator.vibrate) navigator.vibrate([10, 40, 10]); } catch {} toast('ما شاء الله، نجمة جديدة'); } store.set('sk-kids', k); store.set('sk-kidsl', today()); render(); return; }
+      const o = e.target.closest('[data-kok]'); if (o) { const [t, i] = o.dataset.kok.split(':'); if (k[t][i]) delete k[t][i]; else { k[t][i] = 1; try { if (navigator.vibrate) navigator.vibrate([10, 40, 10]); } catch {} toast('ما شاء الله، نجمة جديدة'); } store.set('sk-kidp', k); store.set('sk-kidsl', today()); render(); return; }
       const op = e.target.closest('[data-kopen]'); if (op) { openS(+op.dataset.kopen, 1); return; }
       const an = e.target.closest('[data-kan]'); if (an) { go('anbiya'); setTimeout(() => { try { openAnr(+an.dataset.kan); } catch {} }, 300); return; }
-      if (e.target.closest('[data-kreset]')) { if (!confirm('تصفّر كل نجوم الطفل وتقدّمه؟')) return; store.set('sk-kids', {}); render(); } });
+      if (e.target.closest('[data-kreset]')) { if (!confirm('تصفّر كل نجوم الطفل وتقدّمه؟')) return; store.set('sk-kidp', {}); render(); } });
     window.skPageInit = Object.assign(window.skPageInit || {}, { kids: render }); if (document.body.dataset.pg === 'kids') render();
   }
   // ---------- أقسام مخصصة يضيفها المشرف في الرئيسية ----------
