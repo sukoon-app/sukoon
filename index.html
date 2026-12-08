@@ -6221,7 +6221,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796708473'; let pend = false;
+  const BUILD = '1796709342'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -7289,6 +7289,7 @@ self.onmessage = async e => { const m = e.data;
       const A = []; q.forEach((s, si) => s[2].forEach((t, ai) => A.push({ k: 'q', t, n: N(t), s: `${s[0]} ${ar(ai + 1)}`, go: () => { try { openS(si, ai + 1); } catch { go('quran'); } } })));
       lib.forEach(c => { if (c.type === 'prophets') (c.items || []).forEach((x, pi) => A.push({ k: 'a', t: x.n === 'محمد' ? 'محمد ﷺ' : `${x.n} عليه السلام`, n: N(x.n + ' ' + (x.s || '')), s: (x.s || '').slice(0, 110), go: () => { go('anbiya'); setTimeout(() => { try { openAnr(pi); } catch {} }, 300); } })); if (c.type === 'names') (c.items || []).forEach(x => { const t = typeof x === 'string' ? x : (x.n || x.t || ''); if (t) A.push({ k: 'n', t, n: N(t), s: 'من أسماء الله الحسنى', go: () => go('adhkar') }); }); });
       lib.forEach(c => (c.items || []).forEach(x => { if (c.type === 'prophets' || c.type === 'names') return; const t = x.t || x.n || ''; if (!t) return; A.push({ k: c.id === 'ahadith' ? 'h' : 'd', t, n: N(t), s: (c.name || '') + (x.src ? ' · ' + x.src : ''), go: () => go('adhkar') }); }));
+      try { const MJ = await fetch('more.json').then(r => r.json()); MJ.forEach((c, mi) => { const op = () => { closeGS(); go('adhkar'); setTimeout(() => { const o = $('moreopen'); if (o) o.click(); setTimeout(() => { const t = document.querySelector(`#mbody [data-m="${mi}"]`); if (t) t.click(); }, 400); }, 250); }; A.push({ k: 'd', t: c.n, n: N(c.n + ' ' + c.i.map(x => x.t).join(' ')), s: c.i[0] ? c.i[0].t.slice(0, 100) : '', go: op }); }); } catch {}
       (st || []).forEach(x => A.push({ k: 's', t: x.t, n: N(x.t + ' ' + x.sub + ' ' + x.ch.map(c => c[0] + ' ' + c[1]).join(' ')), s: x.sub, go: () => window.qsOpen && window.qsOpen(x.id) }));
       Object.entries(typeof PG_NAMES !== 'undefined' ? PG_NAMES : {}).forEach(([id, nm]) => { if (id === 'admin') return; A.push({ k: 'p', t: nm.split(' (')[0], n: N(nm), s: nm.includes('(') ? nm.slice(nm.indexOf('(') + 1, -1) : '', go: () => go(id) }); });
       IX = A; return A; };
