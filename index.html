@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>(()=>{const of=window.fetch.bind(window),M=new Map();window.fetch=(u,o)=>{try{if(typeof u==='string'&&(!o||((!o.method||o.method==='GET')&&!o.cache&&!o.signal))&&/^[a-z0-9_\/-]+\.json$/i.test(u)){let p=M.get(u);if(!p){p=of(u,o);M.set(u,p);p.then(r=>{if(!r.ok)M.delete(u)},()=>M.delete(u))}return p.then(r=>r.clone())}}catch(e){}return of(u,o)}})();</script>
 <script>try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2202,6 +2203,17 @@ body[data-pg="home"] .msgin::before{content:'';position:absolute;top:-16px;left:
 body[data-pg="home"] .msgin small{color:#8f6a23!important;font-weight:700;letter-spacing:.02em}body[data-pg="home"] .msgin h3{color:#1f3a33!important;font-size:22px;margin:6px 0}body[data-pg="home"] .msgin p{color:#3b3322!important;font-size:17px;line-height:2}body[data-pg="home"] .msgin .msgsrc,body[data-pg="home"] .msgin .mnote{color:#7a6a48!important;font-size:12.5px}
 body[data-pg="home"] .msgin .row{justify-content:center;display:flex;gap:8px;flex-wrap:wrap}body[data-pg="home"] .msgin .dl{background:#1f3a33!important;color:#fbf4e2!important;border:0!important}body[data-pg="home"] .msgin .dl.ghost{background:transparent!important;color:#1f3a33!important;border:1px solid rgba(31,58,51,.4)!important}
 body[data-pg="home"] .msgin:not([hidden]){animation:msgup .7s cubic-bezier(.2,.8,.2,1) both}@keyframes msgup{from{opacity:0;transform:translateY(16px) rotate(-1deg)}to{opacity:1;transform:none}}
+
+/* دمج يومك مع سدرة */
+body[data-pg="home"] #today.hmdup{display:none!important}
+body[data-pg="home"] .hmrem .rlist{margin:8px 0 0}body[data-pg="home"] .hmrem .dofday{margin-top:10px}body[data-pg="home"] .hmrem .rlist:empty{display:none}
+@media(min-width:900px){body[data-pg="home"] #hmrem{max-width:1040px;margin-inline:auto;padding-inline:24px;box-sizing:border-box}}
+/* توحيد الهوية الذهبية على باقي الصفحات */
+body:not([data-pg="home"]){--gg:linear-gradient(135deg,#f6e3a1 0%,#d4ad55 45%,#a07a2c 100%)}
+body:not([data-pg="home"]) section.band>h2,body:not([data-pg="home"]) section.band>.pwhead h2,body:not([data-pg="home"]) .dlhd h2{background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+body:not([data-pg="home"]) .dl:not(.ghost):not(.dn):not([disabled]){background:var(--gg);color:#2a1d05;border-color:transparent}
+body:not([data-pg="home"]) .tw,body:not([data-pg="home"]) .qscard,body:not([data-pg="home"]) .mc,body:not([data-pg="home"]) .hubc,body:not([data-pg="home"]) .srclist li{border-color:rgba(212,173,85,.3)}
+:root[data-skin=light] body:not([data-pg="home"]) section.band>h2,:root[data-skin=sand] body:not([data-pg="home"]) section.band>h2{background:linear-gradient(135deg,#8f6a23,#5c4210);-webkit-background-clip:text;background-clip:text}
 </style>
 </head>
 <body>
@@ -6398,7 +6410,10 @@ self.onmessage = async e => { const m = e.data;
     w.addEventListener('click', e => { if (e.target.closest('[data-lggo]')) { close(); try { openSet(true); spShow('acct'); } catch { location.hash = '#/backup'; } return; }
       if (e.target.closest('[data-lgno]')) { try { localStorage.setItem('sukoon-lgsn', today()); } catch {} close(); return; }
       if (e.target === w || e.target.closest('[data-lgx]')) close(); }); };
-  const showAd = () => { if (store.get('sk-adday', '') === today()) { setTimeout(showLogin, 600); return; } const act = FCASES.filter(x => (window.skCaseActive ? window.skCaseActive(x) : true) && x.url); if (!act.length) { showLogin(); return; } const an = +store.get('sk-adn', 0) || 0; const c = act[an % act.length]; store.set('sk-adn', an + 1); store.set('sk-adday', today());
+  const DAYS = (() => { let d = store.get('sk-days', []); if (!Array.isArray(d)) d = []; if (!d.includes(today())) { d.push(today()); d = d.slice(-60); store.set('sk-days', d); } return d; })();
+  const lgOk = () => { if (DAYS.length < 3) return false; const l = store.get('sk-lglast', ''); if (l && (Date.parse(today()) - Date.parse(l)) / 864e5 < 3) return false; store.set('sk-lglast', today()); return true; };
+  const showLogin0 = showLogin;
+  const showAd = () => { const showLogin = () => { if (lgOk()) showLogin0(); }; if (DAYS.length < 2) return; if (store.get('sk-adday', '') === today()) { setTimeout(showLogin, 600); return; } const act = FCASES.filter(x => (window.skCaseActive ? window.skCaseActive(x) : true) && x.url); if (!act.length) { showLogin(); return; } const an = +store.get('sk-adn', 0) || 0; const c = act[an % act.length]; store.set('sk-adn', an + 1); store.set('sk-adday', today());
     const tot = (c.got || 0) + (c.left || 0), pct = tot ? Math.round(c.got / tot * 100) : 0;
     const w = document.createElement('div'); w.className = 'adpop'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'فرصة صدقة');
     w.innerHTML = `<div class="in"><button type="button" class="adx" data-adx="1" aria-label="إغلاق">✕</button>
@@ -6416,7 +6431,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796712319'; let pend = false;
+  const BUILD = '1796712983'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -8314,6 +8329,9 @@ self.onmessage = async e => { const m = e.data;
       par.insertBefore(order[0], pc);
       for (let i = 1; i < order.length; i++) { order[i - 1].after(order[i]); }
       jshow('ay');
+      // دمج «يومك مع سدرة» في لوحة يومك: التذكيرات ووَمضة الأسبوع تنتقل، والبطاقات المكررة تختفي من الرئيسية
+      const rem = document.createElement('section'); rem.className = 'band hmrem'; rem.id = 'hmrem'; rem.dataset.page = 'home'; rem.innerHTML = '<div class="pwhead"><h2>تذكيرات اليوم</h2></div>';
+      const hr = H('hrem'), dof = document.querySelector('#today .dofday'); if (hr) rem.appendChild(hr); if (dof) rem.appendChild(dof); H('lastq').after(rem); H('today') && H('today').classList.add('hmdup');
       // صفوف سطح المكتب
       const wrap = (cls, els) => { const w = document.createElement('div'); w.className = 'hgrid ' + cls; els[0].before(w); els.forEach(e => w.appendChild(e)); return w; };
       const pcw = document.createElement('div'); pcw.className = 'hpcw'; pc.before(pcw); pcw.appendChild(pc); if (H('pchips')) pcw.appendChild(H('pchips'));
@@ -8340,6 +8358,9 @@ self.onmessage = async e => { const m = e.data;
       stg(); const mo = new MutationObserver(stg); ['sone', 'pchips'].forEach(id => { if (H(id)) mo.observe(H(id), { childList: true }); }); }
     window.skPageInit = Object.assign(window.skPageInit || {}, { home: (f => () => { try { f && f(); } catch {} discRender(); heroUpd(); try { window.soneRender && window.soneRender(); } catch {} fixHd(); })((window.skPageInit || {}).home) });
     if ((document.body.dataset.pg || 'home') === 'home') setTimeout(discRender, 300);
+    try { const qp = new URLSearchParams(location.search), sid = qp.get('story'), ak = qp.get('adhkar'); const clean = () => history.replaceState(null, '', location.pathname + location.hash);
+      if (sid) { setTimeout(() => { go('qisas'); setTimeout(() => { try { window.qsOpen && window.qsOpen(sid); } catch {} }, 500); clean(); }, 300); }
+      else if (ak != null) { setTimeout(() => { go('adhkar'); setTimeout(() => { const o = $('moreopen'); if (o) o.click(); setTimeout(() => { const t = document.querySelector(`#mbody [data-m="${+ak}"]`); if (t) t.click(); }, 500); }, 300); clean(); }, 300); } } catch {}
   }
   // ---------- أقسام مخصصة يضيفها المشرف في الرئيسية ----------
   {
