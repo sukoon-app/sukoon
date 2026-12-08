@@ -2250,10 +2250,12 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
 .wcl{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:8px;font-size:11px;color:var(--mute)}.wcl b{width:14px;height:14px;border-radius:4px;border:1px solid var(--line)}.wcl .l0{background:var(--bg2)}.wcl .l1{background:rgba(212,173,85,.18)}.wcl .l2{background:rgba(212,173,85,.35)}.wcl .l3{background:rgba(212,173,85,.55)}.wcl .l4{background:#d4ad55}
 .bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-width:760px;margin:0 auto}.bd{border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;display:grid;justify-items:center;gap:3px;background:var(--bg2);opacity:.45;filter:grayscale(1)}.bd.on{opacity:1;filter:none;border-color:#d4ad55;background:linear-gradient(160deg,rgba(212,173,85,.18),var(--bg2))}.bd i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f6e3a1,#c9a14a);color:#2a1d05}.bd i svg{width:22px;height:22px}.bd b{font-size:13.5px;color:var(--ink)}.bd small{font-size:11px;color:var(--mute);line-height:1.5}
 /* دقيقة مع الله */
-.minpop .in{max-width:520px;padding:24px 20px 20px;box-sizing:border-box}.minpop .mk{display:block;padding-inline-end:36px}.minpop .mk{color:var(--gold);font-weight:700}.minpop .mq{font-family:var(--qf,"Amiri Quran",serif);font-size:24px;line-height:2.2;margin:10px 0 4px;color:var(--ink)}.minpop .mt{font-size:19px;line-height:2;margin:10px 0 4px;color:var(--ink)}.minpop .ms{color:var(--mute)}.minpop .mx{font-size:14.5px;line-height:1.9;color:var(--mute);margin:10px 0 0}.minpop .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.minpop .in{max-width:520px;padding:24px 20px 20px;box-sizing:border-box}.minpop .mk{display:block;padding-inline-end:36px}.minpop .mk{color:var(--gold);font-weight:700}.minpop .mq{font-family:"Sukoon Quran","Amiri Quran",Amiri,serif;font-size:24px;line-height:2.2;margin:10px 0 4px;color:var(--ink)}.minpop .mt{font-size:19px;line-height:2;margin:10px 0 4px;color:var(--ink)}.minpop .ms{color:var(--mute)}.minpop .mx{font-size:14.5px;line-height:1.9;color:var(--mute);margin:10px 0 0}.minpop .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 
 .trv2 .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.trbox{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--bg2);margin:8px 0}.trbox.on{border-color:#d4ad55;background:linear-gradient(160deg,rgba(212,173,85,.16),var(--bg2))}.trbox b{color:var(--ink)}.trbox p{color:var(--mute);margin:6px 0;line-height:1.9}
 .trml{list-style:none;padding:0;margin:8px 0;display:grid;gap:7px}.trml a{display:block;border:1px solid var(--line);border-radius:14px;padding:10px 13px;text-decoration:none;background:var(--bg2)}.trml b{display:block;color:var(--ink)}.trml small{color:var(--gold)}
+
+.memk .pladd,.occ .pladd{max-width:520px}.mempop .memh{margin:6px 0;font-size:24px;color:var(--ink)}.memd{border-top:1px solid var(--line);padding:10px 0}.memd small{color:var(--mute)}.occ .seg{margin:10px 0}
 </style>
 </head>
 <body>
@@ -6548,7 +6550,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796718417'; let pend = false;
+  const BUILD = '1796725423'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -8656,6 +8658,55 @@ self.onmessage = async e => { const m = e.data;
       const c = e.target.closest('[data-trcity]'); if (c) { try { S.country = 'SA'; S.zone = 'Asia/Riyadh'; S.city = +c.dataset.trcity; applyS(); toast('ضبطنا المواقيت على مكانك الحالي'); } catch { toast('غيّر المدينة من أعلى صفحة الصلاة'); } return; }
       if (e.target.closest('[data-trib]')) { go('ibadat'); setTimeout(() => { try { window.openIB('travel'); } catch {} }, 300); return; }
       if (e.target.closest('[data-trdua]')) { go('adhkar'); setTimeout(() => { const o = $('moreopen'); if (o) o.click(); setTimeout(() => { const t = [...document.querySelectorAll('#mbody [data-m]')].find(b => /دعاء السفر/.test(b.textContent)); if (t) t.click(); }, 500); }, 300); } });
+  }
+  // ---------- صفحة دعاء لمتوفّى + بطاقات المناسبات + تجهيز كل شي بدون نت ----------
+  {
+    const clean = v => String(v || '').replace(/[<>"'`\\/{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    // إنشاء الرابط (صفحة الصدقة)
+    const mk = document.createElement('section'); mk.className = 'band memk'; mk.id = 'memk'; mk.dataset.page = 'sadaqa';
+    mk.innerHTML = `<h2>صفحة دعاء لمتوفّى</h2><p class="lead">اكتب اسم من تحب من المتوفين، ويطلع لك رابط ترسله لأهلك وأصحابك، يفتح لهم صفحة فيها أدعية للميت من القرآن والسنة يدعون له منها.</p><form class="pladd" id="memf"><input id="memn" maxlength="40" placeholder="الاسم، مثل: والدي عبدالله" aria-label="اسم المتوفى"><button type="submit" class="dl">سوّ الرابط</button></form><div id="memo"></div><p class="snote">«إذا مات الإنسان انقطع عنه عمله إلا من ثلاثة: إلا من صدقة جارية، أو علم ينتفع به، أو ولد صالح يدعو له» صحيح مسلم (1631).</p>`;
+    const sq = $('sadaqa'); if (sq) sq.after(mk);
+    document.addEventListener('submit', async e => { if (e.target.id !== 'memf') return; e.preventDefault(); const n = clean($('memn').value); if (n.length < 2) { toast('اكتب الاسم'); return; } const url = `https://sidraapp.com/?m=${encodeURIComponent(n)}#/home`; const t = `ادعُ معنا لـ ${n} بالرحمة والمغفرة.\n${url}`;
+      $('memo').innerHTML = `<div class="trbox on"><b>الرابط جاهز</b><p dir="ltr" style="word-break:break-all">${esc(url)}</p><div class="row"><button type="button" class="dl" data-memsh>شارك الرابط</button><a class="dl ghost" href="${esc(url)}">جرّبه</a></div></div>`; $('memo').dataset.t = t; });
+    document.addEventListener('click', async e => { if (!e.target.closest('[data-memsh]')) return; const t = $('memo').dataset.t; try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); toast('نسخنا الرابط'); } } catch {} });
+    // فتح صفحة الدعاء من الرابط
+    const qn = (() => { try { return clean(new URLSearchParams(location.search).get('m')); } catch { return ''; } })();
+    if (qn) setTimeout(async () => { let D = []; try { const a = await fetch('adiya.json').then(r => r.json()); D = ((a.find(x => x.id === 'mawta') || {}).items) || []; } catch {}
+      const key = 'mem:' + qn, cnt = () => +((store.get('sk-memc', {}) || {})[key] || 0);
+      const w = document.createElement('div'); w.className = 'adpop minpop mempop'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'دعاء لمتوفّى');
+      const draw = () => { w.innerHTML = `<div class="in"><button type="button" class="adx" data-memx aria-label="إغلاق">✕</button><small class="mk">صفحة دعاء</small><h3 class="memh">ادعُ لـ ${esc(qn)}</h3><p class="ms">هذي أدعية للميت من القرآن والسنة، ادعُ بها:</p>${D.map(x => `<div class="memd"><p class="${x.q ? 'mq' : 'mt'}">${esc(x.t)}</p><small>${esc(x.src)}</small></div>`).join('')}<div class="row"><button type="button" class="dl" data-memdo>دعوت له</button><button type="button" class="dl ghost" data-memshare>أرسلها لغيرك</button></div><p class="ms">${cnt() ? `دعوت له ${cnt() === 1 ? 'مرة واحدة' : cnt() === 2 ? 'مرتين' : ar(cnt()) + (cnt() <= 10 ? ' مرات' : ' مرة')} من هذا الجهاز.` : ''}</p></div>`; };
+      draw(); document.body.appendChild(w); requestAnimationFrame(() => w.classList.add('on'));
+      w.addEventListener('click', async e => { if (e.target === w || e.target.closest('[data-memx]')) { w.classList.remove('on'); setTimeout(() => w.remove(), 300); history.replaceState(null, '', location.pathname + location.hash); return; }
+        if (e.target.closest('[data-memdo]')) { const o = store.get('sk-memc', {}) || {}; o[key] = (o[key] || 0) + 1; store.set('sk-memc', o); toast('تقبّل الله دعاءك'); draw(); return; }
+        if (e.target.closest('[data-memshare]')) { const t = `ادعُ معنا لـ ${qn} بالرحمة والمغفرة.\n${location.href}`; try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); toast('نسخنا الرابط'); } } catch {} } }); }, 900);
+
+    // بطاقات المناسبات (صفحة التصاميم)
+    const OC = { rmd: ['رمضان مبارك', 'أعاده الله علينا وعليكم بالخير واليمن والبركات', 'شهر رمضان'], fitr: ['عيدكم مبارك', 'تقبّل الله منا ومنكم', 'عيد الفطر'], adha: ['عيد أضحى مبارك', 'تقبّل الله منا ومنكم', 'عيد الأضحى'], jum: ['يوم الجمعة', '«أكثروا عليّ من الصلاة يوم الجمعة» سنن أبي داود (1047)', 'الجمعة'] };
+    const oc = document.createElement('section'); oc.className = 'band occ'; oc.id = 'occ'; oc.dataset.page = 'studio';
+    oc.innerHTML = `<h2>بطاقات المناسبات</h2><p class="lead">بطاقة ذهبية باسمك لرمضان والعيدين ويوم الجمعة، جاهزة للمشاركة.</p><div class="seg" id="occk">${Object.entries(OC).map(([k, v], i) => `<button type="button" data-occ="${k}" aria-pressed="${i === 0}">${v[2]}</button>`).join('')}</div><form class="pladd" id="occf"><input id="occn" maxlength="30" placeholder="اسمك أو اسم العائلة (اختياري)" aria-label="الاسم"><button type="submit" class="dl">سوّ البطاقة</button></form><canvas id="occc" width="1080" height="1350" style="width:100%;max-width:360px;display:block;margin:12px auto;border-radius:18px"></canvas>`;
+    const st = $('studio'); if (st) st.after(oc);
+    let ok = 'rmd';
+    const drawOC = () => { const c = $('occc'); if (!c) return; const g = c.getContext('2d'), W = 1080, H = 1350, v = OC[ok], nm = clean(($('occn') || {}).value);
+      const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#02221f'); gr.addColorStop(1, '#0b4a46'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      g.strokeStyle = 'rgba(212,173,85,.25)'; g.lineWidth = 2; for (let y = 90; y < H; y += 180) for (let x = 90; x < W; x += 180) { g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? 26 : 60; g.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)); } g.closePath(); g.stroke(); }
+      const gg = g.createLinearGradient(0, 300, 0, 700); gg.addColorStop(0, '#f6e3a1'); gg.addColorStop(.5, '#d4ad55'); gg.addColorStop(1, '#a07a2c');
+      g.strokeStyle = gg; g.lineWidth = 6; g.strokeRect(60, 60, W - 120, H - 120); g.lineWidth = 2; g.strokeRect(84, 84, W - 168, H - 168);
+      g.textAlign = 'center'; g.direction = 'rtl'; g.fillStyle = gg; g.font = '700 120px Amiri, serif'; g.fillText(v[0], W / 2, 560);
+      g.fillStyle = '#eeede6'; g.font = '500 44px system-ui, sans-serif'; const words = v[1].split(' '); let line = '', y = 700; words.forEach(w => { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > W - 260) { g.fillText(line, W / 2, y); y += 66; line = w; } else line = t; }); g.fillText(line, W / 2, y);
+      if (nm) { g.fillStyle = '#e2c070'; g.font = '600 52px system-ui, sans-serif'; g.fillText(nm, W / 2, y + 150); }
+      g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '500 30px system-ui, sans-serif'; g.fillText('sidraapp.com · سِدرة', W / 2, H - 120); };
+    document.addEventListener('click', e => { const b = e.target.closest('[data-occ]'); if (b) { ok = b.dataset.occ; document.querySelectorAll('[data-occ]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawOC(); } });
+    document.addEventListener('input', e => { if (e.target.id === 'occn') drawOC(); });
+    document.addEventListener('submit', e => { if (e.target.id !== 'occf') return; e.preventDefault(); drawOC(); $('occc').toBlob(async b => { const f = new File([b], 'sidra-card.png', { type: 'image/png' }); try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch {} const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'sidra-card.png'; document.body.appendChild(a); a.click(); a.remove(); toast('تحمّلت البطاقة'); }, 'image/png'); });
+    window.skPageInit = Object.assign(window.skPageInit || {}, { studio: (f => () => { try { f && f(); } catch {} setTimeout(drawOC, 100); })((window.skPageInit || {}).studio) }); if (document.body.dataset.pg === 'studio') setTimeout(drawOC, 300);
+
+    // تجهيز كل شي بدون نت
+    const od = $('offdl'); if (od) { const r = document.createElement('div'); r.className = 'odrow'; r.innerHTML = `<div><b>كل سِدرة بدون نت</b><small id="odall">التفسير والأحاديث والقصص والأذكار والخطوط، قرابة ٦ ميجا</small><div class="bar" hidden id="odallw"><i id="odallb"></i></div></div><button type="button" class="dl" id="odallg">حمّل الكل</button>`; od.querySelector('h3').after(r);
+      document.addEventListener('click', async e => { const b = e.target.closest('#odallg'); if (!b || b.disabled) return; if (!window.caches) { toast('متصفحك ما يدعم هذا'); return; } if (!navigator.onLine) { toast('لازم تكون متصل بالنت'); return; }
+        const F = ['./', 'hadith.json', 'quran.json', 'lib.json', 'more.json', 'stories.json', 'adiya.json', 'duas.json', 'fadail.json', 'ibadat.json', 'quiz.json', 'topics.json', 'dawah.json', 'i18n.json', 'fonts/amiri-quran.woff2', 'fonts/scheherazade.woff2', 'icon-192.png', ...Array.from({ length: 114 }, (_, i) => `tafsir/${i + 1}.json`)];
+        b.disabled = true; $('odallw').hidden = false; const c = await caches.open('sukoon-dl'); let done = 0, fail = 0, idx = 0; const abs = f => new URL(f, location.href).href.split('#')[0].split('?')[0];
+        const wk = async () => { while (idx < F.length) { const f = F[idx++]; try { const r = await fetch(f, { cache: 'reload' }); if (!r.ok) throw 0; await c.put(abs(f), r); } catch { fail++; } done++; $('odallb').style.width = (done / F.length * 100) + '%'; $('odall').textContent = `يحمّل… ${ar(done)} من ${ar(F.length)}`; } };
+        await Promise.all([wk(), wk(), wk(), wk()]); b.disabled = false; $('odallw').hidden = true; $('odall').textContent = fail ? `تحمّل الأغلب، و${ar(fail)} ملف ما تحمّل. جرّب مرة ثانية.` : 'جاهز: سدرة كلها تشتغل بدون نت (ما عدا التلاوات والبث).'; toast(fail ? 'تحمّل الأغلب' : 'تم التجهيز بدون نت، الحمد لله'); }); }
   }
   // ---------- أقسام مخصصة يضيفها المشرف في الرئيسية ----------
   {
