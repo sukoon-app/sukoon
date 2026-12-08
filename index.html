@@ -2150,6 +2150,39 @@ body[data-pg="home"] .tday{max-width:1040px!important}
 }
 /* الجوال: شرائح الأهداف تلتف بدل ما تنقص */
 @media(max-width:899px){body[data-pg="home"] .hpgs{flex-wrap:wrap;overflow:visible}body[data-pg="home"] .hpg{flex:1 1 calc(50% - 7px);max-width:none;min-width:0}body[data-pg="home"] .hpg b{white-space:normal}}
+/* ===== حركة أوضح ===== */
+body[data-pg="home"] .hmfx .pt{opacity:.15;animation-duration:38s}
+body[data-pg="home"] .hmfx i.sp{width:5px;height:5px}
+body[data-pg="home"] .hmfx .gl{background:radial-gradient(circle,rgba(212,173,85,.3),transparent 62%)}
+/* ظهور الأقسام مع التمرير: ترتفع وتظهر */
+body[data-pg="home"] .hrv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+body[data-pg="home"] .hrv.hin{opacity:1;transform:none}
+body[data-pg="home"] .hst>*{opacity:0;transform:translateY(16px) scale(.98);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+body[data-pg="home"] .hst.hin>*{opacity:1;transform:none}
+body[data-pg="home"] .hst.hin>*:nth-child(2){transition-delay:.06s}body[data-pg="home"] .hst.hin>*:nth-child(3){transition-delay:.12s}body[data-pg="home"] .hst.hin>*:nth-child(4){transition-delay:.18s}body[data-pg="home"] .hst.hin>*:nth-child(5){transition-delay:.24s}body[data-pg="home"] .hst.hin>*:nth-child(6){transition-delay:.3s}body[data-pg="home"] .hst.hin>*:nth-child(7){transition-delay:.36s}body[data-pg="home"] .hst.hin>*:nth-child(8){transition-delay:.42s}body[data-pg="home"] .hst.hin>*:nth-child(n+9){transition-delay:.48s}
+/* الترحيب: دخول متتابع وشعار يطفو */
+body[data-pg="home"] .hmhero>*{animation:hhup .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hhup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+body[data-pg="home"] .hhlogo{animation:hfl 4s ease-in-out infinite}
+@keyframes hfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* بطاقة الصلاة: دخول وتوهج نابض */
+body[data-pg="home"] .hpcw{animation:hhup 1s .2s cubic-bezier(.2,.8,.2,1) both}
+body[data-pg="home"] .pcd{animation:pglow 3s ease-in-out infinite}
+@keyframes pglow{0%,100%{filter:drop-shadow(0 0 10px rgba(212,173,85,.25))}50%{filter:drop-shadow(0 0 26px rgba(243,217,139,.6))}}
+body[data-pg="home"] .pch.nx{animation:pnx 2.6s ease-in-out infinite}
+@keyframes pnx{0%,100%{box-shadow:0 0 0 0 rgba(243,217,139,.0)}50%{box-shadow:0 0 0 6px rgba(243,217,139,.18),0 10px 26px -10px rgba(212,173,85,.7)}}
+/* أيقونات الوصول السريع تتحرك */
+body[data-pg="home"] .qat i{animation:qbob 3.2s ease-in-out infinite}
+body[data-pg="home"] .qat:nth-child(2n) i{animation-delay:.4s}body[data-pg="home"] .qat:nth-child(3n) i{animation-delay:.8s}body[data-pg="home"] .qat:nth-child(4n) i{animation-delay:1.2s}
+@keyframes qbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* لمعة أسرع وتفاعل */
+body[data-pg="home"] .soi::after,body[data-pg="home"] .dcard::after,body[data-pg="home"] .qat::after,body[data-pg="home"] .lq::after,body[data-pg="home"] .hpl::after{animation-duration:4.5s}
+body[data-pg="home"] .soi,body[data-pg="home"] .dcard,body[data-pg="home"] .qat,body[data-pg="home"] .tw,body[data-pg="home"] .pch{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+body[data-pg="home"] .soi:hover,body[data-pg="home"] .dcard:hover,body[data-pg="home"] .qat:hover,body[data-pg="home"] .tw:hover,body[data-pg="home"] .pch:hover{transform:translateY(-4px);border-color:rgba(243,217,139,.7);box-shadow:0 16px 30px -18px rgba(212,173,85,.75)}
+/* عناوين: الخط الذهبي يتمدد */
+body[data-pg="home"] .band[data-page="home"] h2::before,body[data-pg="home"] .qah::before{animation:hbar 2.8s ease-in-out infinite}
+@keyframes hbar{0%,100%{width:22px}50%{width:46px}}
+@media(prefers-reduced-motion:reduce){body[data-pg="home"] .hrv,body[data-pg="home"] .hst>*{opacity:1!important;transform:none!important}body[data-pg="home"] *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -6364,7 +6397,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796711662'; let pend = false;
+  const BUILD = '1796711896'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -8282,7 +8315,11 @@ self.onmessage = async e => { const m = e.data;
     // ظهور هادئ (شفافية فقط، بدون تحريك النصوص)
     const still = () => document.documentElement.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
     if ('IntersectionObserver' in window && !still()) { const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('hin'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
-      [jur, disc, more, H('lastq'), H('today'), H('qsday'), H('msgday')].forEach(el => { if (el) { el.classList.add('hrv'); io.observe(el); } }); }
+      [jur, disc, more, H('lastq'), H('today'), H('qsday'), H('msgday'), document.querySelector('.tday[data-page="home"]')].forEach(el => { if (el) { el.classList.add('hrv'); io.observe(el); } });
+      const shown = new Set();
+      const io2 = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('hin'); shown.add(en.target.dataset.hq); io2.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+      const stg = () => ['#hmqa', '#pchips', '#dgr', '#sone .sone', '#sone .hpgs'].forEach(q => { const el = document.querySelector(q); if (el && !el.classList.contains('hst')) { el.classList.add('hst'); el.dataset.hq = q; if (shown.has(q)) el.classList.add('hin'); else io2.observe(el); } });
+      stg(); const mo = new MutationObserver(stg); ['sone', 'pchips'].forEach(id => { if (H(id)) mo.observe(H(id), { childList: true }); }); }
     window.skPageInit = Object.assign(window.skPageInit || {}, { home: (f => () => { try { f && f(); } catch {} discRender(); heroUpd(); try { window.soneRender && window.soneRender(); } catch {} fixHd(); })((window.skPageInit || {}).home) });
     if ((document.body.dataset.pg || 'home') === 'home') setTimeout(discRender, 300);
   }

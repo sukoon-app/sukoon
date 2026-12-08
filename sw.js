@@ -11,7 +11,7 @@ self.addEventListener('activate', e => { e.waitUntil((async () => { const ks = a
 // network first (gives up after a few seconds on a weak connection), then the saved copy
 const netFirst = async (req, key, ms) => {
   const c = await caches.open(V);
-  const net = fetch(req).then(r => { if (r.ok && r.type !== 'opaque' && !r.redirected) c.put(key, r.clone()); return r; });
+  const net = fetch(req.mode === 'navigate' ? new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }) : new Request(req, { cache: 'no-cache' })).then(r => { if (r.ok && r.type !== 'opaque' && !r.redirected) c.put(key, r.clone()); return r; });
   const hit = () => c.match(key) .then(h => h || caches.match(key, { ignoreSearch: true }));
   try { return await Promise.race([net, new Promise((_, rj) => setTimeout(() => rj(0), ms))]); }
   catch { const h = await hit(); if (h) return h; return net; }
