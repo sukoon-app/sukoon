@@ -2183,6 +2183,25 @@ body[data-pg="home"] .soi:hover,body[data-pg="home"] .dcard:hover,body[data-pg="
 body[data-pg="home"] .band[data-page="home"] h2::before,body[data-pg="home"] .qah::before{animation:hbar 2.8s ease-in-out infinite}
 @keyframes hbar{0%,100%{width:22px}50%{width:46px}}
 @media(prefers-reduced-motion:reduce){body[data-pg="home"] .hrv,body[data-pg="home"] .hst>*{opacity:1!important;transform:none!important}body[data-pg="home"] *{animation:none!important}}
+
+/* قصة اليوم ورسالة اليوم: تصميم جديد */
+body[data-pg="home"] .qsd2{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:16px!important;align-items:stretch}
+body[data-pg="home"] .qsart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:14px;background:linear-gradient(160deg,#f6e3a1,#c9a14a 55%,#8f6a23);color:#2a1d05;position:relative;overflow:hidden}
+body[data-pg="home"] .qsart svg{width:52px;height:52px;animation:qsfl 4s ease-in-out infinite}body[data-pg="home"] .qsart span{font-size:12px;font-weight:700}
+body[data-pg="home"] .qsart::before{content:'';position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.35),transparent 30%);animation:qsrot 6s linear infinite}
+@keyframes qsfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes qsrot{to{transform:rotate(360deg)}}
+body[data-pg="home"] .qsbd{min-width:0}body[data-pg="home"] .qstg{display:flex;gap:6px;flex-wrap:wrap}body[data-pg="home"] .qstg span{font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid rgba(212,173,85,.45);color:var(--g1,var(--gold))}
+body[data-pg="home"] .qsd2 h3{margin:8px 0 4px;font-size:22px;color:var(--ink)}body[data-pg="home"] .qsd2 p{margin:0;color:var(--mute);line-height:1.9}
+body[data-pg="home"] .qspg{height:4px;border-radius:4px;background:var(--line);margin:10px 0 0;overflow:hidden}body[data-pg="home"] .qspg i{display:block;height:100%;background:linear-gradient(90deg,#f6e3a1,#c9a14a)}
+body[data-pg="home"] .qsd2 .row{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}body[data-pg="home"] .qsd2 .row .dl{flex:1 1 140px}body[data-pg="home"] .qsd2 .row .dl:not(.ghost){background:linear-gradient(135deg,#f6e3a1,#d4ad55 45%,#a07a2c);color:#2a1d05;border:0}
+@media(max-width:520px){body[data-pg="home"] .qsd2{grid-template-columns:64px 1fr;gap:12px;padding:12px!important}body[data-pg="home"] .qsart svg{width:36px;height:36px}body[data-pg="home"] .qsd2 h3{font-size:19px}}
+/* رسالة اليوم: ورقة عاجية */
+body[data-pg="home"] .msgenv.open{border:0;background:transparent;overflow:visible}
+body[data-pg="home"] #msgday .msgin:not([hidden]){position:relative;padding:26px 22px 20px!important;border-radius:6px 22px 6px 22px;background:linear-gradient(180deg,#fbf4e2,#f1e4c2);color:#2b2414;box-shadow:0 20px 40px -24px rgba(0,0,0,.7),inset 0 0 0 1px rgba(160,122,44,.35),inset 0 0 0 7px #fbf4e2,inset 0 0 0 8px rgba(160,122,44,.4);text-align:center}
+body[data-pg="home"] .msgin::before{content:'';position:absolute;top:-16px;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e9c46a,#a07a2c 70%);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+body[data-pg="home"] .msgin small{color:#8f6a23!important;font-weight:700;letter-spacing:.02em}body[data-pg="home"] .msgin h3{color:#1f3a33!important;font-size:22px;margin:6px 0}body[data-pg="home"] .msgin p{color:#3b3322!important;font-size:17px;line-height:2}body[data-pg="home"] .msgin .msgsrc,body[data-pg="home"] .msgin .mnote{color:#7a6a48!important;font-size:12.5px}
+body[data-pg="home"] .msgin .row{justify-content:center;display:flex;gap:8px;flex-wrap:wrap}body[data-pg="home"] .msgin .dl{background:#1f3a33!important;color:#fbf4e2!important;border:0!important}body[data-pg="home"] .msgin .dl.ghost{background:transparent!important;color:#1f3a33!important;border:1px solid rgba(31,58,51,.4)!important}
+body[data-pg="home"] .msgin:not([hidden]){animation:msgup .7s cubic-bezier(.2,.8,.2,1) both}@keyframes msgup{from{opacity:0;transform:translateY(16px) rotate(-1deg)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -6397,7 +6416,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796711896'; let pend = false;
+  const BUILD = '1796712198'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -7403,7 +7422,7 @@ self.onmessage = async e => { const m = e.data;
       if (k === 0) { const d = DEEDS[Math.floor(n / 4) % DEEDS.length]; return { kind: 'عمل صالح لليوم', t: d[0], x: d[1], s: d[2] }; }
       if (k === 1) { const A = L('ahadith'); if (A.length) { const h = A[Math.floor(n / 4) % A.length]; return { kind: 'حديث اليوم', t: '', x: '«' + h.t + '»', s: h.src }; } }
       if (k === 2) { const Q = L('quranic'); if (Q.length) { const q = Q[Math.floor(n / 4) % Q.length]; return { kind: 'دعاء من القرآن', t: '', x: q.t, s: q.src, q: 1 }; } }
-      if (window.qsToday) { const st = await window.qsToday(); if (st) return { kind: 'قصة لك اليوم', t: st.t, x: st.sub, s: 'من قسم القصص في سدرة', story: st.id }; }
+      if (window.qsAt) { const st = await window.qsAt(53); if (st) return { kind: 'قصة لك اليوم', t: st.t, x: st.sub, s: 'من قسم القصص في سدرة', story: st.id }; }
       const d = DEEDS[n % DEEDS.length]; return { kind: 'عمل صالح لليوم', t: d[0], x: d[1], s: d[2] }; };
     const card = async () => { const el = $('msgday'); if (!el) return; const opened = store.get('sk-msgd', '') === day(); const m = await pick(); el.hidden = false;
       el.innerHTML = `<div class="msgenv ${opened ? 'open' : ''}" id="msgenv"><button type="button" class="msgseal" id="msgopen" ${opened ? 'hidden' : ''}><span class="msgflap"></span><b>رسالتك اليوم</b><small>رسالة مغلقة تنفتح مرة كل يوم، اضغط وافتحها</small></button>
@@ -8263,7 +8282,7 @@ self.onmessage = async e => { const m = e.data;
     const discRender = async () => { const g = H('dgr'); if (!g) return; if (!DD) { DD = {}; try { [DD.lib, DD.st, DD.fd] = await Promise.all(['lib.json', 'stories.json', 'fadail.json'].map(f => fetch(f).then(r => r.json()).catch(() => null))); } catch {} }
       const n = dayN(), C = [];
       const pr = DD.lib && (DD.lib.find(c => c.type === 'prophets') || {}).items; if (pr && pr.length) { const i = (n * 7 + 3) % pr.length, x = pr[i]; C.push({ c: 'qs', k: 'قصص الأنبياء', t: x.n === 'محمد' ? 'محمد ﷺ' : `${x.n} عليه السلام`, d: (x.s || '').slice(0, 90) + '…', a: `an:${i}` }); }
-      const st = DD.st && DD.st.items ? DD.st.items.filter(x => x.cat !== 'anbiya') : []; if (st.length) { const x = st[(n * 11 + 5) % st.length]; C.push({ c: 'qs', k: 'من القصص', t: x.t, d: x.sub, a: `qs:${x.id}` }); }
+      let tid = null; try { const t = window.qsToday && await window.qsToday(); tid = t && t.id; } catch {} const st = DD.st && DD.st.items ? DD.st.items.filter(x => x.cat !== 'anbiya' && x.id !== tid) : []; if (st.length) { const x = st[(n * 11 + 5) % st.length]; C.push({ c: 'qs', k: 'من القصص', t: x.t, d: x.sub, a: `qs:${x.id}` }); }
       if (DD.fd && DD.fd.length) { const ci = n % DD.fd.length, cat = DD.fd[ci], it = cat.items[(n * 3) % cat.items.length]; C.push({ c: 'lr', k: cat.n, t: it.h, d: (t => '«' + t.slice(0, 80) + (t.length > 80 ? '…' : '') + '»')(it.t.replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\uFD3E\uFD3F]/g, '').replace(/\s+/g, ' ')), a: '#/fadail' }); }
       C.push({ c: 'ls', k: 'بث مباشر', t: 'بث الحرمين الشريفين', d: 'قناة القرآن من مكة والسنة من المدينة على مدار الساعة', a: '#/live' });
       C.push({ c: 'ls', k: 'استماع', t: 'الإذاعة', d: 'إذاعة القرآن الكريم وتلاوات متواصلة لكبار القراء', a: '#/radio' });
@@ -8349,7 +8368,8 @@ self.onmessage = async e => { const m = e.data;
 
     // ---- home card
     const homeCard = async () => { const el = $('qsday'); if (!el) return; await load(); const it = today(); if (!it) { el.hidden = true; return; } el.hidden = false; const P = PROG()[it.id];
-      el.innerHTML = `<div class="pwhead"><h2>قصة اليوم</h2><a class="mall" href="#/qisas">كل القصص ‹</a></div><article class="qscard qsday"><small>${esc(catN(it.cat))} · قراءة ${MN(mins(it))}</small><h3>${esc(it.t)}</h3><p>${esc(it.sub)}</p><div class="row"><button type="button" class="dl" data-qopen="${esc(it.id)}">${P && P.c ? 'كمّل القراءة' : 'اقرأ القصة'}</button><button type="button" class="dl ghost" data-qlisten="${esc(it.id)}">استمع لها</button></div><p class="mnote">تتجدد كل يوم إن شاء الله.</p></article>`; };
+      const nch = (it.ch || []).length, pc = P && nch ? Math.min(100, Math.round(((P.c || 0) + 1) / nch * 100)) : 0;
+      el.innerHTML = `<div class="pwhead"><h2>قصة اليوم</h2><a class="mall" href="#/qisas">كل القصص ‹</a></div><article class="qscard qsday qsd2"><div class="qsart" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 46c7-3 14-3 20 1 6-4 13-4 20-1v12c-7-3-14-3-20 1-6-4-13-4-20-1z" fill="currentColor" opacity=".9"/></svg><span>${nch ? ar(nch) + ' فصول' : ''}</span></div><div class="qsbd"><div class="qstg"><span>${esc(catN(it.cat))}</span><span>قراءة ${MN(mins(it))}</span></div><h3>${esc(it.t)}</h3><p>${esc(it.sub)}</p>${pc ? `<div class="qspg"><i style="width:${pc}%"></i></div>` : ''}<div class="row"><button type="button" class="dl" data-qopen="${esc(it.id)}">${P && P.c ? 'كمّل القراءة' : 'اقرأ القصة'}</button><button type="button" class="dl ghost" data-qlisten="${esc(it.id)}">استمع لها</button></div><p class="mnote">تتجدد كل يوم إن شاء الله.</p></div></article>`; };
 
     // ---- list
     const listH = () => { const L = all(), P = PROG(), q = QS.q.trim(); const f = L.filter(x => (QS.cat === 'all' || (QS.cat === 'read' ? P[x.id] && P[x.id].done : QS.cat === 'cont' ? P[x.id] && !P[x.id].done : x.cat === QS.cat)) && (!q || (x.t + ' ' + x.sub + ' ' + x.ch.map(c => c[0]).join(' ')).includes(q)));
@@ -8426,7 +8446,7 @@ self.onmessage = async e => { const m = e.data;
       document.addEventListener('keydown', e => { if (!QS.cur || R().hidden || /input|textarea|select/i.test(e.target.tagName)) return; if (e.key === 'ArrowLeft') $('qsnext').click(); else if (e.key === 'ArrowRight') $('qsprev').click(); else if (e.key === 'Escape') exitFS(); }); };
     window.qsRender = async () => { wire(); const sq = new URLSearchParams(location.search).get('story'); if (sq && !wire.s) { wire.s = 1; try { history.replaceState(null, '', location.pathname + '#/qisas'); } catch {} await load(); open(sq); return; } if (!QS.cur) render(); };
     window.qsLeave = () => { if (TT.on) stopTTS(); if (R() && R().classList.contains('qsfull')) exitFS(); };
-    window.qsHome = homeCard; window.qsOpen = (id, l) => open(id, null, l); window.qsToday = async () => { await load(); return today(); };
+    window.qsHome = homeCard; window.qsOpen = (id, l) => open(id, null, l); window.qsToday = async () => { await load(); return today(); }; window.qsAt = async off => { await load(); const L = all(), t = today(); if (!L.length) return null; for (let k = 0; k < L.length; k++) { const x = L[(dayN() * 7 + 3 + off + k) % L.length]; if (!t || x.id !== t.id) return x; } return null; };
     window.qsAll = async () => { await load(); return all(); };
     window.skSetStories = L => { QS.extra = Array.isArray(L) ? L.map((x, i) => Object.assign({ cat: 'salihin', src: [] }, x, { id: 'x' + (x.id || i) })) : []; homeCard(); if (document.body.dataset.pg === 'qisas' && !QS.cur) render(); };
     setTimeout(homeCard, 1200); if (document.body.dataset.pg === 'qisas') window.qsRender();
