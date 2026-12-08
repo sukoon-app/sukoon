@@ -5224,6 +5224,9 @@ body:not([data-pg="home"]) .tw,body:not([data-pg="home"]) .qscard,body:not([data
   const aiAsk = async q => {
     q = q.trim(); if (!q || aiBusy) return; try { speechSynthesis.cancel(); } catch {} try { window.dlRemember(q); } catch {} chatAdd('u', q); aiSave(); $('aiin').value = ''; aiBusy = true; $('aisend').disabled = true;
     try {
+      if (/(انتحر|انتحار|اقتل نفسي|أقتل نفسي|ابي اموت|أبي أموت|ابغى اموت|أبغى أموت|ودي اموت|ودي أموت|اتمنى الموت|أتمنى الموت|ما ابي اعيش|ما أبي أعيش|ما ابغى اعيش|انهي حياتي|أنهي حياتي|اذي نفسي|أؤذي نفسي|اجرح نفسي|أجرح نفسي)/.test(q.replace(/[ًٌٍَُِّْ]/g, ''))) {
+        const el = chatAdd('a', 'أنا معك، وكلامك مهم. واضح إنك تمر بشي ثقيل جداً، وما تستاهل تشيله لحالك.\n\nإذا تفكر تؤذي نفسك الحين، كلّم الطوارئ على 911 أو الإسعاف 997، أو روح لأقرب مستشفى.\n\nوتقدر تكلّم مختص نفسي على مركز الاستشارات النفسية التابع لوزارة الصحة: 920033360.\n\nكلّم كمان شخص تثق فيه اليوم، أحد من أهلك أو صديق قريب، وقل له وش تحس فيه.\n\nأنا ما أقدر أحل محل المختص، بس أقدر أكون معك هنا. تبي تقول لي وش اللي صاير؟');
+        const r = document.createElement('div'); r.className = 'aiacts'; r.innerHTML = '<a class="dl" href="tel:920033360">اتصل بالاستشارات النفسية 920033360</a><a class="dl ghost" href="tel:911">الطوارئ 911</a>'; el.after(r); return; }
       if (!SAMPLE) { await localAnswer(q); return; }
       aiHist.push({ role: 'user', content: q }); aiHist = aiHist.slice(-12); if (aiHist[0].role !== 'user') aiHist.shift();
       const el = chatAdd('a think', 'يكتب…'); aiCtl = new AbortController();
@@ -6461,7 +6464,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796714186'; let pend = false;
+  const BUILD = '1796714317'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
