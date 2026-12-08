@@ -1,7 +1,7 @@
 // سدرة: service worker (offline basics, share-to-Wamda, push notifications)
-const V = 'sukoon-v3';
+const V = 'sukoon-v4';
 const STATIC = /\/(fonts|images|tafsir|frames|adhan|js)\/|\.(png|jpg|jpeg|svg|webp|woff2?|ttf|mp3)$/;
-const PRE = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'quran.json', 'duas.json', 'adiya.json', 'fadail.json', 'ibadat.json', 'more.json', 'lib.json', 'quiz.json', 'stories.json', 'topics.json', 'dawah.json', 'clips.json', 'i18n.json', 'fonts/amiri-quran.woff2', 'fonts/scheherazade.woff2'];
+const PRE = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'quran.json', 'fonts/kfgqpc-hafs.ttf', 'duas.json', 'adiya.json', 'fadail.json', 'ibadat.json', 'more.json', 'lib.json', 'quiz.json', 'stories.json', 'topics.json', 'dawah.json', 'clips.json', 'i18n.json', 'fonts/amiri-quran.woff2', 'fonts/scheherazade.woff2'];
 const SKIP = /(version|ehsan|gold)\.json$|\/videos\//;
 const keyOf = u => { const x = new URL(u); x.search = ''; x.hash = ''; return x.href; };
 const precache = () => caches.open(V).then(c => Promise.all(PRE.map(f => fetch(f, { cache: 'reload' }).then(r => r.ok && !r.redirected && c.put(keyOf(new URL(f, self.registration.scope).href), r)).catch(() => {}))));
