@@ -1962,6 +1962,7 @@ html[data-twfs=l] .twt{font-size:19.5px!important;line-height:1.85}html[data-twf
 body[data-pg="plan"] [data-page]:not([data-page="plan"]){display:none!important}body[data-pg="privacy"] [data-page]:not([data-page="privacy"]){display:none!important}
 .offdl{border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:12px 0;background:var(--bg2)}.offdl h3{margin:0 0 8px;font-size:16px}.odrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.odrow>div{flex:1;min-width:0}.odrow b{display:block;color:var(--ink);font-size:14.5px}.odrow small{color:var(--mute);font-size:12.5px}.odrow .bar{height:4px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}.odrow .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}.odrow .dl{flex:none;white-space:nowrap;min-width:64px;text-align:center}
 .qsan{display:block;border:1px solid var(--gold);border-radius:16px;padding:12px 14px;margin:6px 0 12px;text-decoration:none;background:linear-gradient(135deg,rgba(201,162,74,.12),transparent)}.qsan b{display:block;color:var(--ink)}.qsan small{color:var(--mute);font-size:12.5px}.anback{display:inline-block;color:var(--gold);text-decoration:none;font-size:14px;margin-bottom:4px}.gsclr{border:0;background:none;color:var(--gold);font:inherit;font-size:12.5px;cursor:pointer;padding:0 4px}
+.trhz{border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:12px 0;background:var(--bg2)}.trhz h3{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}.trhz h3 small{color:var(--mute);font-weight:400;font-size:12.5px}.trhz p{margin:4px 0;color:var(--mute);font-size:13.5px;line-height:1.8}.trhz .bar{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0}.trhz .bar i{display:block;height:100%;background:var(--gold)}.trhz .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.trhz form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.trhz form label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.trhz select,.trhz input{border:1px solid var(--line);border-radius:12px;padding:9px;background:var(--bg);color:var(--ink);font:inherit}.trhz form .dl{grid-column:1/-1}.trhz .ok{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -6162,7 +6163,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796708111'; let pend = false;
+  const BUILD = '1796708224'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -7731,6 +7732,7 @@ self.onmessage = async e => { const m = e.data;
       <button type="button" class="trgo" id="trgo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>ابدأ التسميع</button>
       <div class="trq" id="trq"></div></div>
       <div class="trstat" id="trstat"></div>
+      <div class="trhz" id="trhz"></div>
       <div class="trc"><div class="trh"><h3>سجل التسميعات</h3><button type="button" class="trlnk" id="trclr">صفّر السجل كامل</button></div><div id="trlog"></div></div>
       <div class="trc"><div class="trh"><h3>أخطائي حسب السورة</h3></div><div id="trbys"></div></div>`;
     let mode = 's';
@@ -7752,7 +7754,7 @@ self.onmessage = async e => { const m = e.data;
       let st = 0; { const days = new Set(L.map(o => new Date(o.t).toDateString())); const d = new Date(); if (!days.has(d.toDateString())) d.setDate(d.getDate() - 1); while (days.has(d.toDateString())) { st++; d.setDate(d.getDate() - 1); } }
       const l10 = L.slice(0, 10), av = l10.length ? Math.round(l10.reduce((a, o) => a + acc(o), 0) / l10.length) : null;
       $('trstat').innerHTML = `<div><b>${ar(tw)}</b><small>كلمة سمّعتها اليوم</small></div><div><b>${ar(st)}</b><small>${st === 1 ? 'يوم' : 'أيام'} متتالية</small></div><div><b>${av == null ? '—' : ar(av) + '٪'}</b><small>متوسط الدقة</small></div>`;
-      $('trclr').hidden = !L.length;
+      $('trclr').hidden = !L.length; try { window.trHz && window.trHz(); } catch {}
       $('trlog').innerHTML = L.length ? L.slice(0, 40).map((o, i) => { const a = acc(o), ls = sessList(o); return `<details class="trs"><summary><span class="trs1"><b>${esc(label(ls))}</b><small>${ago(o.t)}${o.p ? ' · ما كمّلته' : ''} · ${ar(o.n)} كلمة</small></span><span class="trac ${a >= 90 ? 'g' : a >= 70 ? 'y' : 'r'}">${ar(a)}٪</span></summary>
         <div class="trsd">${o.e.length ? `<div class="trel">${o.e.map(x => `<div><p>${errLine(x)}</p><button type="button" data-play="${x.abs}" aria-label="استمع للآية"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>`).join('')}</div>` : '<p class="trnote">بدون أخطاء.</p>'}
         <div class="tracts"><button type="button" class="trbtn pri" data-ls="${i}" data-k="all">أعد هذا التسميع</button>${o.e.length ? `<button type="button" class="trbtn" data-ls="${i}" data-k="err">سمّع أخطاءه بس</button><button type="button" class="trbtn" data-ls="${i}" data-k="zero">صفّر أخطاءه</button>` : ''}<button type="button" class="trbtn dn" data-ls="${i}" data-k="del">احذفه</button></div></div></details>`; }).join('')
@@ -7776,7 +7778,7 @@ self.onmessage = async e => { const m = e.data;
     loadQ().then(() => { $('trsur').innerHTML = Q.map((x, i) => `<option value="${i + 1}">${ar(i + 1)}. ${esc(x[0])}</option>`).join(''); $('trsur').value = 67; fillA(); $('trsur').addEventListener('change', () => { delete $('tra2').dataset.keep; $('tra1').value = 1; fillA(); }); $('tra1').addEventListener('change', fillA); pageUI(); });
     // كل مداخل التسميع القديمة تفتح الشاشة الجديدة
     window.rtsmStartAt = async (a, b) => { await loadQ(); open(rangeList(a, b)); };
-    window.trOpen = (a, b) => open(rangeList(a, b));
+    window.trOpen = (a, b) => open(rangeList(a, b)); window.trOpenL = L => open(L.slice());
     const rb = $('rtsm'); if (rb) rb.addEventListener('click', e => { e.stopImmediatePropagation(); e.preventDefault(); const p = window.skRP || 1; open(pageRange(p, p)); }, true);
     const tvo = $('tmvopen'); if (tvo) tvo.remove();
   }
@@ -7913,16 +7915,17 @@ self.onmessage = async e => { const m = e.data;
     const PDEF = [
       { id: 'quran', t: 'ورد القرآن', auto: 1 }, { id: 'azm', t: 'أذكار الصباح', auto: 1 }, { id: 'aze', t: 'أذكار المساء', auto: 1 },
       { id: 'tsb', t: 'التسبيح', auto: 1 }, { id: 'slw', t: 'الصلاة على النبي', n: 100 }, { id: 'stg', t: 'الاستغفار', n: 100 },
-      { id: 'duha', t: 'صلاة الضحى' }, { id: 'witr', t: 'صلاة الوتر', auto: 1 }];
+      { id: 'duha', t: 'صلاة الضحى' }, { id: 'witr', t: 'صلاة الوتر', auto: 1 }, { id: 'hifz', t: 'ورد الحفظ', auto: 1 }];
     const PS = () => { const s = store.get('sk-plan', null) || {}; s.on = s.on || { quran: 1, azm: 1, aze: 1, slw: 1, stg: 1, witr: 1 }; s.cus = s.cus || []; s.log = s.log || {}; s.h = s.h || {}; return s; };
     const save = s => { const ks = Object.keys(s.log).sort(); while (ks.length > 120) delete s.log[ks.shift()]; store.set('sk-plan', s); };
     const CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const witrDay = () => { const r = riyadhNow(), h = r.getHours() + r.getMinutes() / 60; return ptT && h < ptT.fajr ? addDays(today(), -1) : today(); };
-    const goals = s => [...PDEF, ...s.cus.map(c => ({ id: c.id, t: c.t, cus: 1 }))].filter(g => s.on[g.id] || g.cus);
+    const goals = s => [...PDEF, ...s.cus.map(c => ({ id: c.id, t: c.t, cus: 1 }))].filter(g => g.id === 'hifz' ? (s.on.hifz !== 0 && !!store.get('sk-hifz', null)) : (s.on[g.id] || g.cus));
     const stat = (g, s) => { const L = s.log[today()] || {};
       if (g.id === 'quran') { const K = window.skKh && window.skKh.get(); if (!K || K.done >= 604) return { ok: !!K, sub: K ? 'أتممت الختمة' : 'ما عندك ختمة، ابدأ من صفحة القرآن', href: '#/quran' }; const I = kInfo(); return { ok: I.doneToday, sub: I.doneToday ? 'تم ورد اليوم' : `ص ${ar(I.from)}–${ar(I.to)}`, href: '#/quran' }; }
       if (g.id === 'azm' || g.id === 'aze') { const p = g.id === 'azm' ? 'm' : 'e'; let P = null; try { P = AZL ? azProg(p) : null; } catch {} const hd = ((store.get('sk-azh', {}) || {})[today()] || {})[p]; const ok = !!(hd || (P && P.full)); return { ok, sub: ok ? 'مكتملة' : P ? `${ar(P.pct)}٪` : 'افتح الأذكار', href: '#/adhkar', az: p }; }
       if (g.id === 'tsb') { const n = tToday(), G = Math.max(TS.g || 33, 33); return { ok: n >= G, sub: `${ar(n)} من ${ar(G)}`, pct: Math.min(100, n / G * 100), href: '#/tasbih' }; }
+      if (g.id === 'hifz') { const H = store.get('sk-hifz', null), ok = !!(H && (H.dn || {})[today()]); return { ok, sub: ok ? 'حفظت ورد اليوم' : 'سمّعه من ترتيل', href: '#/tasmee' }; }
       if (g.id === 'witr') { const ok = store.get('sk-witr', '') === witrDay(); return { ok, sub: ok ? 'صليت، تقبّل الله' : 'اضغط الدائرة إذا صليت', tog: 1 }; }
       if (g.n) { const n = L[g.id] || 0; return { ok: n >= g.n, sub: `${ar(n)} من ${ar(g.n)}`, pct: Math.min(100, n / g.n * 100), cnt: 1 }; }
       return { ok: !!L[g.id], sub: L[g.id] ? 'تم' : 'اضغط الدائرة إذا أنجزته', tog: 1 }; };
@@ -7935,7 +7938,7 @@ self.onmessage = async e => { const m = e.data;
       const pct = G.length ? Math.round(done / G.length * 100) : 0; $('plarc').style.strokeDashoffset = 326.7 * (1 - pct / 100);
       countTo($('plpct'), pct, '٪'); $('plsub').textContent = `${ar(done)} من ${ar(G.length)} أهداف`;
       if (G.length) { s.h[today()] = [done, G.length]; const ks = Object.keys(s.h).sort(); while (ks.length > 120) delete s.h[ks.shift()]; save(s); }
-      $('plchk').innerHTML = PDEF.map(g => `<label><input type="checkbox" data-pon="${g.id}"${s.on[g.id] ? ' checked' : ''}> ${esc(g.t)}</label>`).join('') + s.cus.map(c => `<label>${esc(c.t)} <button type="button" data-pdel="${c.id}" aria-label="احذف ${esc(c.t)}">×</button></label>`).join('');
+      $('plchk').innerHTML = PDEF.map(g => `<label><input type="checkbox" data-pon="${g.id}"${(g.id === 'hifz' ? s.on.hifz !== 0 : s.on[g.id]) ? ' checked' : ''}> ${esc(g.t)}</label>`).join('') + s.cus.map(c => `<label>${esc(c.t)} <button type="button" data-pdel="${c.id}" aria-label="احذف ${esc(c.t)}">×</button></label>`).join('');
       week(s); report(); };
     const countTo = (el, to, suf) => { const from = +el.dataset.v || 0; el.dataset.v = to; if (document.documentElement.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) { el.textContent = ar(to) + suf; return; } const t0 = performance.now(); const st = t => { const k = Math.min(1, (t - t0) / 600), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); el.textContent = ar(v) + suf; if (k < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); };
     const days7 = () => Array.from({ length: 7 }, (_, i) => addDays(today(), i - 6));
@@ -7954,7 +7957,7 @@ self.onmessage = async e => { const m = e.data;
       const dz = e.target.closest('[data-azp]'); if (dz) { try { azP = dz.dataset.azp; setTimeout(() => setAT('azkar'), 0); } catch {} return; }
       const d = e.target.closest('[data-pdel]'); if (d) { s.cus = s.cus.filter(c => c.id !== d.dataset.pdel); save(s); render(); return; }
       if (e.target.closest('#pledit')) { $('pleditw').hidden = !$('pleditw').hidden; return; } });
-    document.addEventListener('change', e => { const c = e.target.closest('[data-pon]'); if (!c) return; const s = PS(); if (c.checked) s.on[c.dataset.pon] = 1; else delete s.on[c.dataset.pon]; save(s); render(); });
+    document.addEventListener('change', e => { const c = e.target.closest('[data-pon]'); if (!c) return; const s = PS(); if (c.dataset.pon === 'hifz') s.on.hifz = c.checked ? 1 : 0; else if (c.checked) s.on[c.dataset.pon] = 1; else delete s.on[c.dataset.pon]; save(s); render(); });
     $('pladd').addEventListener('submit', e => { e.preventDefault(); const v = $('pladdt').value.trim(); if (!v) return; const s = PS(); if (s.cus.length >= 10) { toast('الحد ١٠ أهداف خاصة'); return; } s.cus.push({ id: 'c' + Date.now().toString(36), t: v.slice(0, 40) }); save(s); $('pladdt').value = ''; render(); });
     window.skPageInit = Object.assign(window.skPageInit || {}, { plan: () => render() });
     if (document.body.dataset.pg === 'plan') render();
@@ -7975,6 +7978,29 @@ self.onmessage = async e => { const m = e.data;
       await Promise.all([worker(), worker(), worker(), worker()]); b.disabled = false; $('odbarw').hidden = true; toast(fail ? `تحمّل الأغلب، و${ar(fail)} ما تحمّلت. اضغط «كمّل التحميل»` : 'تحمّل التفسير كاملاً، الحمد لله'); ui(); });
     window.skPageInit = Object.assign(window.skPageInit || {}, { install: (f => () => { try { f && f(); } catch {} ui(); })((window.skPageInit || {}).install) });
     if (document.body.dataset.pg === 'install') ui(); }
+  // ---------- خطة الحفظ في ترتيل (نفس خطة دليل sk-hifz) ----------
+  { const HZ = () => store.get('sk-hifz', null);
+    const today2 = () => today();
+    const info = H => { const di = Math.max(0, Math.floor((Date.parse(today2()) - Date.parse(H.start)) / 864e5)); const sl = H.seq.slice(di * H.per, (di + 1) * H.per); const doneN = Math.min(H.seq.length, di * H.per + ((H.dn || {})[today2()] ? sl.length : 0)); return { di, sl, all: di * H.per >= H.seq.length, pct: Math.round(doneN / H.seq.length * 100), dn: !!(H.dn || {})[today2()] }; };
+    const lab = sl => { if (!sl.length) return ''; const [s1, a1] = absSA(sl[0]), [s2, a2] = absSA(sl[sl.length - 1]); return s1 === s2 ? `سورة ${Q[s1][0]}، الآيات ${ar(Math.min(a1, a2))}–${ar(Math.max(a1, a2))}` : `من ${Q[s1][0]} ${ar(a1)} إلى ${Q[s2][0]} ${ar(a2)}`; };
+    const render = () => { const el = $('trhz'); if (!el || !Q || !Q.length) return; const H = HZ();
+      if (!H || !H.seq || !H.seq.length) { el.innerHTML = `<h3>خطة الحفظ <small>اختياري</small></h3><p>حدد وش تبي تحفظ وبكم يوم، ويطلع لك ورد حفظ كل يوم تسمّعه هنا.</p><form id="hzf"><label>المقدار<select id="hzw"><option value="j30">جزء عم</option><option value="j29">جزء تبارك</option><option value="j28">جزء قد سمع</option>${Q.map((q, i) => `<option value="s${i}">سورة ${q[0]}</option>`).join('')}</select></label><label>المدة بالأيام<input id="hzd" type="number" min="1" max="1000" value="30" inputmode="numeric"></label><button type="submit" class="dl">ابدأ الخطة</button></form>`; return; }
+      const I = info(H);
+      el.innerHTML = `<h3>خطة الحفظ: ${esc(H.name)} <small>اليوم ${ar(Math.min(I.di + 1, H.days))} من ${ar(H.days)}</small></h3><div class="bar"><i style="width:${I.pct}%"></i></div>` + (I.all ? `<p class="ok">أتممت خطة الحفظ، الحمد لله. راجعها بالتسميع حتى تثبت.</p><div class="acts"><button type="button" class="trbtn pri" data-hz="rev">سمّع الخطة كاملة</button><button type="button" class="trbtn dn" data-hz="del">خطة جديدة</button></div>` :
+        `<p>ورد اليوم: <b>${lab(I.sl)}</b> (${ar(I.sl.length)} ${I.sl.length === 2 ? 'آيتان' : I.sl.length >= 3 && I.sl.length <= 10 ? 'آيات' : 'آية'})${I.dn ? ' <span class="ok">· تم</span>' : ''}</p><div class="acts"><button type="button" class="trbtn pri" data-hz="go">سمّع ورد اليوم</button><button type="button" class="trbtn" data-hz="read">اقرأه في المصحف</button><button type="button" class="trbtn" data-hz="dn">${I.dn ? 'ألغِ «حفظته»' : 'حفظته'}</button>${I.di > 0 ? '<button type="button" class="trbtn" data-hz="revp">راجع اللي قبله</button>' : ''}<button type="button" class="trbtn dn" data-hz="del">احذف الخطة</button></div>`); };
+    window.trHz = render;
+    document.addEventListener('submit', e => { if (e.target.id !== 'hzf') return; e.preventDefault(); const w = $('hzw').value, days = Math.max(1, Math.min(1000, +$('hzd').value || 30)); let seq = [], name = '';
+      if (w[0] === 'j') { const j = +w.slice(1); const a0 = PG[JZP[j - 1] - 1], a1 = (j < 30 ? PG[JZP[j] - 1] : 6237) - 1; const g = {}; for (let x = a0; x <= a1; x++) { const [s1] = absSA(x); (g[s1] = g[s1] || []).push(x); } Object.keys(g).map(Number).sort((a, b) => b - a).forEach(k => seq.push(...g[k])); name = j === 30 ? 'جزء عم' : j === 29 ? 'جزء تبارك' : 'جزء قد سمع'; }
+      else { const si = +w.slice(1); for (let a = 1; a <= VC[si]; a++) seq.push(CUM[si] + a); name = `سورة ${Q[si][0]}`; }
+      const per = Math.max(1, Math.ceil(seq.length / days)); store.set('sk-hifz', { name, seq, per, start: today2(), days: Math.ceil(seq.length / per) }); toast(`بدأت الخطة: ${ar(per)} آية في اليوم`); render(); });
+    document.addEventListener('click', e => { const b = e.target.closest('[data-hz]'); if (!b) return; const H = HZ(); if (!H) return; const I = info(H), k = b.dataset.hz;
+      if (k === 'go' && I.sl.length && window.trOpenL) window.trOpenL(I.sl);
+      else if (k === 'rev' && window.trOpenL) window.trOpenL(H.seq);
+      else if (k === 'revp' && window.trOpenL) window.trOpenL(H.seq.slice(Math.max(0, (I.di - 3) * H.per), I.di * H.per));
+      else if (k === 'read' && I.sl.length) { const [s1, a1] = absSA(I.sl[0]); openS(s1, a1); }
+      else if (k === 'dn') { H.dn = H.dn || {}; if (H.dn[today2()]) delete H.dn[today2()]; else H.dn[today2()] = 1; store.set('sk-hifz', H); render(); }
+      else if (k === 'del') { if (!confirm('تحذف خطة الحفظ الحالية؟ سجل تسميعاتك يبقى.')) return; store.set('sk-hifz', null); render(); } });
+  }
   // ---------- أقسام مخصصة يضيفها المشرف في الرئيسية ----------
   {
     let BLK = [];
