@@ -2300,6 +2300,11 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
 .trv .trln .tra{display:contents}.trv .trlines .trw{padding:0}
 .trv .trw.xo{opacity:.35}.trv .trn.xo{opacity:.45}
 .trv .trpgL .trhs2{font-size:var(--trlfs,26px)}.trv .trpgL .trbs{font-size:var(--trlfs,26px);line-height:2.05;margin:0}
+
+.tsheet .in{position:relative}.tsheet button.tsx{position:absolute;top:12px;left:12px;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;border:1px solid #d9c79b!important;background:#fff6e2!important;color:#5a4310!important;display:grid;place-items:center;cursor:pointer;z-index:2;flex:none}.tsheet .tsx svg{width:20px;height:20px}.tsheet h4{padding-left:52px}
+.tspl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.tspl>span{font-weight:700;font-size:14px;color:#8a6d2b;margin-inline-end:4px}
+.tsseg{display:inline-flex;border:1px solid #e3d3a8;border-radius:999px;overflow:hidden;background:#fff6e2}.tsseg[hidden]{display:none}.tsseg button{border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:8px 14px;min-height:40px;cursor:pointer}.tsseg button[aria-pressed=true]{background:linear-gradient(135deg,#c9a24a,#8a6d2b);color:#fff;font-weight:700}
+#ayat .ay{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#ayat .ay.lp{background:rgba(201,162,74,.18);border-radius:8px;transition:background .45s}
 </style>
 </head>
 <body>
@@ -3397,9 +3402,10 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
 
 <div class="tdbdlg" id="tdbdlg" hidden role="dialog" aria-modal="true" aria-labelledby="tdbt"><div class="in"><h4 id="tdbt">تدبّر</h4><p class="tdbay" id="tdbay"></p><textarea id="tdbtx" maxlength="2000" rows="5" placeholder="وش وقفت عنده في هذي الآية؟ وش المعنى اللي لمس قلبك؟ وش بتطبّق؟"></textarea><p class="snote">خاطرة شخصية لك، تنحفظ على جهازك، وليست تفسيراً للآية.</p><div class="row"><button type="button" class="dl" id="tdbsave">احفظ</button><button type="button" class="dl ghost" id="tdbx">إلغاء</button></div></div></div>
 <div class="tsheet" id="tsheet" role="dialog" aria-modal="false" aria-labelledby="tsh">
-  <div class="in"><h4 id="tsh"></h4><p class="tv" id="tsv"></p><p class="tt" id="tst">…</p><p class="tsrc">التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف</p>
+  <div class="in"><button type="button" class="tsx" id="tsx" aria-label="إغلاق التفسير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><h4 id="tsh"></h4><p class="tv" id="tsv"></p><p class="tt" id="tst">…</p><p class="tsrc">التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف</p>
   <details class="tgh" id="tgh" hidden><summary>معاني الكلمات</summary><dl id="tghl"></dl><p class="tsrc">المصدر: الميسر في غريب القرآن الكريم — مجمع الملك فهد لطباعة المصحف الشريف</p></details>
-  <div class="row"><button type="button" id="tsplay">▶ استمع من هذه الآية</button><button type="button" id="tsmark">حفظ موضع الوقوف هنا</button><button type="button" id="tsfav">♡ المفضلة</button><button type="button" id="tsnote">تدبّر</button><button type="button" class="g" id="tscopy">نسخ الآية والتفسير</button><button type="button" class="g" id="tsclose">إغلاق</button></div></div>
+  <div class="tspl"><span>الاستماع</span><div class="tsseg" role="group" aria-label="ماذا تسمع"><button type="button" data-tsm="one" aria-pressed="true">هذه الآية فقط</button><button type="button" data-tsm="on" aria-pressed="false">من هنا وتكمل</button></div><div class="tsseg" role="group" aria-label="عدد مرات التكرار" id="tsrepw"><button type="button" data-tsr="1" aria-pressed="true">مرة</button><button type="button" data-tsr="2" aria-pressed="false">مرتين</button><button type="button" data-tsr="3" aria-pressed="false">٣ مرات</button></div></div>
+  <div class="row"><button type="button" id="tsplay">▶ استمع للآية</button><button type="button" id="tsmark">حفظ موضع الوقوف هنا</button><button type="button" id="tsfav">♡ المفضلة</button><button type="button" id="tsnote">تدبّر</button><button type="button" class="g" id="tscopy">نسخ الآية والتفسير</button><button type="button" class="g" id="tsclose">إغلاق</button></div></div>
 </div>
 
 <div class="lmode" id="lmode" hidden role="dialog" aria-modal="true" aria-label="وضع الاستماع">
@@ -4320,8 +4326,17 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
   const loadGh = s => GH[s] ? Promise.resolve(GH[s]) : fetch(`gharib/${s}.json`).then(r => r.json()).then(d => (GH[s] = d));
   let tsel = null;
   const closeT = () => { $('tsheet').classList.remove('open'); document.querySelectorAll('.ay.sel').forEach(x => x.classList.remove('sel')); };
-  $('ayat').addEventListener('click', async e => {
-    const el = e.target.closest('.ay'); if (!el) return; const a = +el.dataset.a, sS = +el.dataset.s; tsel = { s: sS, a };
+  // ضغطة مطوّلة على الآية تفتح التفسير والاستماع (الضغطة العادية ما تفتح شي)
+  { let lpT = 0, lpX = 0, lpY = 0, lpEl = null, lpFired = 0; const LP = 480;
+    const lpCancel = () => { clearTimeout(lpT); if (lpEl) lpEl.classList.remove('lp'); lpEl = null; };
+    $('ayat').addEventListener('pointerdown', e => { const el = e.target.closest('.ay'); if (!el || (e.pointerType === 'mouse' && e.button !== 0)) return; lpCancel(); lpEl = el; lpX = e.clientX; lpY = e.clientY; lpFired = 0; el.classList.add('lp');
+      lpT = setTimeout(() => { if (!lpEl) return; lpFired = Date.now(); const t = lpEl; lpCancel(); try { navigator.vibrate && navigator.vibrate(15); } catch {} openAyahSheet(t); }, LP); });
+    $('ayat').addEventListener('pointermove', e => { if (lpEl && Math.hypot(e.clientX - lpX, e.clientY - lpY) > 10) lpCancel(); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => $('ayat').addEventListener(k, lpCancel));
+    $('ayat').addEventListener('contextmenu', e => { if (e.target.closest('.ay')) e.preventDefault(); });
+    $('ayat').addEventListener('click', e => { if (Date.now() - lpFired < 700 && e.target.closest('.ay')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true); }
+  const openAyahSheet = async el => {
+    const a = +el.dataset.a, sS = +el.dataset.s; tsel = { s: sS, a };
     document.querySelectorAll('.ay.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel');
     $('tsh').textContent = `تفسير الآية ${ar(a)} — سورة ${Q[sS][0]}`; $('tsv').textContent = `${Q[sS][2][a - 1]} ﴿${ar(a)}﴾`; $('tst').textContent = 'جاري التحميل…';
     $('tsmark').textContent = hasMark(sS, a) ? 'إزالة علامة الحفظ' : 'حفظ علامة هنا';
@@ -4332,8 +4347,9 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
         if (m) { dt.textContent = m[1]; dd.textContent = m[2]; dl.append(dt, dd); } else { dd.textContent = ln; dl.append(dd); } });
       $('tgh').hidden = false; }).catch(() => {});
     try { const t = await loadTaf(sS + 1); if (tsel && tsel.a === a) $('tst').textContent = t[a - 1] || 'لا يوجد تفسير لهذه الآية.'; } catch { $('tst').textContent = 'ما قدرت أحمّل التفسير، تأكد من الاتصال.'; }
-  });
-  $('tsclose').addEventListener('click', closeT);
+  };
+  window.skOpenAyahSheet = openAyahSheet;
+  $('tsclose').addEventListener('click', closeT); $('tsx').addEventListener('click', closeT);
   // full-screen shows only the reader: carry the tafsir sheet, player bar and toasts inside it, and back out on exit
   const fsCarry = () => { const fs = document.fullscreenElement || document.webkitFullscreenElement; ['tsheet', 'qp', 'toast'].forEach(id => { const el = $(id); if (!el) return; if (fs && !fs.contains(el)) fs.appendChild(el); else if (!fs && el.parentElement !== document.body) document.body.appendChild(el); }); };
   document.addEventListener('fullscreenchange', fsCarry); document.addEventListener('webkitfullscreenchange', fsCarry); window.skFsCarry = fsCarry;
@@ -4629,7 +4645,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
       toast(RINFO[k][2]); try { window.skSound && window.skSound('rem'); } catch {}
     });
   }, 20000);
-  const toast = msg => { let t = $('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } try { const fs = document.fullscreenElement; if (fs && !fs.contains(t)) fs.appendChild(t); } catch {} t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 6000); };
+  const toast = (msg, dur) => { let t = $('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } try { const fs = document.fullscreenElement; if (fs && !fs.contains(t)) fs.appendChild(t); } catch {} t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), dur || 6000); };
 
   // ===================== home =====================
   const WD = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
@@ -4797,13 +4813,19 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
     QP = isX() ? { s, a, b: false, m: 'x', tm: null } : { s, a, b: a === 1 && s !== 0 && s !== 8 }; document.body.classList.add('qp-on'); $('qp').hidden = false;
     document.querySelectorAll('video').forEach(v => v.pause()); qpLoad();
   };
+  // تشغيل آية واحدة فقط (مع تكرار ١-٣ مرات) ثم يوقف
+  const qpPlayOne = async (s, a, n) => { await qpPlay(s, a); if (!QP) return; if (QP.m === 'x' && !QP.tm) { const me = QP; setTimeout(() => { if (QP === me && !QP.tm) { QP.one = null; toast('هذا القارئ ما يدعم تشغيل آية وحدة، بيكمّل السورة. اختر قارئ ثاني للآية الوحدة'); } }, 2500); }
+    QP.b = false; QP.one = { left: Math.max(1, Math.min(3, n || 1)) }; if (QP.m !== 'x') qpLoad(); qpUI(); };
+  window.qpPlayOne = qpPlayOne; window.skQP = () => ({ QP, AU });
   const qpNext = () => { if (!QP) return; if (QP.m === 'x') { if (QP.tm && QP.a < VC[QP.s]) { QP.a++; AU.currentTime = QP.tm[QP.a - 1][0]; qpUI(); qpHL(); return; } if (QP.s < 113) qpPlay(QP.s + 1, 1); else { AU.pause(); qpUI(); } return; } const n = qpNextPos(QP); if (!n) { AU.pause(); qpUI(); return; } QP = n; qpLoad(); };
   const qpPrev = () => { if (!QP) return; if (QP.m === 'x') { if (QP.tm && QP.a > 1) { QP.a--; AU.currentTime = QP.tm[QP.a - 1][0]; qpUI(); qpHL(); return; } if (!QP.tm && QP.s > 0 && AU.currentTime < 3) { qpPlay(QP.s - 1, 1); return; } AU.currentTime = 0; return; } if (QP.b || (QP.a === 1 && QP.s === 0)) { AU.currentTime = 0; return; } if (QP.a > 1) QP = { s: QP.s, a: QP.a - 1, b: false }; else QP = { s: QP.s - 1, a: VC[QP.s - 1], b: false }; qpLoad(); };
   const qpClose = () => { AU.pause(); AU.removeAttribute('src'); QP = null; $('qp').hidden = true; document.body.classList.remove('qp-on'); qpHL(); qpUI(); };
-  AU.addEventListener('ended', () => { if (QP && QP.m === 'x') { if (qpRep && !QP.tm) { AU.currentTime = 0; AU.play().catch(() => {}); } else if (QP.s < 113) qpPlay(QP.s + 1, 1); return; } if (qpRep && QP && !QP.b) { AU.currentTime = 0; AU.play().catch(() => {}); } else qpNext(); });
+  AU.addEventListener('ended', () => { if (QP && QP.one && QP.m !== 'x') { if (--QP.one.left > 0) { AU.currentTime = 0; AU.play().catch(() => {}); } else { QP.one = null; AU.pause(); qpUI(); } return; }
+    if (QP && QP.m === 'x') { if (qpRep && !QP.tm) { AU.currentTime = 0; AU.play().catch(() => {}); } else if (QP.s < 113) qpPlay(QP.s + 1, 1); return; } if (qpRep && QP && !QP.b) { AU.currentTime = 0; AU.play().catch(() => {}); } else qpNext(); });
   AU.addEventListener('play', qpUIp); AU.addEventListener('pause', qpUIp);
   AU.addEventListener('timeupdate', () => {
     if (QP && QP.m === 'x' && QP.tm) { const t = AU.currentTime, cur2 = QP.tm[QP.a - 1];
+      if (QP.one && cur2 && t >= cur2[1] - 0.08) { if (--QP.one.left > 0) AU.currentTime = cur2[0]; else { QP.one = null; AU.pause(); qpUI(); } return; }
       if (qpRep && cur2 && t >= cur2[1] - 0.08) { AU.currentTime = cur2[0]; return; }
       const a = xAyahAt(t); if (a !== QP.a) { QP.a = a; store.set('sk-qp', { s: QP.s, a }); qpUI(); qpHL(); qpMeta(); }
       if (cur2) { const p = (t - cur2[0]) / Math.max(0.1, cur2[1] - cur2[0]); $('qpprog').style.width = Math.max(0, Math.min(100, p * 100)) + '%'; } return; }
@@ -4834,7 +4856,11 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
   $('slist').addEventListener('click', e => { const b = e.target.closest('.splay'); if (!b) return; e.stopPropagation(); const s = +b.dataset.play; if (QP && QP.s === s) { if (AU.paused) AU.play().catch(() => {}); else AU.pause(); } else qpPlay(s, 1); }, true);
   new MutationObserver(() => qpUIp()).observe($('slist'), { childList: true });
   $('rplay').addEventListener('click', () => { if (QP && QP.s === cur) { if (AU.paused) AU.play().catch(() => {}); else AU.pause(); } else { const [s1, a1] = absSA(PG[rPage - 1]); qpPlay(s1, a1); } });
-  $('tsplay').addEventListener('click', () => { if (tsel) { qpPlay(tsel.s, tsel.a); closeT(); } });
+  const TSP = { m: store.get('sk-tsm', 'one'), r: 1 };
+  const tspUI = () => { $('tsheet').querySelectorAll('[data-tsm]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tsm === TSP.m))); $('tsheet').querySelectorAll('[data-tsr]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.tsr === TSP.r))); $('tsrepw').hidden = TSP.m !== 'one'; $('tsplay').textContent = TSP.m === 'one' ? (TSP.r === 1 ? '▶ استمع للآية' : `▶ استمع للآية ${TSP.r === 2 ? 'مرتين' : '٣ مرات'}`) : '▶ استمع من هذه الآية'; };
+  $('tsheet').addEventListener('click', e => { const m = e.target.closest('[data-tsm]'), r = e.target.closest('[data-tsr]'); if (m) { TSP.m = m.dataset.tsm; store.set('sk-tsm', TSP.m); tspUI(); } if (r) { TSP.r = +r.dataset.tsr; tspUI(); } });
+  tspUI();
+  $('tsplay').addEventListener('click', () => { if (!tsel) return; if (TSP.m === 'one') qpPlayOne(tsel.s, tsel.a, TSP.r); else qpPlay(tsel.s, tsel.a); closeT(); });
   $('qlisten').addEventListener('click', () => { const g = store.get('sk-qp', null); if (g) qpPlay(g.s, g.a); else qpPlay(0, 1); });
   document.addEventListener('play', e => { if (e.target.tagName === 'VIDEO') AU.pause(); }, true);
   qpUIp();
@@ -6474,7 +6500,7 @@ self.onmessage = async e => { const m = e.data;
   // tap an ayah while audio is playing → play from it; tapping the current ayah opens the tafsir as usual
   $('ayat').addEventListener('click', e => { const el = e.target.closest('.ay'); if (!el || !QP || AU.paused || (QP.m === 'x' && !QP.tm)) return;
     const s2 = +el.dataset.s, a2 = +el.dataset.a; if (s2 === QP.s && a2 === QP.a && !QP.b) return;
-    e.stopImmediatePropagation(); qpPlay(s2, a2); if (!store.get('sk-tapt', 0)) { store.set('sk-tapt', 1); toast('أثناء الاستماع: اضغط أي آية تسمع منها، واضغط الآية الحالية للتفسير'); } }, true);
+    e.stopImmediatePropagation(); qpPlay(s2, a2); if (!store.get('sk-tapt2', 0)) { store.set('sk-tapt2', 1); toast('اضغط أي آية تسمع منها، واضغط مطوّلاً للتفسير', 2500); } }, true);
   }
 
   // ===================== khatma completion card =====================
@@ -6619,7 +6645,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796731430'; let pend = false;
+  const BUILD = '1796744065'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
