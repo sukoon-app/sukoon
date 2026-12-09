@@ -5737,7 +5737,15 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
     const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch {}
     if (!r.ok) { const e = new Error((j && (j.msg || j.error_description || j.message || j.error)) || ('HTTP ' + r.status)); e.status = r.status; throw e; } return j; };
   const sess = j => ({ at: j.access_token, rt: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000 - 60000, id: j.user.id, email: j.user.email, name: (j.user.user_metadata && (j.user.user_metadata.username || j.user.user_metadata.full_name || j.user.user_metadata.name)) || (AU && AU.name) || j.user.email.split('@')[0], last: AU && AU.last });
-  const fresh = async () => { if (!AU) throw new Error('no session'); if (Date.now() < AU.exp) return; const j = await sbf('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: AU.rt }, auth: false }); auSave(sess(j)); };
+  let freshP = null; const fresh = () => freshP || (freshP = (async () => { try { if (!AU) throw new Error('no session');
+      try { const st = JSON.parse(localStorage.getItem(AKEY) || 'null'); if (st && st.id === AU.id && st.exp > AU.exp) AU = st; } catch {}
+      if (Date.now() < AU.exp) return; const rt0 = AU.rt;
+      try { const j = await sbf('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: rt0 }, auth: false }); auSave(sess(j)); }
+      catch (err) { const m = String(err && err.message || err); let st = null; try { st = JSON.parse(localStorage.getItem(AKEY) || 'null'); } catch {}
+        if (st && st.id === AU.id && st.rt !== rt0 && st.exp > Date.now()) { AU = st; return; }
+        if (/refresh token|invalid_grant|already used|not found/i.test(m)) { auSave(null); toast('انتهت جلسة دخولك، سجّل دخولك مرة ثانية وبياناتك محفوظة'); try { window.dispatchEvent(new Event('sk-profile')); } catch {} throw new Error('انتهت الجلسة، سجّل دخولك مرة ثانية'); }
+        throw err; } } finally { freshP = null; } })());
+  window.addEventListener('storage', e => { if (e.key !== AKEY) return; try { const st = JSON.parse(e.newValue || 'null'); AU = st; acUI(); } catch {} });
   const localData = () => { const d = {}; Object.keys(localStorage).filter(k => k.startsWith('sk-') && !SKIP.includes(k)).forEach(k => { d[k] = localStorage.getItem(k); }); return d; };
   const AERR = m => /already registered|already exists/i.test(m) ? 'البريد هذا مسجّل من قبل، جرّب تسجيل الدخول.' : /invalid login|invalid credentials/i.test(m) ? 'البريد أو كلمة المرور غلط.' : /not confirmed/i.test(m) ? 'أكّد بريدك أول من الرسالة اللي وصلتك.' : /password/i.test(m) ? 'كلمة المرور لازم تكون ٦ أحرف أو أكثر.' : /rate|too many/i.test(m) ? 'محاولات كثيرة، انتظر شوي وجرّب.' : /fetch|network|load failed/i.test(m) ? 'ما قدرنا نتصل، تأكد من الإنترنت.' : 'صار خطأ: ' + m;
   let syncing = false, dirty = false, syncT = 0;
@@ -5807,7 +5815,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
   const pfCount = () => { const n = $('pfbio').value.length; $('pfbc').textContent = n ? `(${ar(n)} من ١٦٠)` : ''; };
   const acUI2 = () => { if (!AU) return; const M = PF.mine || {}; avFill($('aav'), AU.name, M.avatar); avFill($('aav2'), AU.name, M.avatar); $('avrm').hidden = !M.avatar; const b = $('pfbio0'); b.hidden = !M.bio; b.textContent = M.bio || ''; if (document.activeElement !== $('pfname')) $('pfname').value = M.username || AU.name; if (document.activeElement !== $('pfbio')) $('pfbio').value = M.bio || ''; pfCount(); };
   const pfMine = async force => { if (!AU || !SBON) { PF.mine = null; return; } if (PF.uid === AU.id && PF.mine && !force) { acUI2(); return; } PF.uid = AU.id; const blank = { user_id: AU.id, username: AU.name, avatar: null, bio: null, _new: 1 };
-    try { await fresh(); const r = await sbf(`/rest/v1/profiles?user_id=eq.${AU.id}&select=*`); PF.mine = (r && r[0]) || blank; } catch { PF.mine = blank; } PF.map.set(AU.id, PF.mine._new ? null : PF.mine); acUI2(); window.dispatchEvent(new Event('sk-profile')); };
+    try { await fresh(); const r = await sbf(`/rest/v1/profiles?user_id=eq.${AU.id}&select=*`); PF.mine = (r && r[0]) || blank; } catch { PF.mine = blank; } if (!AU) { PF.mine = null; PF.uid = null; return; } PF.map.set(AU.id, PF.mine._new ? null : PF.mine); acUI2(); window.dispatchEvent(new Event('sk-profile')); };
   const pfUpsert = async patch => { await fresh(); const body = Object.assign({ user_id: AU.id, username: (PF.mine && PF.mine.username) || AU.name }, patch, { updated_at: new Date().toISOString() });
     const r = await sbf('/rest/v1/profiles?on_conflict=user_id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=representation' }, body }); PF.mine = (r && r[0]) || Object.assign({}, PF.mine, body); delete PF.mine._new; PF.map.set(AU.id, PF.mine); acUI2(); window.dispatchEvent(new Event('sk-profile')); };
   const acStats = async () => { if (!AU) return; const w = $('acstats'); const tm = window.tmStats ? window.tmStats() : null; let st = null; try { await fresh(); st = await sbf('/rest/v1/rpc/profile_stats', { method: 'POST', body: { uid: AU.id } }); } catch {}
@@ -6702,7 +6710,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796827723'; let pend = false;
+  const BUILD = '1796828324'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
