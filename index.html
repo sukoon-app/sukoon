@@ -4714,7 +4714,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
       toast(body); try { window.skSound && window.skSound('rem'); } catch {}
     });
   }, 20000);
-  const toast = (msg, dur) => { let t = $('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } try { const fs = document.fullscreenElement; if (fs && !fs.contains(t)) fs.appendChild(t); } catch {} t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), dur || 6000); };
+  const toast = (msg, dur) => { let t = $('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } try { const fs = document.fullscreenElement; if (fs && !fs.contains(t)) fs.appendChild(t); } catch {} t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 5000); };
 
   // ===================== home =====================
   const WD = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
@@ -5864,7 +5864,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
   if (SBON && !(window.claude && claude.use)) { sbf('/auth/v1/settings', { auth: false }).then(j => { if (j && j.external && j.external.google) { $('agoogle').hidden = false; $('agoor').hidden = false; } }).catch(() => {}); }
   $('agoogle').addEventListener('click', () => { if (offline()) return; location.href = SB.url.replace(/\/$/, '') + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(location.origin + '/'); });
   if (SBON && window.__skOA) { const q = window.__skOA; window.__skOA = null;
-    if (q.get('error_description')) setTimeout(() => toast('ما تم الدخول بقوقل: ' + q.get('error_description')), 800);
+    if (q.get('error_description')) setTimeout(() => { let m = q.get('error_description') || ''; try { m = decodeURIComponent(m.replace(/\+/g, ' ')); } catch {} toast(/exchange external code/i.test(m) ? 'ما تم الدخول بقوقل، صار خلل في الربط مع قوقل. جرّب مرة ثانية بعد شوي.' : 'ما تم الدخول بقوقل: ' + m); }, 800);
     else (async () => { try { const at = q.get('access_token'); const u = await sbf('/auth/v1/user', { auth: false, headers: { Authorization: 'Bearer ' + at } });
       auSave(sess({ access_token: at, refresh_token: q.get('refresh_token'), expires_in: +q.get('expires_in') || 3600, user: u })); await afterLogin(); toast('أهلاً ' + AU.name + '، سجّلت دخولك'); } catch { toast('ما قدرت أكمل الدخول بقوقل، جرّب مرة ثانية'); } })(); }
   if (SBON && AU) { (async () => { try { const row = await pull(); if (row && AU.last && Date.parse(row.updated_at) > AU.last + 5000) applyRemote(row); } catch {} })(); }
@@ -6867,7 +6867,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796914604'; let pend = false;
+  const BUILD = '1796926412'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
