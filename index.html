@@ -4546,7 +4546,9 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
   };
   if (K) { kFix(); }
   const sName = s => (Q ? `سورة ${Q[s][0]}` : `السورة ${ar(s + 1)}`);
-  const kSave = () => store.set('sk-kh', K);
+  const kSave = () => { store.set('sk-kh', K); try { window.skPushSync && window.skPushSync(); } catch {} };
+  // ورد اليوم للإشعار: كم باقي ومن وين يبدأ. null إذا ما فيه ختمة أو خلصت
+  window.skKhWird = () => { if (!K || K.done >= 604) return null; const I = kInfo(), cur = Math.min(604, Math.max(K.done + 1, I.from)), left = I.doneToday ? 0 : Math.max(0, I.to - cur + 1), s0 = pStart(cur)[0]; return { left, from: cur, to: I.to, step: I.step, doneToday: I.doneToday || !left, sura: Q && Q[s0] ? Q[s0][0] : '' }; };
   window.skKh = { get: () => K, set: o => { K = o; kSave(); try { renderK(); } catch {} } };
   const renderK = () => {
     const box = $('kbox'); if (!box) return;
@@ -4581,8 +4583,8 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
     if (b.id === 'kread') { openS(+b.dataset.s, +b.dataset.a); return; }
     if (b.id === 'kdone') { kSetDone(+b.dataset.to); return; }
     if (b.id === 'ksetp') { kSetDone(+$('kat').value || 0, true); toast('حفظت مكانك، وردك يبدأ من الصفحة اللي بعدها'); return; }
-    if (b.id === 'kreset') { if (b.dataset.sure) { K = null; store.set('sk-kh', null); renderK(); } else { b.dataset.sure = 1; b.textContent = 'متأكد؟ اضغط مرة ثانية'; } return; }
-    if (b.id === 'knew') { K = null; store.set('sk-kh', null); renderK(); }
+    if (b.id === 'kreset') { if (b.dataset.sure) { K = null; kSave(); renderK(); } else { b.dataset.sure = 1; b.textContent = 'متأكد؟ اضغط مرة ثانية'; } return; }
+    if (b.id === 'knew') { K = null; kSave(); renderK(); }
     if (b.id === 'kcard') { if (!$('kcname')) kCardUI(b.closest('.kwird'), K && K.start); b.remove(); return; }
   });
 
@@ -4661,7 +4663,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
   const RDEF = { wird: { on: 1, t: '21:00' }, am: { on: 1, t: '06:00' }, pm: { on: 1, t: '16:30' }, witr: { on: 1, t: '22:30' }, mon: { on: 1, t: '21:00' }, thu: { on: 1, t: '21:00' }, kahf: { on: 0, t: '10:00' }, hifz: { on: 0, t: '20:00' }, bid: { on: 0, t: '21:00' }, week: { on: 1, t: '20:00' } };
   let RM = Object.assign({}, RDEF, store.get('sk-rem', {})); if (RM.fast) { RM.mon = RM.mon || { ...RM.fast }; RM.thu = RM.thu || { ...RM.fast }; delete RM.fast; }
   const RINFO = {
-    wird: ['الورد اليومي من القرآن', 'تذكير يومي بقراءة وردك من الختمة', 'اقرأ وردك من القرآن اليوم'],
+    wird: ['الورد اليومي من القرآن', 'يقول لك كم صفحة باقية من ورد ختمتك ومن وين تبدأ، وما يجيك إذا خلّصت ورد اليوم', 'اقرأ وردك من القرآن اليوم'],
     am: ['أذكار الصباح', 'يومياً، بعد صلاة الفجر', 'حان وقت أذكار الصباح'],
     pm: ['أذكار المساء', 'يومياً، بعد صلاة العصر', 'حان وقت أذكار المساء'],
     witr: ['صلاة الوتر', '«اجعلوا آخر صلاتكم بالليل وتراً» متفق عليه', 'لا تنسَ صلاة الوتر قبل النوم'],
@@ -4699,13 +4701,17 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
     renderR();
   });
   const notified = store.get('sk-ntf', {});
+  const pgW = n => n === 1 ? 'صفحة وحدة' : n === 2 ? 'صفحتين' : n <= 10 ? `${ar(n)} صفحات` : `${ar(n)} صفحة`;
+  const wirdMsg = W => `باقي لك ${pgW(W.left)} من ورد اليوم: من صفحة ${ar(W.from)} إلى ${ar(W.to)}${W.sura ? ` · تبدأ من سورة ${W.sura}` : ''}`;
+  window.skWirdMsg = (W, later) => later ? `وردك اليوم ${pgW(W.step)} من حيث وصلت في ختمتك، افتح سدرة وكمّل` : wirdMsg(W);
   setInterval(() => {
     const r = riyadhNow(), hm2 = `${String(r.getHours()).padStart(2, '0')}:${String(r.getMinutes()).padStart(2, '0')}`, d = today(), wd = r.getDay();
     Object.keys(RINFO).forEach(k => {
       if (!RM[k].on || RM[k].t !== hm2 || notified[k] === d) return; if ((k === 'mon' && wd !== 0) || (k === 'thu' && wd !== 3) || (k === 'kahf' && wd !== 5)) return; if (k === 'bid') { const hd = +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', timeZone: ZONE }).format(new Date()); if (![12, 13, 14].includes(hd)) return; }
+      let body = RINFO[k][2]; if (k === 'wird') { const W = window.skKhWird && window.skKhWird(); if (W && W.doneToday) { notified[k] = d; store.set('sk-ntf', notified); return; } if (W) body = wirdMsg(W); }
       notified[k] = d; store.set('sk-ntf', notified);
-      try { if ('Notification' in window && Notification.permission === 'granted') new Notification('سدرة · ' + RINFO[k][0], { body: RINFO[k][2], icon: 'icon.png' }); } catch {}
-      toast(RINFO[k][2]); try { window.skSound && window.skSound('rem'); } catch {}
+      try { if ('Notification' in window && Notification.permission === 'granted') new Notification('سدرة · ' + RINFO[k][0], { body, icon: 'icon.png' }); } catch {}
+      toast(body); try { window.skSound && window.skSound('rem'); } catch {}
     });
   }, 20000);
   const toast = (msg, dur) => { let t = $('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } try { const fs = document.fullscreenElement; if (fs && !fs.contains(t)) fs.appendChild(t); } catch {} t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), dur || 6000); };
@@ -6861,7 +6867,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796908114'; let pend = false;
+  const BUILD = '1796914604'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -7455,7 +7461,7 @@ self.onmessage = async e => { const m = e.data;
         if (adh.sh && T.sunrise) { const ts = at(T.sunrise); if (ts > now) items.push({ at: new Date(ts).toISOString(), title: 'الشروق', body: `طلعت الشمس في ${CITY[0]}، خرج وقت الفجر`, tag: 'sunrise', url: './#/salah' }); }
         { const nD = +store.get('sk-dhn', 3) || 0; const sl = DHS[nD] || []; const PTs = P5.map(([p]) => T[p]).filter(Boolean); const day = D2.y * 400 + D2.m * 32 + D2.d;
           sl.forEach((w, j) => { const [a, b] = DHW[w]; let h = a + (b - a) * dhRnd(day * 7 + j); if (PTs.some(pt => Math.abs(pt - h) < .3)) h += .45; const t = at(h); if (t <= now) return; let di = Math.floor(dhRnd(day * 13 + j * 5) * DHK.length); if (D2.wd === 5 && j === 0) di = 1; const d = DHK[di]; items.push({ at: new Date(t).toISOString(), title: d[1].replace(/[\u064B-\u0652]/g, ''), body: d[2], tag: 'dhk', url: './?dh=' + d[0] + '#/home' }); }); }
-        Object.keys(RI).forEach(r => { const x = R[r]; if (!x || !x.on || !x.t) return; if (r === 'hifz' && !store.get('sk-hifz', null)) return; if ((r === 'mon' && D2.wd !== 0) || (r === 'thu' && D2.wd !== 3) || (r === 'kahf' && D2.wd !== 5) || (r === 'week' && D2.wd !== 5)) return; if (r === 'bid') { const hd = +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(D2.y, D2.m - 1, D2.d, 12))); if (![12, 13, 14].includes(hd)) return; } const [hh, mm] = x.t.split(':').map(Number), t = at(hh + mm / 60); if (t > now) items.push({ at: new Date(t).toISOString(), title: RI[r][0], body: RI[r][2] || '', tag: 'rem-' + r, url: r === 'hifz' ? './#/tasmee' : r === 'week' ? './#/plan' : r === 'am' || r === 'pm' ? './#/adhkar' : './#/remind' }); }); }
+        Object.keys(RI).forEach(r => { const x = R[r]; if (!x || !x.on || !x.t) return; if (r === 'hifz' && !store.get('sk-hifz', null)) return; if ((r === 'mon' && D2.wd !== 0) || (r === 'thu' && D2.wd !== 3) || (r === 'kahf' && D2.wd !== 5) || (r === 'week' && D2.wd !== 5)) return; if (r === 'bid') { const hd = +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(D2.y, D2.m - 1, D2.d, 12))); if (![12, 13, 14].includes(hd)) return; } let body = RI[r][2] || ''; if (r === 'wird') { const W = window.skKhWird && window.skKhWird(); if (W) { if (k === 0 && W.doneToday) return; body = window.skWirdMsg(W, k > 0); } } const [hh, mm] = x.t.split(':').map(Number), t = at(hh + mm / 60); if (t > now) items.push({ at: new Date(t).toISOString(), title: RI[r][0], body, tag: 'rem-' + r, url: r === 'wird' ? './#/quran' : r === 'hifz' ? './#/tasmee' : r === 'week' ? './#/plan' : r === 'am' || r === 'pm' ? './#/adhkar' : './#/remind' }); }); }
       return items.sort((a, b) => a.at.localeCompare(b.at)).slice(0, 120); };
     let syT = 0, lastSy = 0, testAt = 0;
     const pushSync = async (force) => { if (!swReg || store.get('sk-push', 0) !== 1) return; const S = window.skSB; if (!S || !S.SBON) return; try { const sub = await swReg.pushManager.getSubscription(); if (!sub) return; const items = buildItems(); if (force === 'test') testAt = Date.now() + 15e3; if (testAt > Date.now()) items.unshift({ at: new Date(testAt).toISOString(), title: 'سدرة · إشعار تجريبي', body: 'تمام! الإشعارات الحقيقية شغالة', tag: 'test', url: './#/remind' }); await S.sbf('/rest/v1/rpc/push_sync', { method: 'POST', body: { sub: sub.toJSON(), items }, auth: false }); lastSy = Date.now(); return true; } catch (e) { console.warn('push sync', e); return false; } };
