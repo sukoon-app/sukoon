@@ -1442,6 +1442,33 @@ h3.sub{font:700 22px/1.3 Amiri,serif;margin:26px 0 12px;color:var(--gold)}
 .jmcr input:checked+i::after{transform:translateX(-20px)}
 [dir=ltr] .jmcr input:checked+i::after{transform:translateX(20px)}
 .jmcr input:focus-visible+i{outline:2px solid #d4b06a;outline-offset:2px}
+.jmcl{position:relative;display:flex;gap:8px;margin-top:10px}.jmcl button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:14px;border:1px solid rgba(212,176,106,.35);background:rgba(212,176,106,.1);color:#f0d79c;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.jmcl svg{width:16px;height:16px}
+.jmcbar{display:none}
+.jmp{position:relative;margin-top:10px;border-radius:18px;background:rgba(0,0,0,.2);border:1px solid rgba(212,176,106,.25);overflow:hidden}
+.jmp[hidden]{display:none}
+.jmpt{display:flex;gap:4px;padding:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(245,236,214,.08)}.jmpt::-webkit-scrollbar{display:none}
+.jmpt button{flex:1 0 auto;padding:8px 12px;border-radius:11px;border:0;background:none;color:rgba(245,236,214,.72);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.jmpt button[aria-selected=true]{background:#d4b06a;color:#10261e}
+.jmpb{padding:12px;max-height:440px;overflow:auto;overscroll-behavior:contain}
+.jmcpg .jmpb{max-height:none}
+.jmpbar{display:grid;gap:6px;margin-bottom:10px;font-size:13px;color:#f0d79c;font-weight:700}.jmpbar i{display:block;height:7px;border-radius:7px;background:rgba(245,236,214,.12);overflow:hidden}.jmpbar b{display:block;height:100%;background:linear-gradient(90deg,#c9a55c,#ecd08e);transition:width .3s}
+.jmpl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.jmpl li{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(245,236,214,.08)}
+.jmpl b{display:block;font-size:14.5px;color:#f5ecd6}.jmpl p{margin:4px 0;font-size:14px;line-height:1.85;color:rgba(245,236,214,.86)}.jmpl small{display:block;font-size:12px;color:#d4b06a}
+.jmpck li.ok{border-color:rgba(212,176,106,.45);background:rgba(212,176,106,.08)}
+.jmpc{flex:none;width:28px;height:28px;margin-top:2px;border-radius:9px;border:1.5px solid rgba(212,176,106,.6);background:none;color:transparent;display:grid;place-items:center;cursor:pointer;padding:0}.jmpc svg{width:17px;height:17px}
+.jmpck li.ok .jmpc{background:#d4b06a;color:#10261e;border-color:#d4b06a}
+.jmpd{text-align:center;padding:6px 2px 2px}.jmpdt{font-family:'Amiri',var(--qf,serif),serif;font-size:21px;line-height:2;color:#f5ecd6}.jmpd>small{display:block;margin-top:6px;font-size:12px;color:#d4b06a}
+.jmpdn{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}.jmpdn button{min-width:36px;height:34px;padding:0 12px;border-radius:12px;border:1px solid rgba(245,236,214,.16);background:rgba(255,255,255,.05);color:#f5ecd6;font:inherit;font-size:13px;display:grid;place-items:center;cursor:pointer}.jmpdn svg{width:16px;height:16px}.jmpdn span{font-size:12.5px;color:rgba(245,236,214,.7);min-width:52px}
+.jmpall{display:block;margin:12px auto 0;padding:8px 14px;border-radius:12px;border:1px dashed rgba(212,176,106,.45);background:none;color:#f0d79c;font:inherit;font-size:13px;cursor:pointer}
+.jmpn{margin:0 0 10px;font-size:12.5px;color:rgba(245,236,214,.65);text-align:center}.jmpn a{color:#e3c27d}
+.jmpk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.jmpk button{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1px solid rgba(245,236,214,.08);background:rgba(255,255,255,.04);color:inherit;font:inherit;text-align:start;cursor:pointer;transition:transform .1s}.jmpk button:active{transform:scale(.98)}
+.jmpk li.ok button{border-color:rgba(212,176,106,.5);background:rgba(212,176,106,.1)}
+.jmpkr{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#132f25 79%,transparent 80% 100%),conic-gradient(#d4b06a calc(var(--p)*1%),rgba(245,236,214,.12) 0)}
+.jmpkr b{font-size:16px;line-height:1;color:#f5ecd6;font-variant-numeric:tabular-nums}.jmpkr small{font-size:10px;color:rgba(245,236,214,.6)}
+.jmpkt b{display:block;font-size:15px;line-height:1.6;color:#f5ecd6}.jmpkt small{display:block;margin-top:2px;font-size:11.5px;line-height:1.6;color:#d4b06a}
+.jmcpg{padding:12px}.jmcpg .jmp{margin:0;background:none;border:0}
 .toast{position:fixed;z-index:60;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;padding:16px 18px;border-radius:16px;background:var(--gold);color:var(--bg);font-weight:600;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.4);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .toast.on{transform:none}
 .gsteps{margin-top:6px}
@@ -2420,11 +2447,12 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
     <div class="jmcs" id="jmcst"><span id="jmcl"></span><b id="jmct"></b><em id="jmcn"></em></div>
     <div class="jmcg">
       <button type="button" data-j="kahf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6 4.5 9 4.5 12 6v13c-3-1.5-6-1.5-8-.5zM12 6c3-1.5 6-1.5 8-.5v13c-2-1-5-1-8 .5z"/></svg><b>سورة الكهف</b><small id="jmck">افتحها في المصحف</small></button>
-      <button type="button" data-j="sal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>الصلاة على النبي</b><small>صلى الله عليه وسلم · <span id="jmcsc">٠</span></small></button>
-      <button type="button" data-j="dua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.3 13a1.6 1.6 0 0 1 2.6-1.8L7 11"/></svg><b>أدعية وأذكار</b><small>تتحرّى بها ساعة الإجابة</small></button>
+      <button type="button" data-j="sal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>الصلاة على النبي</b><small>صلى الله عليه وسلم · <span id="jmcsc">٠</span></small><i class="jmcbar" aria-hidden="true"></i></button>
+      <button type="button" data-j="dua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 9.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.3 13a1.6 1.6 0 0 1 2.6-1.8L7 11"/></svg><b>أدعية وأذكار</b><small>٢٣ دعاء و٧ أذكار بعدّاد</small></button>
       <button type="button" data-j="sunan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg><b>سنن الجمعة</b><small id="jmcp"></small></button>
     </div>
-    <div class="jmcd" id="jmcd" hidden><div class="jmcdt" id="jmcdt"></div><small class="jmcdsr" id="jmcds"></small><div class="jmcdn"><button type="button" id="jmcpv" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span id="jmcdi"></span><button type="button" id="jmcnx" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="jmccp" class="jmccp">نسخ</button></div></div>
+    <div class="jmp" id="jmcd" hidden></div>
+    <div class="jmcl"><button type="button" data-j="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M6 12v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6"/></svg>شارك تهنئة الجمعة</button><button type="button" data-j="page">صفحة يوم الجمعة كاملة</button></div>
     <label class="jmcr"><span><b>ذكّرني بآخر ساعة</b><small>إشعار قبل مغرب الجمعة بساعة، أرجى وقت لساعة الإجابة</small></span><input type="checkbox" id="jmcrm"><i aria-hidden="true"></i></label>
   </section>
   <div class="tday" data-page="home">
@@ -4774,49 +4802,67 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
   }, 20000);
   const toast = (msg, dur) => { let t = $('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } try { const fs = document.fullscreenElement; if (fs && !fs.contains(t)) fs.appendChild(t); } catch {} t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 5000); };
 
-  // ===== بطاقة يوم الجمعة في الرئيسية: تظهر يوم الجمعة فقط =====
+  // ===== بطاقة يوم الجمعة في الرئيسية (تظهر يوم الجمعة فقط) + لوحة الجمعة في صفحتها =====
   (() => {
     const C = $('jmc'); if (!C) return;
-    const JD = [
-      ['اللهم صلّ على محمد وعلى آل محمد، كما صليت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد، اللهم بارك على محمد وعلى آل محمد، كما باركت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد', 'الصلاة الإبراهيمية · رواه البخاري'],
-      ['رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ', 'سورة البقرة، الآية ٢٠١ · وكان أكثر دعاء النبي ﷺ'],
-      ['رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحۡمَةٗ وَهَيِّئۡ لَنَا مِنۡ أَمۡرِنَا رَشَدٗا', 'سورة الكهف، الآية ١٠'],
-      ['اللهم إني أسألك الهدى، والتقى، والعفاف، والغنى', 'صحيح مسلم (2721)'],
-      ['اللهم رحمتك أرجو، فلا تكلني إلى نفسي طرفة عين، وأصلح لي شأني كله، لا إله إلا أنت', 'سنن أبي داود (5090)'],
-      ['اللهم إني أعوذ بك من الهمّ والحزن، والعجز والكسل، والبخل والجبن، وضلع الدّين، وغلبة الرجال', 'رواه البخاري'],
-      ['اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمّن سواك', 'رواه الترمذي'],
-      ['رَبَّنَا ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِلۡمُؤۡمِنِينَ يَوۡمَ يَقُومُ ٱلۡحِسَابُ', 'سورة إبراهيم، الآية ٤١'],
-      ['سبحان الله وبحمده', 'من قالها غُرست له نخلة في الجنة · رواه الترمذي'],
-      ['لا إله إلا الله', 'أفضل الذكر · رواه الترمذي'],
-      ['أستغفر الله', '«وإني لأستغفر الله في اليوم مائة مرة» · رواه مسلم']];
-    let di = 0, sal = store.get('sk-salawat', 0), on = false;
+    const SUN = [["الاغتسال", "«غسل يوم الجمعة واجب على كل محتلم»", "صحيح البخاري (858)، صحيح مسلم (846)"], ["التطيّب والسواك ولبس أحسن الثياب", "«لا يغتسل رجل يوم الجمعة ويتطهر ما استطاع من طهر، ويدّهن من دهنه، أو يمس من طيب بيته… إلا غُفر له ما بينه وبين الجمعة الأخرى»", "صحيح البخاري (883)"], ["التبكير إلى المسجد", "«من اغتسل يوم الجمعة غسل الجنابة ثم راح فكأنما قرّب بدنة، ومن راح في الساعة الثانية فكأنما قرّب بقرة…»", "صحيح البخاري (881)، صحيح مسلم (850)"], ["المشي إليها والدنوّ من الإمام", "«من غسّل يوم الجمعة واغتسل، وبكّر وابتكر، ومشى ولم يركب، ودنا من الإمام فاستمع ولم يلغُ، كان له بكل خطوة عمل سنة أجر صيامها وقيامها»", "سنن أبي داود (345)، سنن الترمذي (496) وصححه الألباني"], ["الإنصات للخطبة", "«إذا قلت لصاحبك يوم الجمعة: أنصت، والإمام يخطب، فقد لغوت»", "صحيح البخاري (934)، صحيح مسلم (851)"], ["قراءة سورة الكهف", "«من قرأ سورة الكهف في يوم الجمعة أضاء له من النور ما بين الجمعتين»", "صحيح الجامع (6470)"], ["الإكثار من الصلاة على النبي ﷺ", "«إن من أفضل أيامكم يوم الجمعة… فأكثروا عليّ من الصلاة فيه، فإن صلاتكم معروضة عليّ»", "سنن أبي داود (1047) وصححه الألباني"], ["قراءة السجدة والإنسان في فجرها", "كان النبي ﷺ يقرأ في الفجر يوم الجمعة: ﴿الٓمٓ تَنزِيلُ﴾ السجدة، و﴿هَلۡ أَتَىٰ عَلَى ٱلۡإِنسَٰنِ﴾", "صحيح البخاري (891)، صحيح مسلم (880)"], ["الدعاء وتحرّي ساعة الإجابة", "خصوصاً آخر ساعة بعد العصر إلى المغرب", "سنن أبي داود (1048)"], ["أربع ركعات بعد الجمعة", "«إذا صلى أحدكم الجمعة، فليصلِ بعدها أربعًا»", "رواه مسلم"]], DUA = [["اللهم صلّ على محمد وعلى آل محمد، كما صليت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد، اللهم بارك على محمد وعلى آل محمد، كما باركت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد", "الصلاة الإبراهيمية · رواه البخاري"], ["اللهم آتنا في الدنيا حسنة، وفي الآخرة حسنة، وقنا عذاب النار", "كان أكثر دعاء النبي ﷺ · متفق عليه"], ["رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحۡمَةٗ وَهَيِّئۡ لَنَا مِنۡ أَمۡرِنَا رَشَدٗا", "سورة الكهف، الآية ١٠"], ["اللهم إني أسألك الهدى، والتقى، والعفاف، والغنى", "صحيح مسلم (2721)"], ["اللهم اغفر لي، وارحمني، واهدني، وعافني، وارزقني", "رواه مسلم"], ["اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي التي فيها معاشي، وأصلح لي آخرتي التي فيها معادي، واجعل الحياة زيادة لي في كل خير، واجعل الموت راحة لي من كل شر", "رواه مسلم"], ["اللهم مصرف القلوب صرف قلوبنا على طاعتك", "رواه مسلم"], ["اللهم إني أسألك موجبات رحمتك، وعزائم مغفرتك، والسلامة من كل إثم، والغنيمة من كل بر، والفوز بالجنة، والنجاة من النار", "رواه الحاكم، وقال: صحيح على شرط مسلم"], ["اللهم إني ظلمت نفسي ظلمًا كثيرًا، ولا يغفر الذنوب إلا أنت، فاغفر لي مغفرة من عندك، وارحمني، إنك أنت الغفور الرحيم", "متفق عليه"], ["اللهم رحمتك أرجو، فلا تكلني إلى نفسي طرفة عين، وأصلح لي شأني كله، لا إله إلا أنت", "سنن أبي داود (5090)"], ["لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم", "دعاء الكرب · متفق عليه"], ["اللهم إني أعوذ بك من الهمّ والحزن، والعجز والكسل، والبخل والجبن، وضلع الدّين، وغلبة الرجال", "رواه البخاري"], ["اللهم إني أعوذ بك من زوال نعمتك، وتحول عافيتك، وفجاءة نقمتك، وجميع سخطك", "رواه مسلم"], ["اللهم آت نفسي تقواها، وزكها أنت خير من زكاها، أنت وليها ومولاها، اللهم إني أعوذ بك من علم لا ينفع ومن قلب لا يخشع، ومن نفس لا تشبع، ومن دعوة لا يستجاب لها", "رواه مسلم"], ["اللهم إني أعوذ بك من شر ما عملت ومن شر ما لم أعمل", "رواه مسلم"], ["اللهم ألهمني رشدي، وأعذني من شر نفسي", "رواه الترمذي وقال: حديث حسن"], ["اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمّن سواك", "رواه الترمذي"], ["اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبّلاً", "رواه ابن ماجه"], ["اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحَزْن إذا شئت سهلاً", "صحيح ابن حبان (974)"], ["رَبِّ ٱشۡرَحۡ لِي صَدۡرِي وَيَسِّرۡ لِيٓ أَمۡرِي", "سورة طه، الآية ٢٥–٢٦"], ["رَّبِّ ٱرۡحَمۡهُمَا كَمَا رَبَّيَانِي صَغِيرٗا", "سورة الإسراء، الآية ٢٤"], ["رَبَّنَا ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِلۡمُؤۡمِنِينَ يَوۡمَ يَقُومُ ٱلۡحِسَابُ", "سورة إبراهيم، الآية ٤١"], ["رب اغفر لي، وتب علي إنك أنت التواب الرحيم", "رواه أبو داود والترمذي"]], DHK = [["اللهم صلّ وسلّم على نبينا محمد", "«فأكثروا عليّ من الصلاة فيه» · سنن أبي داود (1047)", 100, "sal"], ["سبحان الله وبحمده", "«من قال سبحان الله وبحمده في يوم مائة مرة حُطّت عنه خطاياه وإن كانت مثل زبد البحر» · متفق عليه", 100, "sb"], ["لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير", "«عشر مرات، كان كمن أعتق أربعة أنفس من ولد إسماعيل» · متفق عليه", 10, "tl"], ["سبحان الله وبحمده، سبحان الله العظيم", "«كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن» · متفق عليه", 33, "kh"], ["سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر", "أحب الكلام إلى الله · صحيح مسلم (2137)", 33, "bq"], ["أستغفر الله وأتوب إليه", "«والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة» · رواه البخاري", 100, "is"], ["لا حول ولا قوة إلا بالله", "كنز من كنوز الجنة · متفق عليه", 33, "hq"]], FADL = [["خير يوم طلعت عليه الشمس", "«خير يوم طلعت عليه الشمس يوم الجمعة، فيه خُلق آدم، وفيه أُدخل الجنة، وفيه أُخرج منها، ولا تقوم الساعة إلا في يوم الجمعة»", "صحيح مسلم (854)"], ["عيد الأسبوع", "«إن هذا يوم عيد جعله الله للمسلمين، فمن جاء إلى الجمعة فليغتسل، وإن كان طيب فليمس منه، وعليكم بالسواك»", "سنن ابن ماجه (1098) وحسّنه الألباني"], ["تكفير الذنوب", "«من اغتسل ثم أتى الجمعة فصلى ما قُدّر له، ثم أنصت حتى يفرغ الإمام من خطبته، ثم يصلي معه، غُفر له ما بينه وبين الجمعة الأخرى وفضل ثلاثة أيام»", "صحيح مسلم (857)"], ["من الجمعة إلى الجمعة", "«الصلوات الخمس، والجمعة إلى الجمعة، كفارة لما بينهن، ما لم تغشَ الكبائر»", "رواه مسلم"], ["ساعة الإجابة", "«فيه ساعة لا يوافقها عبد مسلم وهو قائم يصلي يسأل الله تعالى شيئاً إلا أعطاه إياه»", "صحيح البخاري (935)"], ["متى ساعة الإجابة؟", "«هي ما بين أن يجلس الإمام إلى أن تقضى الصلاة». وأرجى الأقوال كذلك آخر ساعة بعد العصر", "رواه مسلم، وسنن أبي داود (1048)"]], ADAB = [["لا لغو والإمام يخطب", "«ومن مس الحصى، فقد لغا»", "رواه مسلم"], ["النهي عن الحبوة والإمام يخطب", "نهى النبي ﷺ عن الحبوة يوم الجمعة والإمام يخطب", "رواه أبو داود والترمذي وقالا: حديث حسن"], ["لا تُفرد الجمعة بصيام", "«لا يصومن أحدكم يوم الجمعة إلا يومًا قبله أو بعده»", "متفق عليه"], ["ولا ليلتها بقيام", "«لا تخصوا ليلة الجمعة بقيام من بين الليالي، ولا تخصوا يوم الجمعة بصيام من بين الأيام إلا أن يكون في صوم يصومه أحدكم»", "رواه مسلم"], ["الفصل بين الجمعة والنافلة", "«إذا صليت الجمعة فلا تصلها بصلاة حتى تتكلم أو تخرج»", "رواه مسلم"], ["ركعتان في البيت", "كان النبي ﷺ لا يصلي بعد الجمعة حتى ينصرف، فيصلي ركعتين في بيته", "رواه مسلم"]];
+    const TABS = [['sun', 'السنن'], ['dua', 'الأدعية'], ['dhk', 'الأذكار'], ['fadl', 'فضلها'], ['adab', 'آدابها']];
+    const wk = () => weekKey(), wget = k => { const o = store.get(k, {}); return o.wk === wk() ? o : { wk: wk() }; };
+    const salW = () => wget('sk-jdk').sal || 0;
     const ft = s => { s = Math.max(0, Math.floor(s)); return ar(`${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`); };
-    const todo = () => { const d = store.get('sk-todo', {}); return d.wk === weekKey() ? d : {}; };
-    const showD = () => { const d = JD[di]; $('jmcdt').textContent = d[0]; $('jmcds').textContent = ar(d[1]); $('jmcdi').textContent = `${ar(di + 1)} من ${ar(JD.length)}`; };
+    const share = async t => { const tx = `${t}\nsidraapp.com`; try { if (navigator.share) { await navigator.share({ text: tx }); return; } } catch (e) { if (e && e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(tx); toast('نسخته، الصقه وين ما تبي'); } catch { toast('ما قدرت أنسخ'); } };
+    const sunDone = () => { const o = wget('sk-jsun'); return SUN.filter((_, i) => o[i]).length; };
+    const refresh = () => { document.querySelectorAll('.jmp').forEach(h => { if (h._t) render(h, h._t, true); }); upd(); };
+    const li = (t, p, sm, extra = '') => `<li><div><b>${esc(t)}</b><p>${esc(p)}</p><small>${esc(ar(sm))}</small></div>${extra}</li>`;
+    const render = (h, t, keep) => {
+      h._t = t; const di = h._di || 0;
+      h.querySelectorAll('.jmpt button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+      const B = h.querySelector('.jmpb'); let x = '';
+      if (t === 'sun') { const o = wget('sk-jsun'), n = sunDone(); x = `<div class="jmpbar"><span>سويت ${ar(n)} من ${ar(SUN.length)} سنن هذي الجمعة</span><i><b style="width:${Math.round(n / SUN.length * 100)}%"></b></i></div><ol class="jmpl jmpck">${SUN.map((s2, i) => `<li class="${o[i] ? 'ok' : ''}"><button type="button" class="jmpc" data-sun="${i}" aria-pressed="${!!o[i]}" aria-label="علّم: ${esc(s2[0])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div><b>${esc(s2[0])}</b><p>${esc(s2[1])}</p><small>${esc(ar(s2[2]))}</small></div></li>`).join('')}</ol>`; }
+      else if (t === 'dua') { const d = DUA[di]; x = `<div class="jmpd"><div class="jmpdt">${esc(d[0])}</div><small>${esc(ar(d[1]))}</small><div class="jmpdn"><button type="button" data-dn="-1" aria-label="الدعاء السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span>${ar(di + 1)} من ${ar(DUA.length)}</span><button type="button" data-dn="1" aria-label="الدعاء التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="jmpw" data-cp="1">نسخ</button><button type="button" class="jmpw" data-sh="1">شارك</button></div></div><button type="button" class="jmpall" data-all="1">${h._all ? 'إخفاء القائمة' : 'كل الأدعية في قائمة'}</button>${h._all ? `<ol class="jmpl">${DUA.map(d2 => li(d2[0], '', d2[1])).join('').replace(/<p><\/p>/g, '')}</ol>` : ''}`; }
+      else if (t === 'dhk') { const o = wget('sk-jdk'); x = `<p class="jmpn">اضغط على الذكر مع كل مرة، والعدّاد يتصفّر كل جمعة</p><ul class="jmpk">${DHK.map(([tx, sr, n, k]) => { const c = o[k] || 0, pc = Math.min(100, Math.round(c / n * 100)); return `<li class="${c >= n ? 'ok' : ''}"><button type="button" data-dk="${k}" aria-label="${esc(tx)}، ${c} من ${n}"><span class="jmpkr" style="--p:${pc}"><b>${ar(c)}</b><small>/${ar(n)}</small></span><span class="jmpkt"><b>${esc(tx)}</b><small>${esc(ar(sr))}</small></span></button></li>`; }).join('')}</ul><button type="button" class="jmpall" data-dz="1">تصفير عدّادات هذي الجمعة</button>`; }
+      else { const L = t === 'fadl' ? FADL : ADAB; x = `<ol class="jmpl">${L.map(a => li(a[0], a[1], a[2])).join('')}</ol>${t === 'fadl' ? '<p class="jmpn">تقدر تتأكد من أي حديث في <a href="https://dorar.net/hadith" target="_blank" rel="noopener">الدرر السنية</a></p>' : ''}`; }
+      B.innerHTML = x; if (!keep) B.scrollTop = 0;
+    };
+    const mount = h => { h.innerHTML = `<div class="jmpt" role="tablist">${TABS.map(([k, n]) => `<button type="button" role="tab" data-t="${k}">${n}</button>`).join('')}</div><div class="jmpb"></div>`; h._di = 0;
+      h.addEventListener('click', e => { const g = e.target.closest('button'); if (!g || !h.contains(g)) return; const D = g.dataset;
+        if (D.t) render(h, D.t);
+        else if (D.sun != null) { const o = wget('sk-jsun'); o[D.sun] = !o[D.sun]; store.set('sk-jsun', o); const td = store.get('sk-todo', {}); if (td.wk === wk() || !td.wk) { const m = { 5: 'kahf', 6: 'salawat', 8: 'saah' }[D.sun]; if (m) { td.wk = wk(); td[m] = !!o[D.sun]; store.set('sk-todo', td); const cb = document.querySelector(`#todo input[data-k="${m}"]`); if (cb) cb.checked = td[m]; } } refresh(); }
+        else if (D.dn) { h._di = (h._di + +D.dn + DUA.length) % DUA.length; render(h, 'dua', true); }
+        else if (D.cp) { const d = DUA[h._di]; navigator.clipboard.writeText(`${d[0]}\n${d[1]}`).then(() => toast('نسخت الدعاء'), () => toast('ما قدرت أنسخ')); }
+        else if (D.sh) { const d = DUA[h._di]; share(`جمعة مباركة\n\n${d[0]}\n${d[1]}`); }
+        else if (D.all) { h._all = !h._all; render(h, 'dua', true); }
+        else if (D.dk) { const o = wget('sk-jdk'); o[D.dk] = (o[D.dk] || 0) + 1; store.set('sk-jdk', o); if (D.dk === 'sal') { const n = (+store.get('sk-salawat', 0) || 0) + 1; store.set('sk-salawat', n); const t = $('tcount'); if (t) t.textContent = n; } const it = DHK.find(z => z[3] === D.dk); if (it && o[D.dk] === it[2]) toast('أكملت العدد، تقبّل الله'); if (navigator.vibrate) try { navigator.vibrate(8); } catch {} refresh(); }
+        else if (D.dz) { const o = { wk: wk() }; store.set('sk-jdk', o); refresh(); } });
+      render(h, 'sun'); };
+    const PG = document.createElement('section'); PG.className = 'band'; PG.id = 'jmpgs'; PG.dataset.page = 'jumuah'; PG.innerHTML = '<h2>كل شي عن يوم الجمعة</h2><p class="lead">السنن تعلّم عليها، وأدعية وأذكار بعدّاد، وفضل الجمعة وآدابها. كلها بمصادرها.</p><div class="jmc jmcpg"><div class="jmp" id="jmpg"></div></div>';
+    const js = $('jumuah'); if (js) js.after(PG); mount($('jmpg')); mount($('jmcd'));
     const st = (l, t, n, hot) => { $('jmcl').textContent = l; $('jmct').textContent = t; $('jmcn').textContent = ar(n); $('jmcst').classList.toggle('hot', !!hot); };
+    const upd = () => { const n = sunDone(); $('jmcp').textContent = `${ar(n)} من ${ar(SUN.length)} سنن`; const w = salW(); $('jmcsc').textContent = `${ar(w)} من ١٠٠`; const td = store.get('sk-todo', {}), kd = td.wk === wk() && td.kahf; $('jmck').textContent = kd ? 'قرأتها، تقبّل الله' : 'افتحها في المصحف'; C.querySelector('[data-j=kahf]').classList.toggle('on', !!kd); C.querySelector('[data-j=sal]').classList.toggle('on', w >= 100); };
+    let on = false;
     const tick = () => {
-      const r = riyadhNow(), fri = r.getDay() === 5 && store.get('sk-jmhide', '') !== weekKey();
+      const r = riyadhNow(), fri = r.getDay() === 5 && store.get('sk-jmhide', '') !== wk();
       if (C.hidden === fri) C.hidden = !fri; if (!fri) { on = false; return; }
       { const pc = $('pchips'); if (pc && C.previousElementSibling !== pc) pc.after(C); }
-      if (!on) { on = true; $('jmcsc').textContent = ar(sal); $('jmcrm').checked = !!store.get('sk-jlast', 0); try { $('jmchd').textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(r); } catch {} }
-      const D = todo(), n = ['kahf', 'salawat', 'saah', 'share'].filter(k => D[k]).length; $('jmcp').textContent = `${ar(n)} من ٤ سنن`; $('jmck').textContent = D.kahf ? 'قرأتها، تقبّل الله' : 'افتحها في المصحف'; C.querySelector('[data-j=kahf]').classList.toggle('on', !!D.kahf);
+      if (!on) { on = true; upd(); $('jmcrm').checked = !!store.get('sk-jlast', 0); try { $('jmchd').textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(r); } catch {} }
       if (!ptT) return; const T = ptT, h = r.getHours() + r.getMinutes() / 60 + r.getSeconds() / 3600, sec = x => (x - h) * 3600;
-      if (h < T.dhuhr) st('صلاة الجمعة بعد', ft(sec(T.dhuhr)), 'الغسل والطيب والتبكير، وسورة الكهف');
+      if (h < T.fajr) st('الجمعة بدأت · باقي على الفجر', ft(sec(T.fajr)), 'من السنة قراءة السجدة والإنسان في فجر الجمعة');
+      else if (h < T.dhuhr) st('صلاة الجمعة بعد', ft(sec(T.dhuhr)), h < T.sunrise + .5 ? 'من السنة قراءة السجدة والإنسان في فجر الجمعة، ثم الغسل والطيب والتبكير' : 'الغسل والطيب والتبكير، وسورة الكهف');
       else if (h < T.dhuhr + .75) st('وقت صلاة الجمعة', '', 'أنصت للخطبة. ساعة الإجابة: «هي ما بين أن يجلس الإمام إلى أن تقضى الصلاة» رواه مسلم');
-      else if (h < T.maghrib - 1) st('باقي على آخر ساعة من الجمعة', ft(sec(T.maghrib - 1)), 'أكثر من الصلاة على النبي ﷺ والدعاء');
+      else if (h < T.maghrib - 1) st('باقي على آخر ساعة من الجمعة', ft(sec(T.maghrib - 1)), 'صلّ بعد الجمعة أربعاً، وأكثر من الصلاة على النبي ﷺ والدعاء');
       else if (h < T.maghrib) { st('آخر ساعة من الجمعة · باقي على المغرب', ft(sec(T.maghrib)), 'آخر ساعة بعد العصر إلى المغرب أرجى ما تُتحرّى فيه ساعة الإجابة · سنن أبي داود (1048)', true);
-        if (store.get('sk-jlast', 0) && store.get('sk-jlastn', '') !== weekKey()) { store.set('sk-jlastn', weekKey()); toast('دخلت آخر ساعة من يوم الجمعة، أرجى وقت للدعاء'); } }
+        if (store.get('sk-jlast', 0) && store.get('sk-jlastn', '') !== wk()) { store.set('sk-jlastn', wk()); toast('دخلت آخر ساعة من يوم الجمعة، أرجى وقت للدعاء'); } }
       else st('انقضى يوم الجمعة', '', 'تقبّل الله منا ومنك، وجمعتك القادمة أطيب');
     };
+    const openTab = t => { const d = $('jmcd'), same = !d.hidden && d._t === t; d.hidden = same; if (!same) render(d, t); C.querySelector('[data-j=dua]').classList.toggle('on', !d.hidden && t !== 'sun'); C.querySelector('[data-j=sunan]').classList.toggle('on', !d.hidden && t === 'sun'); };
     C.addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (!b) return; const j = b.dataset.j;
       if (j === 'kahf') openS(17);
-      else if (j === 'sunan') go('jumuah');
-      else if (j === 'dua') { const d = $('jmcd'); d.hidden = !d.hidden; b.classList.toggle('on', !d.hidden); if (!d.hidden) showD(); }
-      else if (j === 'sal') { sal = store.get('sk-salawat', 0) + 1; store.set('sk-salawat', sal); $('jmcsc').textContent = ar(sal); const t = $('tcount'); if (t) t.textContent = sal; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if (navigator.vibrate) try { navigator.vibrate(8); } catch {} } });
-    $('jmcnx').addEventListener('click', () => { di = (di + 1) % JD.length; showD(); });
-    $('jmcpv').addEventListener('click', () => { di = (di - 1 + JD.length) % JD.length; showD(); });
-    $('jmccp').addEventListener('click', async () => { const d = JD[di]; try { await navigator.clipboard.writeText(`${d[0]}\n${d[1]}\nsidraapp.com`); toast('نسخت الدعاء'); } catch { toast('ما قدرت أنسخ'); } });
-    $('jmcx').addEventListener('click', () => { store.set('sk-jmhide', weekKey()); C.hidden = true; toast('أخفيت بطاقة الجمعة لهذا الأسبوع، وتلقاها في صفحة «يوم الجمعة»'); });
+      else if (j === 'sunan') openTab('sun');
+      else if (j === 'dua') openTab('dua');
+      else if (j === 'sal') { const o = wget('sk-jdk'); o.sal = (o.sal || 0) + 1; store.set('sk-jdk', o); const n = (+store.get('sk-salawat', 0) || 0) + 1; store.set('sk-salawat', n); const t = $('tcount'); if (t) t.textContent = n; if (o.sal === 100) toast('أكملت ١٠٠ صلاة على النبي ﷺ، تقبّل الله'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if (navigator.vibrate) try { navigator.vibrate(8); } catch {} refresh(); }
+      else if (j === 'share') share('جمعة مباركة\n\n«إن من أفضل أيامكم يوم الجمعة، فأكثروا عليّ من الصلاة فيه، فإن صلاتكم معروضة عليّ» سنن أبي داود (1047)\n\nاللهم صلّ وسلّم على نبينا محمد');
+      else if (j === 'page') go('jumuah'); });
+    $('jmcx').addEventListener('click', () => { store.set('sk-jmhide', wk()); C.hidden = true; toast('أخفيت بطاقة الجمعة لهذا الأسبوع، وتلقاها في صفحة «يوم الجمعة»'); });
     $('jmcrm').addEventListener('change', e => { store.set('sk-jlast', e.target.checked ? 1 : 0); store.set('sk-jlastn', ''); try { window.skPushSync && window.skPushSync(); } catch {} toast(e.target.checked ? 'بنذكّرك كل جمعة قبل المغرب بساعة' : 'وقّفت تذكير آخر ساعة'); });
     tick(); setInterval(() => { if (!document.hidden) tick(); }, 1000);
   })();
@@ -6977,7 +7023,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1796987290'; let pend = false;
+  const BUILD = '1796987674'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
