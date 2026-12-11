@@ -1477,6 +1477,14 @@ h3.sub{font:700 22px/1.3 Amiri,serif;margin:26px 0 12px;color:var(--gold)}
 :root:is([data-skin=light],[data-skin=sand]) body[data-pg="home"] .hmhero .dl.ghost{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 60%,transparent)}
 :root:is([data-skin=light],[data-skin=sand]) .dwhero,:root:is([data-skin=light],[data-skin=sand]) .fdday{background:linear-gradient(140deg,color-mix(in srgb,var(--gold) 16%,var(--bg2)),var(--bg2) 70%)}
 :root:is([data-skin=light],[data-skin=sand]) .fdcat[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 16%,var(--bg2))}
+.trbot{position:relative}.trmic{position:relative;overflow:visible}
+.trv .trw.ok.lst:not(.bad):not(.skip):not(.peek){color:#1d9bd7}
+.trlive{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,6px);display:flex;align-items:center;gap:6px;max-width:min(70vw,280px);padding:5px 12px;border-radius:999px;background:#fff;color:#16302a;border:1px solid rgba(0,0,0,.08);box-shadow:0 6px 18px rgba(0,0,0,.14);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .18s,transform .18s}
+.trlive.on{opacity:1;transform:translate(-50%,0)}
+.trlive i{flex:none;width:7px;height:7px;border-radius:50%;background:#e5484d;animation:trlv 1s ease-in-out infinite}
+.trlive b{overflow:hidden;text-overflow:ellipsis;font-family:"Sukoon Quran","Amiri Quran",Amiri,serif;font-weight:400;font-size:18px;line-height:1.5}
+@keyframes trlv{50%{opacity:.35}}
+.trhd{display:none}
 .toast{position:fixed;z-index:60;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;padding:16px 18px;border-radius:16px;background:var(--gold);color:var(--bg);font-weight:600;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.4);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .toast.on{transform:none}
 .gsteps{margin-top:6px}
@@ -7030,7 +7038,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797019744'; let pend = false;
+  const BUILD = '1797020258'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -8464,7 +8472,7 @@ self.onmessage = async e => { const m = e.data;
       <div class="trbody" id="trbody"><div class="trtext" id="trtext"></div><div class="trpad"></div></div>
       <div class="trmsg" id="trmsg" aria-live="polite"></div><div class="trhd" id="trhd" aria-hidden="true"></div>
       <div class="trbot"><button type="button" class="trsb" id="trhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>تلميح</span></button><button type="button" class="trsb" id="trlis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg><span>استمع</span></button>
-      <button type="button" class="trmic" id="trmic" aria-label="ابدأ التسميع" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+      <button type="button" class="trmic" id="trmic" aria-label="ابدأ التسميع" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span class="trlive" id="trlive" aria-hidden="true"><i></i><b id="trlivet"></b></span></button>
       <button type="button" class="trsb" id="trtaf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6 4.5 9 4.5 12 6v13c-3-1.5-6-1.5-8-.5zM12 6c3-1.5 6-1.5 8-.5v13c-2-1-5-1-8 .5z"/></svg><span>تفسير</span></button><button type="button" class="trsb" id="trtaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c3-8 6-12 8-12s3 4 2 7-4 4-4 2 3-6 6-6 4 3 4 3"/></svg><span>تجويد</span></button><button type="button" class="trsb" id="trend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span>إنهاء</span></button></div>
       <div class="trsheet" id="trsheet" hidden></div>`;
     V.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -8554,11 +8562,12 @@ self.onmessage = async e => { const m = e.data;
       if (T.curEl) T.curEl.classList.remove('cur'); T.curEl = W && T.on && !T.done ? W.el : null; if (T.curEl) T.curEl.classList.add('cur'); };
     const follow = () => { const W = cur(); if (!W) return; const B = $('trbody'), r = W.el.getBoundingClientRect(), rb = B.getBoundingClientRect(); if (r.top > rb.top + rb.height * .55 || r.top < rb.top + 10) B.scrollTo({ top: B.scrollTop + r.top - rb.top - rb.height * .3, behavior: 'smooth' }); };
     let AC = null; const tone = k => { if (!TS().snd) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
-      const N = { done: [[523.25, 0], [659.25, .13], [783.99, .26], [1046.5, .39]], stop: [[587.33, 0], [440, .14]], start: [[440, 0], [587.33, .1]] }[k], t0 = AC.currentTime + .02, len = k === 'done' ? 1.1 : .35;
-      N.forEach(([f, d]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t0 + d); g.gain.linearRampToValueAtTime(.2, t0 + d + .02); g.gain.exponentialRampToValueAtTime(.0008, t0 + d + len); o.connect(g); g.connect(AC.destination); o.start(t0 + d); o.stop(t0 + d + len + .05); }); } catch {} };
+      const N = { done: [[523.25, 0], [659.25, .13], [783.99, .26], [1046.5, .39]], stop: [[987.77, 0], [783.99, .13]], start: [[783.99, 0], [987.77, .13]] }[k], t0 = AC.currentTime + .02, chime = k !== 'done', len = chime ? .2 : 1.1;
+      N.forEach(([f, d]) => { const g = AC.createGain(); g.gain.setValueAtTime(0, t0 + d); g.gain.linearRampToValueAtTime(chime ? .26 : .2, t0 + d + (chime ? .008 : .02)); g.gain.exponentialRampToValueAtTime(.0008, t0 + d + len); g.connect(AC.destination);
+        (chime ? [[1, .36], [2, .16], [4, .48]] : [[1, 1]]).forEach(([m, a]) => { const o = AC.createOscillator(), ga = AC.createGain(); o.type = 'sine'; o.frequency.value = f * m; ga.gain.value = a; o.connect(ga); ga.connect(g); o.start(t0 + d); o.stop(t0 + d + len + .05); }); }); } catch {} };
     const buzz = () => { if (TS().vib && navigator.vibrate) try { navigator.vibrate(60); } catch {} };
     const addErr = (W, k, said) => { if (W.ek) return; W.ek = k; T.err.push({ abs: W.abs, wi: W.wi, r: W.t, s: said || '', k }); };
-    const step = () => { const P = T.W[T.i]; if (P && P.last) traOf(P.abs).forEach(a => a.classList.add('done')); T.i++; T.miss = ''; T.pend = ''; prog(); follow(); if (T.i % 5 === 0) savePos(); if (T.i >= T.W.length) setTimeout(() => finish(), 350); };
+    const step = () => { const P = T.W[T.i]; document.querySelectorAll('#trv .trw.lst').forEach(e => e.classList.remove('lst')); if (P && P.el) P.el.classList.add('lst'); if (P && P.last) traOf(P.abs).forEach(a => a.classList.add('done')); T.i++; T.miss = ''; T.pend = ''; prog(); follow(); if (T.i % 5 === 0) savePos(); if (T.i >= T.W.length) setTimeout(() => finish(), 350); };
     const markBad = (W, said) => { addErr(W, 'b', said); W.el.classList.add('bad', 'ok'); buzz(); msg(`قلت «${esc(said)}» والصح <b>${esc(W.t)}</b>`, 'er'); };
     const markSkip = W => { addErr(W, 's'); W.el.classList.add('skip', 'ok'); buzz(); msg(`نسيت <b>${esc(W.t)}</b>`, 'wa'); };
     // ----- المطابقة: تعيد ترتيب كل اللي سمعه المتصفح من بداية الجملة كل مرة، فما يضيع لو المتصفح صحّح كلامه -----
@@ -8593,7 +8602,7 @@ self.onmessage = async e => { const m = e.data;
         else if (TS().strict) { if (!W.ek) { addErr(W, o.k === 'b' ? 'b' : 's', o.said || ''); buzz(); } W.el.classList.add('try'); msg(o.k === 'b' ? `مو «${esc(o.said)}»، حاول مرة ثانية أو اضغط «تلميح»` : 'فيه كلمة قبلها، ارجع لها أو اضغط «تلميح»', 'er'); setTimeout(() => W.el.classList.remove('try'), 900); return false; }
         else if (o.k === 'b') markBad(W, String(o.said).replace(/[^ء-يً-ْ]/g, '')); else markSkip(W);
         step(); if (T.done) return true; } return true; };
-    const heard = t => { const h = $('trhd'); if (!h) return; const w = String(t || '').trim().split(/\s+/).filter(Boolean).slice(-9).join(' '); h.textContent = w ? 'أسمع: ' + w : ''; clearTimeout(heard.t); heard.t = setTimeout(() => { h.textContent = ''; }, 3500); };
+    const heard = t => { const h = $('trlivet'), L = $('trlive'); if (!h) return; const w = String(t || '').trim().split(/\s+/).filter(Boolean).slice(-3).join(' '); h.textContent = w; L.classList.toggle('on', !!w); clearTimeout(heard.t); heard.t = setTimeout(() => { h.textContent = ''; L.classList.remove('on'); }, 2500); };
     const onRes = e => { T.fz = T.fz || {}; for (let r = e.resultIndex; r < e.results.length; r++) { const res = e.results[r], words = String(res[0].transcript || '').trim().split(/\s+/).filter(Boolean); if (res.isFinal && T.fz[r] === res[0].transcript) continue; heard(res[0].transcript); T.curR = r; T.conf = res.isFinal && typeof res[0].confidence === 'number' ? res[0].confidence : 0;
         if (T.rb[r] == null) T.rb[r] = T.i; const base = Math.min(T.rb[r], T.i), fin = !!res.isFinal;
         let A = align(words, base, fin);
@@ -8602,7 +8611,7 @@ self.onmessage = async e => { const m = e.data;
         commit(A.ops, words, fin); T.any = T.any || A.ops.length > 0;
         if (fin) { T.rb[r] = null; T.fz[r] = res[0].transcript; if (A.unk >= 2 && !T.done) msg('ما ضبطت معي. أعد الكلمة المحددة بهدوء، أو اضغط «تلميح»', 'in'); } } };
 
-    const micUI = () => { const b = $('trmic'), lis = !!T.rec && T.want; const act = !!(T.want && T.on); if (T.wasAct && !act && !T.done) { if (!T.manStop) { tone('stop'); buzz(); } } T.wasAct = act; T.manStop = 0; b.setAttribute('aria-pressed', String(lis)); b.classList.toggle('pz', T.on && !lis && !T.done); b.setAttribute('aria-label', lis ? 'إيقاف مؤقت' : 'ابدأ التسميع'); };
+    const micUI = () => { const b = $('trmic'), lis = !!T.rec && T.want; const act = !!(T.want && T.on); if (!T.wasAct && act && !T.done) tone('start'); if (T.wasAct && !act && !T.done) { if (!T.manStop) { tone('stop'); buzz(); } } T.wasAct = act; T.manStop = 0; b.setAttribute('aria-pressed', String(lis)); b.classList.toggle('pz', T.on && !lis && !T.done); b.setAttribute('aria-label', lis ? 'إيقاف مؤقت' : 'ابدأ التسميع'); };
     // التعرّف الدقيق: نموذج قرآني على جهازك بنفس واجهة التعرّف في المتصفح، فتنطبق عليه نفس قواعد العدل
     const RDB = (() => { let p = null; const db = () => p || (p = new Promise((res, rej) => { const q = indexedDB.open('sidra-rec', 1); q.onupgradeneeded = () => q.result.createObjectStore('r', { keyPath: 'id' }); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }));
       const tx = (m, f) => db().then(d => new Promise((res, rej) => { const t = d.transaction('r', m), o = f(t.objectStore('r')); t.oncomplete = () => res(o && o.result); t.onerror = () => rej(t.error); }));
