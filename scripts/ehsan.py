@@ -1,5 +1,5 @@
 # Fetches live numbers for featured Ehsan cases and writes ehsan.json (run by GitHub Actions).
-import json, re, urllib.request, datetime
+import json, re, urllib.request, urllib.error, datetime
 CASES = {"P84158": "https://ehsan.sa/projects/0/83160", "P84081": "https://ehsan.sa/projects/0/83082"}
 # cases set by the owner from the site's control panel (public read; only the admin can write)
 try:
@@ -44,6 +44,15 @@ for no, url in CASES.items():
             raise ValueError("numbers look wrong")
         out["cases"][no] = {"got": num(got.group(1)), "left": num(left.group(1)), "asof": out["updated"]}
         print(no, out["cases"][no])
+    except urllib.error.HTTPError as e:
+        # 404/410 = the case was closed and removed from Ehsan: keep the last numbers, mark it ended
+        print(no, "HTTP", e.code)
+        prev = dict(old.get("cases", {}).get(no, {}))
+        if e.code in (404, 410):
+            prev.update({"ended": True, "done": True, "checked": out["updated"]})
+            out["cases"][no] = prev
+        elif prev:
+            out["cases"][no] = prev
     except Exception as e:
         print(no, "FAILED:", e)
         if no in old.get("cases", {}):
