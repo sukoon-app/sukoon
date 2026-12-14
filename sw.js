@@ -30,7 +30,7 @@ self.addEventListener('fetch', e => {
 });
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { title: 'سدرة', body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'سدرة', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || undefined, renotify: !!d.tag, dir: 'rtl', lang: 'ar', data: { url: d.url || './#/home' } }));
+  e.waitUntil(self.registration.showNotification(d.title || 'سدرة', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || undefined, renotify: !!d.tag, dir: 'rtl', lang: 'ar', vibrate: /^(adhan|iftar|suhoor)/.test(d.tag || '') ? [300, 150, 300, 150, 300] : [120, 80, 120], timestamp: Date.now(), data: { url: d.url || './#/home' } }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close(); const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
