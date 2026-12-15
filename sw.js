@@ -1,5 +1,5 @@
 // سدرة: service worker (offline basics, share-to-Wamda, push notifications)
-const V = 'sukoon-v5';
+const V = 'sukoon-v6';
 const STATIC = /\/(fonts|images|tafsir|frames|adhan|js)\/|\.(png|jpg|jpeg|svg|webp|woff2?|ttf|mp3)$/;
 const PRE = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'quran.json', 'fonts/kfgqpc-hafs.ttf', 'duas.json', 'adiya.json', 'fadail.json', 'ibadat.json', 'more.json', 'lib.json', 'quiz.json', 'stories.json', 'topics.json', 'dawah.json', 'clips.json', 'i18n.json', 'fonts/amiri-quran.woff2', 'fonts/scheherazade.woff2'];
 const SKIP = /(version|ehsan|gold)\.json$|\/videos\//;
@@ -30,7 +30,7 @@ self.addEventListener('fetch', e => {
 });
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { title: 'سدرة', body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'سدرة', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || undefined, renotify: !!d.tag, dir: 'rtl', lang: 'ar', vibrate: /^(adhan|iftar|suhoor)/.test(d.tag || '') ? [300, 150, 300, 150, 300] : [120, 80, 120], timestamp: Date.now(), data: { url: d.url || './#/home' } }));
+  e.waitUntil(self.registration.showNotification(d.title || 'سدرة', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || undefined, renotify: !!d.tag, dir: 'rtl', lang: 'ar', data: { url: d.url || './#/home' } }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close(); const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
