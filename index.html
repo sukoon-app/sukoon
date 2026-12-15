@@ -2457,6 +2457,27 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
 .hmcase .hcn{margin:6px 0 2px;font-size:14px}.hmcase small{font-size:11.5px;color:var(--mute)}.hmcase .row{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
 .hmcase .hcdone{display:inline-block;margin-inline-start:6px;padding:2px 10px;border-radius:999px;background:#2f7d4f;color:#fff;font-size:12px;font-weight:700}.hmcase .done .bar i{background:#2f7d4f}
 @media(max-width:480px){.hmcase .hcin{grid-template-columns:76px 1fr}.hmcase .hcimg{width:76px;height:76px}}
+
+.trv.h4 .trw.hh:not(.ok):not(.peek),.trv.h5 .tra.alt .trw:not(.ok):not(.peek),.trv .tra.hx .trw:not(.ok):not(.peek){color:transparent!important;text-shadow:none!important;opacity:1}
+.trv .tra.sx .trw:not(.ok):not(.peek){color:inherit!important;text-shadow:none!important;background:none!important}
+.trv.h1 .trw:not(.ok):not(.peek):not(.cur),.trv.h2 .trw:not(.ok):not(.peek):not(.f):not(.cur),.trv.h3 .trw.gh:not(.ok):not(.peek):not(.cur),.trv.h4 .trw.hh:not(.ok):not(.peek):not(.cur),.trv.h5 .tra.alt .trw:not(.ok):not(.peek):not(.cur),.trv .tra.hx .trw:not(.ok):not(.peek):not(.cur){background:linear-gradient(90deg,color-mix(in srgb,var(--tra) 30%,transparent),color-mix(in srgb,var(--tra) 30%,transparent)) center 82%/86% 1.5px no-repeat;border-radius:0}
+.trv.h4 .trn,.trv.h5 .trn{visibility:visible!important;opacity:1!important}
+.trv .tra.hx .trn{opacity:.75}
+.trpgh{display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px}
+.trpgh>span{overflow:visible!important;text-overflow:clip!important;white-space:nowrap}
+.trpgh small{order:3;flex-basis:100%;text-align:center;margin-top:-2px}
+.trpgQ{padding:6px 2px 14px;border-bottom:0}
+.trqh{margin:2px auto 14px;max-width:300px;padding:9px 14px;border-radius:999px;text-align:center;background:color-mix(in srgb,var(--tra) 38%,#071510);color:#fff;font-family:Amiri,serif;line-height:1.25}
+.trqh b{display:block;font:700 22px/1.3 Amiri,serif}
+.trqh small{display:block;font:400 13px/1.5 system-ui,sans-serif;color:#e3cb86}
+.trqs{margin:14px 0 8px;padding:9px 10px;border:1px solid rgba(138,109,43,.4);border-radius:14px;text-align:center;background:rgba(201,178,124,.12);line-height:1.35}
+.trqs b{display:block;font:700 23px/1.4 Amiri,serif}
+.trqs small{display:block;font:400 13px/1.5 system-ui,sans-serif;opacity:.7}
+.trv .trn.trnq{display:inline!important;width:auto!important;height:auto!important;vertical-align:baseline!important;margin:0 .05em!important;font-family:"Sukoon Quran",Amiri,serif!important;font-size:.92em!important;color:var(--trmk)!important;white-space:nowrap}
+.trv.dk .trqs{border-color:rgba(214,184,102,.35);background:rgba(214,184,102,.08)}
+.trtg.trcol{flex-wrap:wrap;gap:8px}.trtg.trcol>.trpp{flex-wrap:wrap}
+.trhm button{flex:1 1 30%}
+.tracts.trhx{margin-top:8px}
 </style>
 </head>
 <body>
@@ -7163,7 +7184,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797338811'; let pend = false;
+  const BUILD = '1797339491'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -8777,11 +8798,15 @@ self.onmessage = async e => { const m = e.data;
     const EYE = ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>ظاهر</span>',
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><path d="M4 4l16 16"/></svg><span>مخفي</span>',
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h7M4 12h4M4 17h6"/></svg><span>أوائل الآيات</span>',
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h3v-3H4zM10.5 18h3v-6h-3zM17 18h3V9h-3z"/></svg><span>تدريجي</span>'];
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h3v-3H4zM10.5 18h3v-6h-3zM17 18h3V9h-3z"/></svg><span>تدريجي</span>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 13h8M4 18h6"/><path d="M15 13h5M13 18h7" stroke-dasharray="2 2.4"/></svg><span>نصف الآية</span>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 16h16"/><path d="M4 11h16M4 21h16" stroke-dasharray="2 2.4"/></svg><span>آية وآية</span>'];
+    const HMN = [['ظاهر', 'الآيات ظاهرة، والكلمة اللي تقرأها تتحدد'], ['مخفي', 'الآيات كلها مخفية وتنكشف مع قراءتك'], ['أوائل الآيات', 'تظهر أول كلمة من كل آية بس'], ['تدريجي', ''], ['نصف الآية', 'النصف الأول من كل آية ظاهر، والنصف الثاني مخفي'], ['آية وآية', 'آية ظاهرة وآية مخفية بالتناوب']];
+    const ghSync = () => { if (TS().hide !== 3) return; const r = grRound(); T.W.forEach((W, n) => W.el && W.el.classList.toggle('gh', GORD[n % 4] < r)); };
     const T = { on: false, L: [], W: [], i: 0, err: [], rec: null, want: false, pend: '', miss: '', t0: 0, proc: {}, lock: null, done: false, saved: false };
     const cur = () => T.W[T.i];
     const msg = (h, cls) => { const m = $('trmsg'); m.className = 'trmsg ' + (cls || ''); m.innerHTML = h || ''; clearTimeout(msg.t); if (h) msg.t = setTimeout(() => { m.innerHTML = ''; m.className = 'trmsg'; }, 4200); };
-    const look = () => { const S = TS(); V.classList.toggle('h0', S.hide === 0); V.classList.toggle('h1', S.hide === 1); V.classList.toggle('h2', S.hide === 2); V.classList.toggle('h3', S.hide === 3); V.classList.toggle('dk', !!S.dark); V.dataset.th = S.th || 'g'; V.dataset.pp = S.pp || 'i'; V.style.setProperty('--trfs', [22, 26, 30, 35, 40][S.fs] + 'px'); $('treye').innerHTML = EYE[S.hide]; };
+    const look = () => { const S = TS(); V.classList.toggle('h0', S.hide === 0); V.classList.toggle('h1', S.hide === 1); V.classList.toggle('h2', S.hide === 2); V.classList.toggle('h3', S.hide === 3); V.classList.toggle('h4', S.hide === 4); V.classList.toggle('h5', S.hide === 5); V.classList.toggle('dk', !!S.dark); V.dataset.th = S.th || 'g'; V.dataset.pp = S.pp || 'i'; V.style.setProperty('--trfs', [22, 26, 30, 35, 40][S.fs] + 'px'); $('treye').innerHTML = EYE[S.hide] || EYE[1]; };
     const JZN = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر', 'الحادي عشر', 'الثاني عشر', 'الثالث عشر', 'الرابع عشر', 'الخامس عشر', 'السادس عشر', 'السابع عشر', 'الثامن عشر', 'التاسع عشر', 'العشرون', 'الحادي والعشرون', 'الثاني والعشرون', 'الثالث والعشرون', 'الرابع والعشرون', 'الخامس والعشرون', 'السادس والعشرون', 'السابع والعشرون', 'الثامن والعشرون', 'التاسع والعشرون', 'الثلاثون'];
     const ROS = cx => `<g transform="translate(${cx} 35)"><circle r="23" fill="var(--fr3)"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(d => `<ellipse rx="6" ry="15" transform="rotate(${d}) translate(0 -9)" fill="var(--fr2)" stroke="var(--frd)" stroke-width=".8"/>`).join('')}<circle r="6" fill="var(--fr3)" stroke="var(--frd)" stroke-width="1"/></g>`;
     const FRAME = (w, inner) => `<svg class="trfr" viewBox="0 0 ${w} 70" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="trvine${w}" width="40" height="70" patternUnits="userSpaceOnUse"><path d="M0 35 C10 10 30 10 40 35 M0 35 C10 60 30 60 40 35" fill="none" stroke="#fff" stroke-width="2.2" opacity=".9"/><circle cx="20" cy="17" r="2.6" fill="var(--fr2)"/><circle cx="20" cy="53" r="2.6" fill="var(--fr2)"/></pattern></defs><rect x="1.5" y="1.5" width="${w - 3}" height="67" fill="var(--fr1)" stroke="var(--frd)" stroke-width="2"/><rect x="5" y="5" width="${w - 10}" height="60" fill="url(#trvine${w})" stroke="var(--frd)" stroke-width=".8"/>${inner}</svg>`;
@@ -8789,6 +8814,8 @@ self.onmessage = async e => { const m = e.data;
     const shead = name => `<div class="trhs2">${BAND(600, 66, `<use href="#trros" x="58" y="9" width="64" height="48"/><use href="#trros" x="478" y="9" width="64" height="48"/><path d="M170 33 192 9H408L430 33 408 57H192Z" fill="var(--trpaper)" stroke="var(--frd)" stroke-width="2"/><path d="M178 33 196 14H404L422 33 404 52H196Z" fill="none" stroke="var(--fr1)" stroke-width="1"/>`)}<span>سُورَةُ ${esc(name)}</span></div>`;
     const pfoot = p => `<div class="trpf">${BAND(150, 46, `<path d="M40 23 52 9H98L110 23 98 37H52Z" fill="var(--trpaper)" stroke="var(--frd)" stroke-width="1.6"/>`)}<span>${ar(p)}</span></div>`;
     // الحفظ التدريجي: ٤ مراحل، كل مرحلة تخفي ربع زيادة من الكلمات
+    const hcls = (wi, n) => (wi === 0 ? ' f' : '') + (n > 1 && wi >= Math.ceil(n / 2) ? ' hh' : '');
+    const applyHx = () => { const H = T.hx || {}; $('trtext').querySelectorAll('.tra[data-abs]').forEach(e => { const v = H[e.dataset.abs]; e.classList.toggle('hx', v === 'h'); e.classList.toggle('sx', v === 's'); }); };
     const GORD = [0, 2, 1, 3], grKey = () => T.L.length ? T.L[0] + '-' + T.L[T.L.length - 1] : '';
     const grRound = () => Math.min(4, Math.max(1, (store.get('sk-trgr', {}) || {})[grKey()] || 1));
     const renderFlow = () => { const L = T.L; let h = '', ps = -1, pp = -1, k = 0; T.W = []; T.curEl = null; const gr = TS().hide === 3 ? grRound() : 0;
@@ -8797,8 +8824,8 @@ self.onmessage = async e => { const m = e.data;
       L.forEach((abs, ai) => { const [s, a] = absSA(abs), pg = pageOfSA(s, a);
         if (pg !== pp || (ai > 0 && L[ai - 1] !== abs - 1)) { close(); pp = pg; h += `<section class="trpg"><div class="trpgh"><span>الجُزْءُ ${JZN[juzOf(abs) - 1]}</span><small>صفحة ${pg % 2 ? 'يمنى' : 'يسرى'}</small><span>${esc(SN(s))}</span></div><div class="trpgb">`; ps = -1; }
         if (s !== ps) { if (a === 1) { h += shead(SN(s)); if (s !== 0 && s !== 8) h += '<div class="trbs">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>'; } ps = s; }
-        const ws = Q[s][2][a - 1].split(/\s+/).filter(t => spoken(t)); h += `<span class="tra" data-abs="${abs}">`;
-        ws.forEach((t, wi) => { T.W.push({ abs, s, a, wi, t, F: forms(t), last: wi === ws.length - 1 }); h += `<span class="trw${wi === 0 ? ' f' : ''}${GORD[k % 4] < gr ? ' gh' : ''}" data-k="${k++}">${esc(t)}</span> `; });
+        const ws = Q[s][2][a - 1].split(/\s+/).filter(t => spoken(t)); h += `<span class="tra${a % 2 ? '' : ' alt'}" data-abs="${abs}">`;
+        ws.forEach((t, wi) => { T.W.push({ abs, s, a, wi, t, F: forms(t), last: wi === ws.length - 1 }); h += `<span class="trw${hcls(wi, ws.length)}${GORD[k % 4] < gr ? ' gh' : ''}" data-k="${k++}">${esc(t)}</span> `; });
         h += `<span class="trn" aria-label="الآية ${a}"><svg viewBox="0 0 40 40"><use href="#trmd"/><text x="20" y="21">${ar(a)}</text></svg></span></span> `; });
       close(); $('trtext').innerHTML = h; const els = $('trtext').querySelectorAll('.trw'); T.W.forEach((w, n) => { w.el = els[n]; }); };
     // ----- صفحات المصحف بأسطرها الـ١٥: كل آية في سطورها حسب بيانات مجمع الملك فهد (رقم الصفحة وسطر البداية والنهاية) -----
@@ -8823,7 +8850,7 @@ self.onmessage = async e => { const m = e.data;
         for (let abs = a0; abs <= a1; abs++) { const [s0, a] = absSA(abs), [, ls, le] = ML[abs - 1];
           if (a === 1) { if (s0 === 8) toks.hd[ls - 1] = { k: 's', s: s0 }; else if (s0 === 0) toks.hd[ls - 1] = { k: 's', s: s0 }; else { toks.hd[ls - 2] = { k: 's', s: s0 }; toks.hd[ls - 1] = { k: 'b' }; } }
           const ws = Q[s0][2][a - 1].split(/\s+/).filter(t => spoken(t)), on = inL.has(abs);
-          ws.forEach((t, wi) => toks.push({ abs, s: s0, a, wi, t, w: mw(t), lo: ls, hi: wi === 0 ? ls : le, on, last: wi === ws.length - 1 }));
+          ws.forEach((t, wi) => toks.push({ abs, s: s0, a, wi, t, n: ws.length, w: mw(t), lo: ls, hi: wi === 0 ? ls : le, on, last: wi === ws.length - 1 }));
           toks.push({ abs, s: s0, a, mk: 1, w: MKW, lo: le, hi: le, on }); }
         // أسطر المصحف الحقيقية: بداية كل سطر بالكلمة (بيانات Quran.com، طبعة مصحف المدينة ١٤٢١)
         const exact = () => { const S = MWD && MWD[p]; if (!S || !S.length) return null; const idx = S.map(([l, abs, wi]) => toks.findIndex(t => t.abs === abs && (wi < 0 ? t.mk : !t.mk && t.wi === wi))); if (idx.some((x, i) => x < 0 || (i && x <= idx[i - 1])) || idx[0] !== 0) return null;
@@ -8836,9 +8863,9 @@ self.onmessage = async e => { const m = e.data;
           if (hd) { h += hd.k === 's' ? shead(SN(hd.s)) : '<div class="trbs">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>'; continue; }
           const seg = byLine[l]; if (!seg) continue; const [a, b] = seg, w = R.pre[b] - R.pre[a] + R.sp * (b - a - 1); maxEm = Math.max(maxEm, w);
           let lh = '', cabs = -1;
-          for (let i = a; i < b; i++) { const t = toks[i]; if (t.abs !== cabs) { if (cabs > 0) lh += '</span>'; cabs = t.abs; lh += `<span class="tra${t.on ? '' : ' done xo'}" data-abs="${t.abs}">`; }
+          for (let i = a; i < b; i++) { const t = toks[i]; if (t.abs !== cabs) { if (cabs > 0) lh += '</span>'; cabs = t.abs; lh += `<span class="tra${t.on ? '' : ' done xo'}${t.a % 2 ? '' : ' alt'}" data-abs="${t.abs}">`; }
             if (t.mk) lh += `<span class="trn${t.on ? '' : ' xo'}" aria-label="الآية ${t.a}"><svg viewBox="0 0 40 40"><use href="#trmd"/><text x="20" y="21">${ar(t.a)}</text></svg></span>`;
-            else if (t.on) { T.W.push({ abs: t.abs, s: t.s, a: t.a, wi: t.wi, t: t.t, F: forms(t.t), last: t.last }); lh += `<span class="trw${t.wi === 0 ? ' f' : ''}${GORD[k % 4] < gr ? ' gh' : ''}" data-k="${k++}">${esc(t.t)}</span>`; }
+            else if (t.on) { T.W.push({ abs: t.abs, s: t.s, a: t.a, wi: t.wi, t: t.t, F: forms(t.t), last: t.last }); lh += `<span class="trw${hcls(t.wi, t.n)}${GORD[k % 4] < gr ? ' gh' : ''}" data-k="${k++}">${esc(t.t)}</span>`; }
             else lh += `<span class="trw ok xo">${esc(t.t)}</span>`; }
           if (cabs > 0) lh += '</span>';
           h += `<div class="trln${p <= 2 || (w < R.Wt * .45) ? ' c' : ''}">${lh}</div>`; }
@@ -8846,7 +8873,21 @@ self.onmessage = async e => { const m = e.data;
       $('trtext').innerHTML = h; T.lineEm = maxEm; const els = $('trtext').querySelectorAll('.trw:not(.xo)'); T.W.forEach((w, n) => { w.el = els[n]; }); fitLines(); return true; };
     const fitLines = () => { const box = $('trtext'); if (!box || !T.lineEm) return; const wpx = box.clientWidth - 8, user = [22, 26, 30, 35, 40][TS().fs]; const px = Math.max(12, Math.min(user, Math.floor(wpx / T.lineEm * 0.985))); box.style.setProperty('--trlfs', px + 'px'); };
     try { new ResizeObserver(() => { if (!V.hidden && T.lineEm) fitLines(); }).observe($('trbody')); } catch {}
-    const render = () => { if (TS().lay !== 'f' && ML && Q) { try { if (renderLines()) return; } catch (e) { console.error(e); } } T.lineEm = 0; $('trtext').style.removeProperty('--trlfs'); renderFlow(); };
+    // نفس شكل صفحة القرآن في الموقع: بطاقة الصفحة والجزء، بطاقة السورة، والنص متصل بعلامات ﴿١﴾
+    const renderQ = () => { const L = T.L; let h = '', ps = -1, pp = -1, k = 0; T.W = []; T.curEl = null; const gr = TS().hide === 3 ? grRound() : 0;
+      const qLab = p => { const a0 = PG[p - 1], a1 = p < 604 ? PG[p] : lastAbs() + 1; const kq = HQ.findIndex(x => x >= a0 && x < a1); const hz = kq >= 0 ? { h: Math.floor(kq / 4) + 1, q: kq % 4 } : hizbOf(a0); return `${QTR[hz.q]}الحزب ${ar(hz.h)}`; };
+      const close = () => { if (pp > 0) h += '</div></section>'; };
+      L.forEach((abs, ai) => { const [s, a] = absSA(abs), pg = pageOfSA(s, a);
+        if (pg !== pp || (ai > 0 && L[ai - 1] !== abs - 1)) { close(); pp = pg; h += `<section class="trpg trpgQ" data-p="${pg}"><div class="trqh"><b>صفحة ${ar(pg)}</b><small>الجزء ${ar(juzOf(abs))} · ${qLab(pg)}</small></div><div class="trpgb trqb">`; ps = -1; }
+        if (s !== ps) { if (a === 1) { h += `<div class="trqs"><b>سورة ${esc(SN(s))}</b><small>${Q[s][1] ? 'مكية' : 'مدنية'} · آياتها ${ar(Q[s][2].length)}</small></div>`; if (s !== 0 && s !== 8) h += '<div class="trbs">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>'; } ps = s; }
+        const ws = Q[s][2][a - 1].split(/\s+/).filter(t => spoken(t)); h += `<span class="tra${a % 2 ? '' : ' alt'}" data-abs="${abs}">`;
+        ws.forEach((t, wi) => { T.W.push({ abs, s, a, wi, t, F: forms(t), last: wi === ws.length - 1 }); h += `<span class="trw${hcls(wi, ws.length)}${GORD[k % 4] < gr ? ' gh' : ''}" data-k="${k++}">${esc(t)}</span> `; });
+        h += `<span class="trn trnq" aria-label="الآية ${a}">﴿${ar(a)}﴾</span></span> `; });
+      close(); $('trtext').innerHTML = h; const els = $('trtext').querySelectorAll('.trw'); T.W.forEach((w, n) => { w.el = els[n]; }); };
+    const render = () => { const lay = TS().lay || 'q';
+      if (lay === 'm' && ML && Q) { try { if (renderLines()) { applyHx(); return; } } catch (e) { console.error(e); } }
+      let ok = false; if (lay === 'q' && Q) { try { renderQ(); ok = true; } catch (e) { console.error(e); } }
+      if (!ok) renderFlow(); T.lineEm = 0; $('trtext').style.removeProperty('--trlfs'); applyHx(); };
     const traOf = abs => [...$('trtext').querySelectorAll(`.tra[data-abs="${abs}"]`)];
     const prog = () => { const n = T.W.length || 1, d = T.i, e = T.err.filter(x => x.k === 'b' || x.k === 's').length, u = T.err.filter(x => x.k === 'u').length; $('trpbi').style.width = (d / n * 100) + '%';
       const W = cur(); if (W) $('trts').textContent = `سورة ${SN(W.s)}، الآية ${ar(W.a)} · ${ar(d)} من ${ar(T.W.length)} كلمة${e ? ' · ' + (e === 1 ? 'خطأ واحد' : e === 2 ? 'خطآن' : ar(e) + (e <= 10 ? ' أخطاء' : ' خطأ')) : ''}${u ? ' · ' + ar(u) + ' غير واضحة' : ''}`;
@@ -8975,7 +9016,7 @@ self.onmessage = async e => { const m = e.data;
         ${E.length ? `<div class="trel">${E.map(x => `<div><p>${errLine(x)}</p><button type="button" data-play="${x.abs}" aria-label="استمع للآية"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>`).join('')}</div>` : ''}
         <div class="tracts">${E.length ? `<button type="button" class="trbtn pri" data-again="err">سمّع الأخطاء بس</button>` : ''}<button type="button" class="trbtn" data-again="all">أعد التسميع</button>${contig && T.L[T.L.length - 1] < lastAbs() ? `<button type="button" class="trbtn${E.length ? '' : ' pri'}" data-again="next">اللي بعدها</button>` : ''}<button type="button" class="trbtn" data-again="exit">خروج</button></div></div>`);
       micUI(); pageUI(); };
-    const open = (L, opts) => { if (!L || !L.length) return; Promise.all([loadQ(), loadML(), (document.fonts && document.fonts.load ? document.fonts.load('30px "Sukoon Quran"').catch(() => {}) : 0)]).then(() => { stopRec(); clearInterval(T.rti); Object.assign(T, { rt0: 0, racc: 0, on: false, L, i: 0, err: [], pend: '', miss: '', missR: '', missN: 0, t0: 0, done: false, saved: false, any: false, sel: 0, restarts: 0, lastRes: 0, rb: {}, el: 0 }); sheetClose(); msg('');
+    const open = (L, opts) => { if (!L || !L.length) return; Promise.all([loadQ(), loadML(), (document.fonts && document.fonts.load ? document.fonts.load('30px "Sukoon Quran"').catch(() => {}) : 0)]).then(() => { stopRec(); clearInterval(T.rti); Object.assign(T, { hx: {}, rt0: 0, racc: 0, on: false, L, i: 0, err: [], pend: '', miss: '', missR: '', missN: 0, t0: 0, done: false, saved: false, any: false, sel: 0, restarts: 0, lastRes: 0, rb: {}, el: 0 }); sheetClose(); msg('');
       render(); look(); $('trtt').textContent = label(L); V.hidden = false; document.body.classList.add('trvon'); $('trbody').scrollTop = 0; prog();
       if (!history.state || !history.state.trv) history.pushState({ trv: 1 }, '', location.href);
       if (!(opts && opts.fresh)) restorePos(); else clearPos();
@@ -9027,7 +9068,8 @@ self.onmessage = async e => { const m = e.data;
         <p class="trnote">الألوان للأحكام اللي علاماتها مكتوبة في رسم المصحف: المد والغنة والقلقلة والإقلاب والإدغام والإخفاء. اسمعها من الحصري المجوّد عشان تضبط النطق.</p>
         <div class="tracts"><button type="button" class="trbtn pri" data-tjp="${abs}">اسمعها مجوّدة (الحصري)</button></div>
         <div class="tracts"><button type="button" class="trbtn" data-ayj="-1"${abs <= 1 ? ' disabled' : ''}>الآية اللي قبل</button><button type="button" class="trbtn" data-ayj="1"${abs >= lastAbs() ? ' disabled' : ''}>الآية اللي بعد</button></div>`); T.sel = abs; };
-    const ayMenu = abs => { T.sel = abs; sheet(`<h3 class="trsh">${ayHead(abs)}<button type="button" data-shx aria-label="إغلاق">×</button></h3><div class="tracts"><button type="button" class="trbtn pri" data-am="lis">استمع لها</button><button type="button" class="trbtn" data-am="taf">التفسير</button><button type="button" class="trbtn" data-am="taj">التجويد</button></div>`); };
+    const isHid = abs => { const v = (T.hx || {})[abs]; if (v) return v === 'h'; const m = TS().hide, a = absSA(abs)[1]; return m === 1 || (m === 5 && a % 2 === 0); };
+    const ayMenu = abs => { T.sel = abs; const hd = isHid(abs); sheet(`<h3 class="trsh">${ayHead(abs)}<button type="button" data-shx aria-label="إغلاق">×</button></h3><div class="tracts"><button type="button" class="trbtn pri" data-am="lis">استمع لها</button><button type="button" class="trbtn" data-am="taf">التفسير</button><button type="button" class="trbtn" data-am="taj">التجويد</button></div><div class="tracts trhx"><button type="button" class="trbtn" data-am="hid">${hd ? 'أظهر هذه الآية' : 'أخفِ هذه الآية'}</button><button type="button" class="trbtn" data-am="hidr">أخفِ من هنا للنهاية</button>${Object.keys(T.hx || {}).length ? '<button type="button" class="trbtn" data-am="clr">رجّع الكل مثل ما كان</button>' : ''}</div>`); };
     $('trlis').addEventListener('click', () => listen(tgt()));
     $('trtaf').addEventListener('click', () => { pauseMic(); tafsir(tgt()); });
     $('trtaj').addEventListener('click', () => { pauseMic(); tajweed(tgt()); });
@@ -9044,7 +9086,7 @@ self.onmessage = async e => { const m = e.data;
     const TMRS = [0, 5, 10, 15, 20, 30];
     const tmrRow = () => `<label class="trtg"><span>إظهار المؤقت<small>إذا قفلته يختفي ويوقف العدّ التنازلي</small></span><input type="checkbox" data-clk ${TS().clk === 0 ? '' : 'checked'}></label><div class="trtg"><span>مؤقت التسميع<small>عدّ تنازلي، ولما يخلص الوقت يطلع لك النتيجة</small></span></div><div class="trtmr">${TMRS.map(m => `<button type="button" data-tmr="${m}" aria-pressed="${(TS().tmr || 0) === m}">${m ? ar(m) + ' د' : 'بدون'}</button>`).join('')}</div>`;
     $('trclk').addEventListener('click', () => sheet(`<h3 class="trsh">المؤقت<button type="button" data-shx aria-label="إغلاق">×</button></h3><div class="trpp trclksw"><button type="button" data-clksw="1" aria-pressed="${TS().clk !== 0}">شغّال</button><button type="button" data-clksw="0" aria-pressed="${TS().clk === 0}">مطفي</button></div><p class="trsub">وقت التسميع الحين: ${fmt(T.el || 0)}. يحسب بس والمايك شغّال.</p>${tmrRow()}`));
-    $('treye').addEventListener('click', () => { const S = TS(); setTS({ hide: (S.hide + 1) % 4 }); look(); if (TS().hide === 3) { const r = grRound(); T.W.forEach((W, n) => W.el.classList.toggle('gh', GORD[n % 4] < r)); msg(`حفظ تدريجي: المرحلة ${ar(r)} من ٤، مخفي ${ar(r * 25)}٪ من الكلمات. كل ما سمّعت بدقة ٩٠٪ أو أكثر تنتقل للمرحلة اللي بعدها`, 'in'); return; } msg(['الآيات ظاهرة، والكلمة اللي تقرأها تتحدد', 'الآيات مخفية وتنكشف مع قراءتك', 'تظهر أول كلمة من كل آية بس'][TS().hide], 'in'); });
+    $('treye').addEventListener('click', () => { const S = TS(); setTS({ hide: ((+S.hide || 0) + 1) % 6 }); look(); if (TS().hide === 3) { const r = grRound(); T.W.forEach((W, n) => W.el.classList.toggle('gh', GORD[n % 4] < r)); msg(`حفظ تدريجي: المرحلة ${ar(r)} من ٤، مخفي ${ar(r * 25)}٪ من الكلمات. كل ما سمّعت بدقة ٩٠٪ أو أكثر تنتقل للمرحلة اللي بعدها`, 'in'); return; } msg(HMN[TS().hide][1] + (TS().hide ? '. واضغط رقم أي آية عشان تخفيها أو تظهرها لحالها' : ''), 'in'); });
     $('trcog').addEventListener('click', () => { const S = TS(); sheet(`<h3 class="trsh">إعدادات التسميع<button type="button" data-shx aria-label="إغلاق">×</button></h3>
       <label class="trtg"><span>توقف عند الخطأ<small>ما ينتقل للكلمة اللي بعدها لين تقولها صح</small></span><input type="checkbox" id="tro1" ${S.strict ? 'checked' : ''}></label>
       ${tmrRow()}
@@ -9052,7 +9094,8 @@ self.onmessage = async e => { const m = e.data;
       <label class="trtg"><span>صوت عند البدء والإيقاف والنهاية</span><input type="checkbox" id="tro4" ${S.snd ? 'checked' : ''}></label>
       <div class="trtg"><span>طريقة التعرّف<small>«دقيق»: نموذج قرآني يشتغل على جهازك وصوتك ما يطلع منه، أبطأ شوي ويحمّل ملف كبير أول مرة</small></span><span class="trpp"><button type="button" data-eng="live" aria-pressed="${(S.eng || 'live') !== 'ai'}">سريع</button><button type="button" data-eng="ai" aria-pressed="${S.eng === 'ai'}">دقيق</button></span></div>
       <label class="trtg"><span>احفظ تسجيل صوتي لتسميعي<small>يشتغل مع التعرّف «الدقيق». التسجيل ينحفظ على جهازك بس، ما يترفع ولا يتزامن، وتسمعه أو تحذفه من سجل التسميع</small></span><input type="checkbox" id="tro5" ${S.srec ? 'checked' : ''}></label>
-      <div class="trtg"><span>شكل الصفحة<small>«مثل المصحف» نفس أسطر مصحف المدينة الـ١٥</small></span><span class="trpp"><button type="button" data-lay="m" aria-pressed="${(S.lay || 'm') !== 'f'}">مثل المصحف</button><button type="button" data-lay="f" aria-pressed="${S.lay === 'f'}">نص متصل</button></span></div>
+      <div class="trtg trcol"><span>طريقة الإخفاء<small>وتقدر تضغط رقم أي آية وتخفيها أو تظهرها لحالها</small></span><span class="trpp trhm">${HMN.map(([n], i) => `<button type="button" data-hm="${i}" aria-pressed="${(+S.hide || 0) === i}">${n}</button>`).join('')}</span></div>
+      <div class="trtg trcol"><span>شكل الصفحة<small>«مثل صفحة القرآن» نفس المصحف اللي في قائمة القرآن، و«١٥ سطر» أسطر مصحف المدينة</small></span><span class="trpp"><button type="button" data-lay="q" aria-pressed="${(S.lay || 'q') === 'q'}">مثل صفحة القرآن</button><button type="button" data-lay="m" aria-pressed="${S.lay === 'm'}">١٥ سطر</button><button type="button" data-lay="f" aria-pressed="${S.lay === 'f'}">نص متصل</button></span></div>
       <div class="trtg"><span>لون ورق المصحف</span><span class="trpp"><button type="button" data-pp="i" aria-pressed="${(S.pp || 'i') === 'i'}">عاجي</button><button type="button" data-pp="w" aria-pressed="${S.pp === 'w'}">أبيض</button></span></div>
       <label class="trtg"><span>خلفية داكنة</span><input type="checkbox" id="tro3" ${S.dark ? 'checked' : ''}></label>
       <div class="trtg"><span>لون الترتيل</span><span class="trths">${[['g', 'أخضر'], ['b', 'أزرق'], ['o', 'ذهبي'], ['p', 'بنفسجي'], ['r', 'وردي']].map(([k, n]) => `<button type="button" data-th="${k}" aria-label="${n}" aria-pressed="${(S.th || 'g') === k}"></button>`).join('')}</span></div>
@@ -9065,6 +9108,7 @@ self.onmessage = async e => { const m = e.data;
       const ck = t.closest('input[data-clk]'); if (ck) { setTS({ clk: ck.checked ? 1 : 0 }); clk(); toast(ck.checked ? 'المؤقت ظاهر' : 'المؤقت مقفل'); return; }
       const tb = t.closest('button[data-tmr]'); if (tb) { setTS({ tmr: +tb.dataset.tmr }); $('trsheet').querySelectorAll('button[data-tmr]').forEach(x => x.setAttribute('aria-pressed', String(x === tb))); clk(); toast(+tb.dataset.tmr ? `المؤقت ${ar(+tb.dataset.tmr)} دقائق` : 'بدون مؤقت'); return; }
       const egb = t.closest('button[data-eng]'); if (egb) { const was = !!(T.rec && T.want); if (was) stopRec(); setTS({ eng: egb.dataset.eng }); $('trsheet').querySelectorAll('button[data-eng]').forEach(b => b.setAttribute('aria-pressed', String(b === egb))); toast(egb.dataset.eng === 'ai' ? 'التعرّف الدقيق: اضغط المايك وابدأ' : 'التعرّف السريع'); if (was) startRec(); return; }
+      const hmb = t.closest('button[data-hm]'); if (hmb) { setTS({ hide: +hmb.dataset.hm }); look(); ghSync(); $('trsheet').querySelectorAll('button[data-hm]').forEach(b => b.setAttribute('aria-pressed', String(b === hmb))); const m = HMN[+hmb.dataset.hm]; toast(m[1] || 'حفظ تدريجي: يخفي ربع زيادة كل ما أتقنت'); return; }
       const lyb = t.closest('button[data-lay]'); if (lyb) { setTS({ lay: lyb.dataset.lay }); $('trsheet').querySelectorAll('button[data-lay]').forEach(b => b.setAttribute('aria-pressed', String(b === lyb))); if (T.W.length && !T.done) { const keep = T.i, E = T.err.slice(); render(); T.err = []; for (let q = 0; q < keep; q++) { const W = T.W[q]; W.el.classList.add('ok'); if (W.last) traOf(W.abs).forEach(a => a.classList.add('done')); } E.forEach(x => { const W = T.W.find(w => w.abs === x.abs && w.wi === x.wi); if (W) { W.ek = x.k; W.el.classList.add(x.k === 'b' ? 'bad' : x.k === 's' ? 'skip' : x.k === 'u' ? 'unc' : 'peek'); } T.err.push(x); }); T.i = keep; prog(); follow(); } return; }
       const ppb = t.closest('button[data-pp]'); if (ppb) { setTS({ pp: ppb.dataset.pp }); look(); $('trsheet').querySelectorAll('button[data-pp]').forEach(b => b.setAttribute('aria-pressed', String(b === ppb))); return; }
       const th = t.closest('button[data-th]'); if (th) { setTS({ th: th.dataset.th }); look(); $('trsheet').querySelectorAll('button[data-th]').forEach(b => b.setAttribute('aria-pressed', String(b === th))); return; }
@@ -9072,7 +9116,10 @@ self.onmessage = async e => { const m = e.data;
       const pl = t.closest('[data-play]'); if (pl) return play(+pl.dataset.play);
       const nb = t.closest('[data-ayg],[data-ayt],[data-ayj]'); if (nb) { stopAud(); const d = +(nb.dataset.ayg || nb.dataset.ayt || nb.dataset.ayj), a = Math.max(1, Math.min(lastAbs(), (T.sel || tgt()) + d)); return nb.dataset.ayg ? listen(a) : nb.dataset.ayt ? tafsir(a) : tajweed(a); }
       const tp = t.closest('[data-tjp]'); if (tp) { stopAud(); TA.src = recURL('ar.husarymujawwad', +tp.dataset.tjp); TA.play().catch(() => toast('ما قدرت أشغّل التلاوة، تأكد من النت')); return; }
-      const am = t.closest('[data-am]'); if (am) { const a = T.sel; pauseMic(); return am.dataset.am === 'lis' ? listen(a) : am.dataset.am === 'taf' ? tafsir(a) : tajweed(a); }
+      const am = t.closest('[data-am]'); if (am && /^(hid|hidr|clr)$/.test(am.dataset.am)) { const a = T.sel, k = am.dataset.am; T.hx = T.hx || {};
+        if (k === 'hid') T.hx[a] = isHid(a) ? 's' : 'h'; else if (k === 'hidr') T.L.forEach(x => { if (x >= a) T.hx[x] = 'h'; }); else T.hx = {};
+        applyHx(); sheetClose(); toast(k === 'clr' ? 'رجعت الآيات مثل طريقة الإخفاء المختارة' : k === 'hidr' ? 'انخفت الآيات من هنا للنهاية' : T.hx[a] === 'h' ? 'انخفت الآية' : 'ظهرت الآية'); return; }
+      if (am) { const a = T.sel; pauseMic(); return am.dataset.am === 'lis' ? listen(a) : am.dataset.am === 'taf' ? tafsir(a) : tajweed(a); }
       const ag = t.closest('[data-again]'); if (ag) { const k = ag.dataset.again; const L0 = T.L, E = T.err;
         if (k === 'exit') return close(); if (k === 'all') return open(L0); if (k === 'err') return open(errAyat(E));
         if (k === 'next') { const n = L0.length, a = L0[L0.length - 1] + 1; return open(rangeList(a, a + n - 1)); } } });
