@@ -7184,7 +7184,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797340030'; let pend = false;
+  const BUILD = '1797343113'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -8739,7 +8739,7 @@ self.onmessage = async e => { const m = e.data;
   // ---------- ترتيل: التسميع الجديد (صفحة مرتبة + شاشة تسميع + سجل لكل تسميع) ----------
   {
     const SRC = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const TS = () => Object.assign({ hide: 1, strict: 0, vib: 1, fs: 2, dark: 0, snd: 1, th: 'g', pp: 'i' }, store.get('sk-trset', {}));
+    const TS = () => { const o = Object.assign({ hide: 1, strict: 0, vib: 1, fs: 2, dark: 0, snd: 1, th: 'g', pp: 'i' }, store.get('sk-trset', {})); o.hide = o.hide ? 1 : 0; return o; };
     const setTS = o => store.set('sk-trset', Object.assign(TS(), o));
     const SESS = () => { const a = store.get('sk-trs', []); return Array.isArray(a) ? a : []; };
     const saveSess = L => store.set('sk-trs', L.slice(0, 150));
@@ -9087,7 +9087,7 @@ self.onmessage = async e => { const m = e.data;
     const TMRS = [0, 5, 10, 15, 20, 30];
     const tmrRow = () => `<label class="trtg"><span>إظهار المؤقت<small>إذا قفلته يختفي ويوقف العدّ التنازلي</small></span><input type="checkbox" data-clk ${TS().clk === 0 ? '' : 'checked'}></label><div class="trtg"><span>مؤقت التسميع<small>عدّ تنازلي، ولما يخلص الوقت يطلع لك النتيجة</small></span></div><div class="trtmr">${TMRS.map(m => `<button type="button" data-tmr="${m}" aria-pressed="${(TS().tmr || 0) === m}">${m ? ar(m) + ' د' : 'بدون'}</button>`).join('')}</div>`;
     $('trclk').addEventListener('click', () => sheet(`<h3 class="trsh">المؤقت<button type="button" data-shx aria-label="إغلاق">×</button></h3><div class="trpp trclksw"><button type="button" data-clksw="1" aria-pressed="${TS().clk !== 0}">شغّال</button><button type="button" data-clksw="0" aria-pressed="${TS().clk === 0}">مطفي</button></div><p class="trsub">وقت التسميع الحين: ${fmt(T.el || 0)}. يحسب بس والمايك شغّال.</p>${tmrRow()}`));
-    $('treye').addEventListener('click', () => { const S = TS(); setTS({ hide: ((+S.hide || 0) + 1) % 6 }); look(); if (TS().hide === 3) { const r = grRound(); T.W.forEach((W, n) => W.el.classList.toggle('gh', GORD[n % 4] < r)); msg(`حفظ تدريجي: المرحلة ${ar(r)} من ٤، مخفي ${ar(r * 25)}٪ من الكلمات. كل ما سمّعت بدقة ٩٠٪ أو أكثر تنتقل للمرحلة اللي بعدها`, 'in'); return; } msg(HMN[TS().hide][1] + (TS().hide ? '. واضغط رقم أي آية عشان تخفيها أو تظهرها لحالها' : ''), 'in'); });
+    $('treye').addEventListener('click', () => { const S = TS(); setTS({ hide: S.hide ? 0 : 1 }); look(); if (TS().hide === 3) { const r = grRound(); T.W.forEach((W, n) => W.el.classList.toggle('gh', GORD[n % 4] < r)); msg(`حفظ تدريجي: المرحلة ${ar(r)} من ٤، مخفي ${ar(r * 25)}٪ من الكلمات. كل ما سمّعت بدقة ٩٠٪ أو أكثر تنتقل للمرحلة اللي بعدها`, 'in'); return; } msg(HMN[TS().hide][1] + (TS().hide ? '. واضغط رقم أي آية عشان تخفيها أو تظهرها لحالها' : ''), 'in'); });
     $('trcog').addEventListener('click', () => { const S = TS(); sheet(`<h3 class="trsh">إعدادات التسميع<button type="button" data-shx aria-label="إغلاق">×</button></h3>
       <label class="trtg"><span>توقف عند الخطأ<small>ما ينتقل للكلمة اللي بعدها لين تقولها صح</small></span><input type="checkbox" id="tro1" ${S.strict ? 'checked' : ''}></label>
       ${tmrRow()}
@@ -9095,7 +9095,7 @@ self.onmessage = async e => { const m = e.data;
       <label class="trtg"><span>صوت عند البدء والإيقاف والنهاية</span><input type="checkbox" id="tro4" ${S.snd ? 'checked' : ''}></label>
       <div class="trtg"><span>طريقة التعرّف<small>«دقيق»: نموذج قرآني يشتغل على جهازك وصوتك ما يطلع منه، أبطأ شوي ويحمّل ملف كبير أول مرة</small></span><span class="trpp"><button type="button" data-eng="live" aria-pressed="${(S.eng || 'live') !== 'ai'}">سريع</button><button type="button" data-eng="ai" aria-pressed="${S.eng === 'ai'}">دقيق</button></span></div>
       <label class="trtg"><span>احفظ تسجيل صوتي لتسميعي<small>يشتغل مع التعرّف «الدقيق». التسجيل ينحفظ على جهازك بس، ما يترفع ولا يتزامن، وتسمعه أو تحذفه من سجل التسميع</small></span><input type="checkbox" id="tro5" ${S.srec ? 'checked' : ''}></label>
-      <div class="trtg trcol"><span>طريقة الإخفاء<small>وتقدر تضغط رقم أي آية وتخفيها أو تظهرها لحالها</small></span><span class="trpp trhm">${HMN.map(([n], i) => `<button type="button" data-hm="${i}" aria-pressed="${(+S.hide || 0) === i}">${n}</button>`).join('')}</span></div>
+      <div class="trtg trcol"><span>الآيات<small>وتقدر تضغط رقم أي آية وتخفيها أو تظهرها لحالها</small></span><span class="trpp trhm">${[[1, 'مخفية'], [0, 'ظاهرة']].map(([i, n]) => `<button type="button" data-hm="${i}" aria-pressed="${(S.hide ? 1 : 0) === i}">${n}</button>`).join('')}</span></div>
       <div class="trtg trcol"><span>شكل الصفحة<small>«مثل صفحة القرآن» نفس المصحف اللي في قائمة القرآن، و«١٥ سطر» أسطر مصحف المدينة</small></span><span class="trpp"><button type="button" data-lay="q" aria-pressed="${(S.lay || 'q') === 'q'}">مثل صفحة القرآن</button><button type="button" data-lay="m" aria-pressed="${S.lay === 'm'}">١٥ سطر</button><button type="button" data-lay="f" aria-pressed="${S.lay === 'f'}">نص متصل</button></span></div>
       <div class="trtg"><span>لون ورق المصحف</span><span class="trpp"><button type="button" data-pp="i" aria-pressed="${(S.pp || 'i') === 'i'}">عاجي</button><button type="button" data-pp="w" aria-pressed="${S.pp === 'w'}">أبيض</button></span></div>
       <label class="trtg"><span>خلفية داكنة</span><input type="checkbox" id="tro3" ${S.dark ? 'checked' : ''}></label>
