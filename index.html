@@ -4483,7 +4483,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
     { const [k0, t0] = String(S.skin || '').split(':'); if (k0) R.dataset.skin = k0; else delete R.dataset.skin; if (t0) R.dataset.tone = t0; else delete R.dataset.tone; }
     R.style.setProperty('--zoom', S.zoom); R.classList.toggle('still', !S.motion);
     const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#022b2a';
-    { const KEEP = ['sidra', 'night', '', 'black', 'navy', 'light:sidra', 'light', 'sand']; document.querySelectorAll('#skins button').forEach(b => { const on = b.dataset.skin === S.skin; b.setAttribute('aria-pressed', on); b.hidden = !KEEP.includes(b.dataset.skin) && !on; }); }
+    { const KEEP = ['sidra', 'night', '', 'black', 'navy', 'maroon', 'light:sidra', 'sand']; document.querySelectorAll('#skins button').forEach(b => { const on = b.dataset.skin === S.skin; b.setAttribute('aria-pressed', on); b.hidden = !KEEP.includes(b.dataset.skin) && !on; }); }
     document.querySelectorAll('#zooms button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.z === +S.zoom));
     document.querySelectorAll('#motion button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === +S.motion));
     const co = WCO.find(x => x[0] === (S.country || 'SA')) || WCO[0]; ZONE = co[0] === 'SA' ? 'Asia/Riyadh' : co[5]; zoC.k = '';
@@ -7163,7 +7163,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797338196'; let pend = false;
+  const BUILD = '1797338811'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -7949,7 +7949,7 @@ self.onmessage = async e => { const m = e.data;
     const hb = e.target.closest('[data-h24]'); if (hb) { S.h24 = +hb.dataset.h24; store.set('sk-set', S); location.reload(); return; }
     const st = e.target.closest('[data-start]'); if (st) { S.start = st.dataset.start; store.set('sk-set', S); renderSV(); return; }
   }, true);
-  $('squick').addEventListener('click', () => { const lightNow = S.skin === 'sand' || String(S.skin || '').startsWith('light'); if (lightNow) S.skin = S.dark ?? ''; else { S.dark = S.skin; S.skin = 'light'; } applyS(); });
+  $('squick').addEventListener('click', () => { const lightNow = S.skin === 'sand' || String(S.skin || '').startsWith('light'); if (lightNow) S.skin = S.dark ?? ''; else { S.dark = S.skin; S.skin = 'light:sidra'; } applyS(); });
   $('snbtn').addEventListener('click', async () => { if (!('Notification' in window)) return; try { await Notification.requestPermission(); } catch {} try { bellUI(); } catch {} renderSV(); });
   $('bkexp').addEventListener('click', async () => { const st = $('bkst'), data = {}; Object.keys(localStorage).filter(k => k.startsWith('sk-')).forEach(k => { data[k] = localStorage.getItem(k); });
     const blob = new Blob([JSON.stringify({ app: 'sukoon', v: 1, date: new Date().toISOString(), data }, null, 1)], { type: 'application/json' });
