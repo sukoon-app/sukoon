@@ -7184,7 +7184,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797339491'; let pend = false;
+  const BUILD = '1797340030'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -8980,10 +8980,11 @@ self.onmessage = async e => { const m = e.data;
     const POSK = 'sk-trpos';
     const savePos = () => { try { if (!T.W.length || T.done || T.i < 1) return; store.set(POSK, { a: T.L[0], b: T.L[T.L.length - 1], n: T.L.length, i: T.i, err: T.err.map(x => ({ abs: x.abs, wi: x.wi, r: x.r, s: x.s, k: x.k })), t: Date.now() }); } catch {} };
     const clearPos = () => { try { store.set(POSK, null); } catch {} };
-    const restorePos = () => { const P = store.get(POSK, null); if (!P || !P.i || P.a !== T.L[0] || P.b !== T.L[T.L.length - 1] || P.n !== T.L.length || P.i >= T.W.length || Date.now() - P.t > 14 * 864e5) return false;
+    const posOK = () => { const P = store.get(POSK, null); return P && P.i && P.a === T.L[0] && P.b === T.L[T.L.length - 1] && P.n === T.L.length && P.i < T.W.length && Date.now() - P.t < 14 * 864e5 ? P : null; };
+    const restorePos = () => { const P = posOK(); if (!P) return false;
       for (let k = 0; k < P.i; k++) { const W = T.W[k]; W.el.classList.add('ok'); if (W.last) traOf(W.abs).forEach(a => a.classList.add('done')); }
       (P.err || []).forEach(x => { const W = T.W.find(w => w.abs === x.abs && w.wi === x.wi); if (!W) return; W.ek = x.k; T.err.push(x); W.el.classList.add(x.k === 'b' ? 'bad' : x.k === 's' ? 'skip' : x.k === 'u' ? 'unc' : 'peek'); });
-      T.i = P.i; prog(); setTimeout(follow, 120); msg(`كمّلنا من حيث وقفت (الكلمة ${ar(P.i + 1)}) <button type="button" class="trmb" data-fresh>ابدأ من البداية</button>`, 'in'); return true; };
+      T.i = P.i; prog(); setTimeout(follow, 120); msg(`كمّلنا من الآية ${ar(T.W[P.i].a)} اللي وقفت عندها <button type="button" class="trmb" data-fresh>ابدأ من البداية</button>`, 'in'); return true; };
     // أعد الآية: يمسح نتيجة الآية الحالية ويرجعك لأولها
     const redoAyah = () => { if (T.done || !T.W.length) return; let k = Math.min(T.i, T.W.length - 1); if (k > 0 && T.W[k].wi === 0 && T.i > 0) k--; const abs = T.W[k].abs; let k0 = k; while (k0 > 0 && T.W[k0 - 1].abs === abs) k0--;
       for (let q = k0; q < T.W.length && T.W[q].abs === abs; q++) { const W = T.W[q]; W.el.classList.remove('ok', 'bad', 'skip', 'unc', 'peek', 'try'); W.ek = null; W.ut = null; W.uskip = 0; }
@@ -8991,7 +8992,7 @@ self.onmessage = async e => { const m = e.data;
       if (T.rec && T.want) { const r = T.rec; T.rec = null; try { r.abort(); } catch {} setTimeout(() => { if (T.want && !T.rec) startRec(); }, 200); }
       prog(); follow(); msg('أعد قراءة الآية من أولها', 'in'); };
     $('trtext').closest('.trv').addEventListener('click', e => { if (e.target.closest('[data-unskip]')) { const W = cur(); if (W && !T.done) { W.uskip = 1; addErr(W, 'u', ''); W.el.classList.add('unc', 'ok'); msg(''); step(); } }
-      if (e.target.closest('[data-fresh]')) { clearPos(); open(T.L, { fresh: 1 }); } if (e.target.closest('#trredo')) redoAyah(); });
+      if (e.target.closest('[data-fresh]')) { clearPos(); open(T.L, { fresh: 1 }); } if (e.target.closest('[data-resume]')) open(T.L, { resume: 1 }); if (e.target.closest('#trredo')) redoAyah(); });
     const hint = () => { const W = cur(); if (!W || T.done) return; W.el.classList.add('peek'); if (!W.ek) addErr(W, 'h'); msg(`الكلمة: <b>${esc(W.t)}</b>`, 'in'); prog(); };
     const save = partial => { if (T.saved || !T.W.length) return; const n = partial ? T.i : T.W.length; if (n < 3) return; T.saved = true;
       const L = SESS(); L.unshift({ id: Date.now(), t: Date.now(), L: T.L.length > 40 && T.L[T.L.length - 1] - T.L[0] + 1 === T.L.length ? [T.L[0], T.L[T.L.length - 1]] : T.L, c: T.L[T.L.length - 1] - T.L[0] + 1 === T.L.length ? 1 : 0, n, N: T.W.length, u: T.err.filter(x => x.k === 'u').length, e: T.err.filter(x => (x.k === 'b' || x.k === 's') && (!partial || T.W.findIndex(w => w.abs === x.abs && w.wi === x.wi) < T.i)), d: Math.round((T.el || 0) / 1000), p: partial ? 1 : 0 });
@@ -9019,7 +9020,7 @@ self.onmessage = async e => { const m = e.data;
     const open = (L, opts) => { if (!L || !L.length) return; Promise.all([loadQ(), loadML(), (document.fonts && document.fonts.load ? document.fonts.load('30px "Sukoon Quran"').catch(() => {}) : 0)]).then(() => { stopRec(); clearInterval(T.rti); Object.assign(T, { hx: {}, rt0: 0, racc: 0, on: false, L, i: 0, err: [], pend: '', miss: '', missR: '', missN: 0, t0: 0, done: false, saved: false, any: false, sel: 0, restarts: 0, lastRes: 0, rb: {}, el: 0 }); sheetClose(); msg('');
       render(); look(); $('trtt').textContent = label(L); V.hidden = false; document.body.classList.add('trvon'); $('trbody').scrollTop = 0; prog();
       if (!history.state || !history.state.trv) history.pushState({ trv: 1 }, '', location.href);
-      if (!(opts && opts.fresh)) restorePos(); else clearPos();
+      if (opts && opts.resume) restorePos(); else if (!(opts && opts.fresh)) { const P = posOK(); if (P) { msg(`تبدأ من أول الآيات. آخر مرة وقفت عند الآية ${ar(T.W[P.i].a)} <button type="button" class="trmb" data-resume>كمّل من هناك</button>`, 'in'); clearTimeout(msg.t); msg.t = setTimeout(() => msg(''), 12000); } } else clearPos();
       if (!(opts && opts.idle)) startRec(); else micUI(); store.set('sk-trlast', { L: [L[0], L[L.length - 1]], c: L[L.length - 1] - L[0] + 1 === L.length ? 1 : 0 }); }); };
     const close = fromPop => { if (V.hidden) return; if (!fromPop && history.state && history.state.trv) { history.back(); return; }
       stopRec(); stopAud(); savePos(); if (!T.done && T.any) save(true); T.on = false; V.hidden = true; document.body.classList.remove('trvon'); sheetClose(); try { T.lock && T.lock.release(); } catch {} T.lock = null; pageUI(); };
