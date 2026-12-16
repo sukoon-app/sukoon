@@ -2482,7 +2482,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
 
 /* سِدرة بلس */
 .pllink{display:flex!important;align-items:center;gap:10px;margin:0 0 10px;padding:10px 12px!important;border-radius:16px;border:1px solid rgba(201,178,124,.45);background:linear-gradient(135deg,rgba(201,178,124,.14),rgba(201,178,124,.04))}
-.pllink .plmk{width:30px;height:30px;flex:none;border-radius:9px;background:#16352A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M22 37V21' stroke='%23C3A15B' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M22 27c-5.4 0-8.4-3.1-8.4-8.4 5.3 0 8.4 3 8.4 8.4zM22 24c4.4 0 7.2-2.8 7.2-7.2-4.4 0-7.2 2.8-7.2 7.2z' fill='none' stroke='%23C3A15B' stroke-width='2.2'/%3E%3Ccircle cx='36' cy='12' r='7.6' fill='%23C3A15B'/%3E%3Cpath d='M36 8.4v7.2M32.4 12h7.2' stroke='%2316352A' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:inset 0 0 0 1px rgba(195,161,91,.5)}
+.pllink .plmk{width:30px;height:30px;flex:none;border-radius:9px;background:#16352A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 9l3.6 8.9L36.5 21l-8.9 3.6L24 33.5l-3.6-8.9L11.5 21l8.9-3.1z' fill='%23C3A15B'/%3E%3Cpath d='M24 16v10M19 21h10' stroke='%2316352A' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:inset 0 0 0 1px rgba(195,161,91,.5)}
 .pllink b{display:block;font-size:15px}.pllink small{display:block;font-size:12px;color:var(--mute)}
 .plbdg{display:inline-flex;align-items:center;gap:3px;padding:1px 8px 1px 7px;margin-inline-start:6px;border-radius:999px;background:var(--gold,#C3A15B);color:#16352A;font:700 11px/1.6 system-ui,sans-serif;vertical-align:middle;white-space:nowrap}
 .plhome{padding-top:6px!important;padding-bottom:6px!important}
@@ -6283,7 +6283,7 @@ html.still .plbars i{animation:none}
   window.skSB = { SB, SBON, sbf, fresh, push, localData, get AU() { return AU; }, get dirty() { return dirty; } };
   // ===================== سِدرة بلس: عضوية مجانية للمسجّلين بالبريد =====================
   {
-  const PLOGO = (z = 40) => `<svg class="plg" viewBox="0 0 48 48" width="${z}" height="${z}" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="#16352A"/><rect x="2.75" y="2.75" width="42.5" height="42.5" rx="12.4" fill="none" stroke="#C3A15B" stroke-opacity=".45" stroke-width="1.5"/><path d="M22 37V21" stroke="#C3A15B" stroke-width="2.2" stroke-linecap="round"/><path d="M22 27c-5.4 0-8.4-3.1-8.4-8.4 5.3 0 8.4 3 8.4 8.4zM22 24c4.4 0 7.2-2.8 7.2-7.2-4.4 0-7.2 2.8-7.2 7.2z" fill="#C3A15B" fill-opacity=".22" stroke="#C3A15B" stroke-width="1.9" stroke-linejoin="round"/><circle cx="36" cy="12" r="7.6" fill="#C3A15B"/><path d="M36 8.4v7.2M32.4 12h7.2" stroke="#16352A" stroke-width="2.3" stroke-linecap="round"/></svg>`;
+  const PLOGO = (z = 40) => `<svg class="plg" viewBox="0 0 48 48" width="${z}" height="${z}" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="#16352A"/><rect x="2.75" y="2.75" width="42.5" height="42.5" rx="12.4" fill="none" stroke="#C3A15B" stroke-opacity=".4" stroke-width="1.5"/><path d="M24 7.5l3.4 8.3L35.5 19l-8.1 3.3L24 30.5l-3.4-8.2L12.5 19l8.1-3.2z" fill="#C3A15B"/><path d="M24 14.5v9M19.5 19h9" stroke="#16352A" stroke-width="2.4" stroke-linecap="round"/><text x="24" y="40.5" text-anchor="middle" font-size="7.4" font-weight="700" letter-spacing=".4" fill="#C3A15B" font-family="system-ui,sans-serif">PLUS</text></svg>`;
   const BDG = '<span class="plbdg" title="عضو سِدرة بلس"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>بلس</span>';
   const K = () => window.skSB || {}, U = () => K().AU;
   const STK = 'sukoon-plst', ANK = 'sukoon-plann', WLK = 'sukoon-plwel';
@@ -7474,7 +7474,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797429957'; let pend = false;
+  const BUILD = '1797430150'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
