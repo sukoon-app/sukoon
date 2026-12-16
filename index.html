@@ -2528,6 +2528,49 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
 html.still .plglow,html.still .plrays,html.still .plmcin::after{animation:none!important}html.still .plpb>*,html.still .plmcin,html.still .plg,html.still .plpl{animation:none!important}
 @media (prefers-reduced-motion:reduce){.plglow,.plrays,.plmcin::after,.plpb>*,.plmcin,.plhero .plg,.plpl{animation:none!important}}
 @media (max-width:420px){.pltiles{grid-template-columns:repeat(3,1fr)}.pltiles .pltile:nth-child(n+4){display:none}.pltiles.big .pltile{display:flex!important}}
+
+.pltabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 6px;scrollbar-width:none;position:sticky;top:0;z-index:3;background:linear-gradient(var(--bg) 80%,transparent)}
+.pltabs::-webkit-scrollbar{display:none}
+.pltabs button{flex:none;padding:8px 14px;border-radius:999px;border:1px solid rgba(201,178,124,.35);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.pltabs button[aria-selected=true]{background:var(--gold,#C3A15B);color:#16352A;border-color:transparent;font-weight:700}
+.plmini{display:flex;align-items:center;gap:8px;margin:0 0 10px}.plmini b{font-size:18px}.plmini .plg{border-radius:9px}
+.plgate{text-align:center}.plgate .plg{margin:4px auto 8px;display:block}
+.plload{padding:30px;text-align:center;color:var(--mute)}
+.plstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:6px 0 12px}
+.plstat span{padding:12px 6px;border-radius:14px;text-align:center;background:rgba(201,178,124,.08);border:1px solid rgba(201,178,124,.2)}.plstat b{display:block;font-size:20px;color:var(--gold,#C3A15B)}.plstat small{color:var(--mute);font-size:12px}
+.plnx{margin:8px 0!important;color:inherit!important}
+.plleg{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);margin:0 0 8px;flex-wrap:wrap}.plleg i{width:12px;height:12px;border-radius:4px;display:inline-block;margin-inline-start:8px}
+.plleg .sm,.plsu.sm{background:color-mix(in srgb,var(--gold,#C3A15B) 75%,transparent)}.plleg .sw{background:color-mix(in srgb,#3fb27f 55%,transparent)}.plleg .sn{background:rgba(201,178,124,.12);border:1px solid rgba(201,178,124,.3)}
+.plmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:5px}
+.plsu{position:relative;overflow:hidden;min-height:58px;padding:6px 3px 9px;border-radius:11px;border:1px solid rgba(201,178,124,.25);background:rgba(201,178,124,.06);color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:transform .15s}
+.plsu:active{transform:scale(.95)}.plsu b{font-size:11px;opacity:.65}.plsu small{font-size:12px;line-height:1.3;text-align:center}
+.plsu::after{content:"";position:absolute;bottom:0;right:0;height:3px;width:var(--c);background:#3fb27f}
+.plsu.sm{color:#16352A;border-color:transparent}.plsu.sw{background:color-mix(in srgb,#3fb27f 30%,transparent);border-color:rgba(63,178,127,.5)}
+.plrv{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid rgba(201,178,124,.15)}.plrv b{display:block}.plrv small{color:var(--mute);font-size:12.5px}
+.plrvb{display:flex;gap:5px;flex-wrap:wrap}.plrvb button:not(.dl){padding:7px 11px;border-radius:10px;border:1px solid rgba(201,178,124,.35);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}.plrvb .dl{padding:7px 12px;font-size:13px}
+.plbank{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}.plbank button{padding:9px;border-radius:12px;border:1px solid rgba(220,110,90,.35);background:rgba(220,110,90,.07);color:inherit;font:inherit;cursor:pointer;text-align:right}.plbank b{display:block;font-size:13.5px}.plbank small{color:var(--mute);font-size:12px}
+.plses div{padding:9px 0;border-top:1px solid rgba(201,178,124,.15)}.plses div:first-child{border-top:0}.plses b{display:block;font-size:14px}.plses small{color:var(--mute);font-size:12.5px}
+.plqz small{color:var(--gold,#C3A15B)}.plqt{font-family:"Sukoon Quran",Amiri,serif;font-size:24px;line-height:2;margin:8px 0!important;color:inherit!important}.plqh{color:transparent;background:linear-gradient(currentColor,currentColor) 0 85%/100% 1px no-repeat;opacity:.5;transition:color .3s}.plqh.on{color:inherit;background:none;opacity:1}
+.plform{display:flex;flex-direction:column;gap:8px}.plform input:not([type=radio]),.plform textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid rgba(201,178,124,.35);background:var(--bg);color:inherit;font:inherit}
+.plseg{display:flex;flex-wrap:wrap;gap:6px}.plseg label{cursor:pointer}.plseg input{position:absolute;opacity:0;pointer-events:none}.plseg span{display:inline-block;padding:7px 12px;border-radius:999px;border:1px solid rgba(201,178,124,.35);font-size:13.5px}.plseg input:checked+span{background:var(--gold,#C3A15B);color:#16352A;border-color:transparent}
+.plinl{display:flex;align-items:center;gap:10px;justify-content:space-between}.plinl input{max-width:180px}
+.plfilter{margin:10px 0}.plfilter input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid rgba(201,178,124,.35);background:var(--bg2);color:inherit;font:inherit}
+.plchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.plchips button{padding:6px 12px;border-radius:999px;border:1px solid rgba(201,178,124,.3);background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}.plchips button[aria-pressed=true]{background:rgba(201,178,124,.2);border-color:var(--gold,#C3A15B)}
+.pllib{display:grid;gap:8px}.plli{padding:12px 14px;border-radius:16px;border:1px solid rgba(201,178,124,.25);background:var(--bg2)}.plli>small{color:var(--mute);font-size:12px}.plli b{display:block;margin-top:4px}.plli p{margin:6px 0;white-space:pre-wrap;line-height:1.9}
+.plla{display:flex;gap:12px}.plla button{background:none;border:0;padding:0;color:var(--gold,#C3A15B);font:inherit;font-size:13px;cursor:pointer}
+.plsealed{color:var(--mute);font-style:italic}
+.plmsgd{margin-top:12px;padding:12px;border-radius:14px;background:rgba(201,178,124,.1);border:1px dashed rgba(201,178,124,.45)}.plmsgd small{color:var(--gold,#C3A15B);font-size:12px}.plmsgd p{color:inherit!important;margin:6px 0!important;white-space:pre-wrap}
+.plrpt h4{margin:16px 0 4px}.plcmpn{margin-top:-4px}
+.plbars{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:16px}.plbars span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}.plbars i{display:block;width:70%;min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--gold,#C3A15B),color-mix(in srgb,var(--gold,#C3A15B) 50%,transparent));animation:plbar .7s cubic-bezier(.2,.8,.2,1) both}.plbars b{position:absolute;top:0;font-size:11px;color:var(--gold,#C3A15B)}.plbars small{font-size:11px;color:var(--mute);margin-top:4px}
+@keyframes plbar{from{transform:scaleY(0);transform-origin:bottom}}
+.plheat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;direction:ltr;width:max-content;max-width:100%;overflow-x:auto}.plheat i{width:14px;height:14px;border-radius:3px;background:rgba(201,178,124,.1)}.plheat i.on{background:var(--gold,#C3A15B)}.plheat i.td{outline:1.5px solid var(--gold,#C3A15B);outline-offset:1px}
+.plach{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.plach span{padding:12px;border-radius:14px;text-align:center;background:linear-gradient(150deg,rgba(201,178,124,.16),rgba(201,178,124,.04));border:1px solid rgba(201,178,124,.3)}.plach b{display:block;font-size:20px;color:var(--gold,#C3A15B)}.plach small{color:var(--mute);font-size:12px}
+.plpick .plpb{text-align:right}.plpick h3{text-align:center}.plpk{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+html.still .plbars i{animation:none}
+@media print{body.plprint *{visibility:hidden!important}body.plprint #plpage,body.plprint #plpage *{visibility:visible!important}body.plprint #plpage{position:absolute;inset:0 0 auto 0;color:#000}body.plprint .pltabs,body.plprint #plpage .row{display:none!important}}
+.pltl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.pltl a{padding:14px;border-radius:16px;border:1px solid rgba(201,178,124,.3);background:var(--bg2);color:inherit;text-decoration:none;transition:transform .2s}.pltl a:hover{transform:translateY(-2px)}.pltl b{display:block;color:var(--gold,#C3A15B)}.pltl small{color:var(--mute);font-size:12.5px;line-height:1.7}
+.plrpt .plstat{grid-template-columns:repeat(4,1fr)}@media(max-width:380px){.plrpt .plstat{grid-template-columns:repeat(2,1fr)}}
+.plbars span{justify-content:flex-end}.plbars b{position:static;order:-1;margin-bottom:3px;min-height:14px}
 </style>
 </head>
 <body>
@@ -3287,7 +3330,7 @@ html.still .plglow,html.still .plrays,html.still .plmcin::after{animation:none!i
     <div class="plweek" id="plweek"></div>
     <p class="snote">السجل يبدأ من أول يوم تفتح فيه الخطة، ويُحفظ في جهازك فقط.</p>
     <h3 class="plh">تقرير الأسبوع</h3>
-    <div class="plrep" id="plrep"></div>
+    <div class="plrpt" id="plrep"></div>
     <div class="plbars" id="plbars"></div>
     <div class="plrow"><button type="button" class="dl ghost" data-wks="1">شارك ملخص الأسبوع</button><button type="button" class="dl ghost" id="plchal">تحدَّ أصحابك</button><a class="dl ghost" href="#/halaqa" data-go="halaqa">ختمة جماعية وتحدي العائلة</a></div>
     <h3 class="plh">أهداف الشهر</h3>
@@ -6261,7 +6304,7 @@ html.still .plglow,html.still .plrays,html.still .plmcin::after{animation:none!i
       .map(([g, n, v]) => `<a class="pltile" href="#/${g}" data-go="${g}"><b>${v}</b><small>${n}</small></a>`).join(''); };
   const syncLine = () => { const u = U(); return u ? `<span class="pldot${K().dirty ? ' w' : ''}"></span>${K().dirty ? 'فيه تغييرات بتتزامن خلال ثواني' : `آخر نسخة احتياطية: ${ago(u.last)}`}` : ''; };
   // بطاقة الصفحة الرئيسية: إعلان دائم للزائر لين يسجّل، وبعدها بطاقة العضوية
-  const home = () => { let sec = $('plhome'); if (!sec) { sec = document.createElement('section'); sec.className = 'band plhome'; sec.id = 'plhome'; sec.dataset.page = 'home'; const at = $('pchips') || document.querySelector('[data-page="home"]'); if (!at) return; at.after(sec); }
+  let home = () => { let sec = $('plhome'); if (!sec) { sec = document.createElement('section'); sec.className = 'band plhome'; sec.id = 'plhome'; sec.dataset.page = 'home'; const at = $('pchips') || document.querySelector('[data-page="home"]'); if (!at) return; at.after(sec); }
     const st = state(), u = U(); let h;
     if (st === 'member') h = `<div class="plcard plme"><div class="plh">${PLOGO(42)}<div class="plht"><small>عضو سِدرة بلس ${BDG}</small><b>${esc(u.name || '')}</b></div><a class="plgo" href="#/plus" data-go="plus">لوحتي</a></div><div class="pltiles">${tiles()}</div><p class="plsync">${syncLine()}</p></div>`;
     else if (st === 'pending') h = `<div class="plcard plad"><div class="plh">${PLOGO(42)}<div class="plht"><small>باقي خطوة وحدة</small><b>أكّد بريدك وتتفعّل سِدرة بلس</b></div></div><p>أرسلنا لك رابط تأكيد على ${esc(showMail(u.email))}. افتحه وبتتفعّل عضويتك مجاناً.</p><div class="row"><button type="button" class="dl" data-plresend>أرسل رابط التأكيد مرة ثانية</button><button type="button" class="dl ghost" data-plcheck>أكّدت، حدّث الحالة</button></div><p class="status" data-plst></p></div>`;
@@ -6271,10 +6314,10 @@ html.still .plglow,html.still .plrays,html.still .plmcin::after{animation:none!i
     const ml = $('pllsub'); if (ml) ml.textContent = st === 'member' ? 'عضويتك مفعّلة' : 'عضوية مجانية';
     const a2 = $('aname2'); if (a2) { const nx = a2.nextElementSibling; if (st === 'member' && !(nx && nx.classList.contains('plbdg'))) a2.insertAdjacentHTML('afterend', BDG); else if (st !== 'member' && nx && nx.classList.contains('plbdg')) nx.remove(); } };
   const showMail = e => e && e.endsWith('@phone.sukoon.app') ? '' : (e || '');
-  const ROWS = [['القرآن والأذكار والأذان والقصص وكل الخدمات الدينية', 1, 1], ['حفظ التقدّم على جهازك', 1, 1], ['مزامنة التقدّم بين جوالك وكمبيوترك', 0, 1], ['نسخة احتياطية تلقائية أونلاين', 0, 1], ['استرجاع كل شي لو غيّرت جهازك', 0, 1], ['ملف شخصي واسم وصورة', 0, 1], ['النشر والتفاعل في «أثر»', 0, 1], ['حلقات الختمة الجماعية مع أهلك وأصحابك', 0, 1], ['لوحة شخصية تجمع ختمتك وتسميعك ومفضلتك', 0, 1]];
-  const SOON = [['رحلة الحفظ والمراجعة الذكية', 'خريطة حفظك للسور، ومراجعة الآيات اللي تحتاج تثبيت، وبنك أخطاء التسميع'], ['مكتبتي الشخصية', 'دفتر أدعيتك، الاقتباسات، اقرأ لاحقاً، وسجل قراءتك واستماعك'], ['أكاديمية سِدرة', 'مسارات تعليمية متدرجة مع اختبارات وشهادات إتمام رمزية'], ['مجلس سِدرة', 'مجالس خاصة لأهلك وأصحابك وختمات جماعية'], ['التقارير', 'تقرير أسبوعي وشهري، و«عامك مع سِدرة»'], ['استوديو سِدرة بلس', 'حفظ تصاميمك وقوالب خاصة']];
+  const ROWS = [['القرآن والأذكار والأذان والقصص وكل الخدمات الدينية', 1, 1], ['حفظ التقدّم على جهازك', 1, 1], ['مزامنة التقدّم بين جوالك وكمبيوترك', 0, 1], ['نسخة احتياطية تلقائية أونلاين', 0, 1], ['استرجاع كل شي لو غيّرت جهازك', 0, 1], ['ملف شخصي واسم وصورة', 0, 1], ['النشر والتفاعل في «أثر»', 0, 1], ['حلقات الختمة الجماعية مع أهلك وأصحابك', 0, 1], ['لوحة شخصية تجمع ختمتك وتسميعك ومفضلتك', 0, 1], ['رحلة الحفظ وخطة حفظ شخصية', 0, 1], ['المراجعة الذكية بالتكرار المتباعد', 0, 1], ['بنك أخطاء التسميع واختبار أكمل الآية', 0, 1], ['مكتبتي: ملاحظات وأدعية واقتباسات واقرأ لاحقاً', 0, 1], ['رسائل لنفسك توصلك في موعد تحدده', 0, 1], ['تقارير أسبوعية وشهرية وخريطة نشاطك', 0, 1]];
+  const SOON = [['أكاديمية سِدرة', 'مسارات تعليمية متدرجة مع اختبارات وشهادات إتمام رمزية، بعد مراجعة المحتوى الشرعي'], ['مجلس سِدرة', 'مجالس خاصة لأهلك وأصحابك وختمات جماعية'], ['دَليل الشخصي', 'حفظ محادثاتك مع دَليل ومزامنتها'], ['استوديو سِدرة بلس', 'حفظ تصاميمك وقوالب خاصة'], ['عامك مع سِدرة', 'تقرير سنوي تفاعلي']];
   const yes = '<svg viewBox="0 0 24 24" width="18" height="18" aria-label="متاح"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>', no = '<span class="plno" aria-label="غير متاح">—</span>';
-  window.plRender = () => { const box = $('plpage'); if (!box) return; const st = state(), u = U();
+  const plMain = () => { const st = state(), u = U();
     const head = `<div class="plhero"><div class="plglow" aria-hidden="true"></div>${PLOGO(76)}<h2>سِدرة بلس</h2><p class="plsl">سِدرة بلس، تجربة أقرب إليك.</p><p class="lead">${st === 'member' ? 'حسابك في سِدرة، رحلتك الخاصة.' : 'احفظ تقدمك، ونظّم وردك، وأكمل رحلتك من أي جهاز. العضوية مجانية بالكامل وتتفعّل أول ما تأكّد بريدك.'}</p></div>`;
     let mine = '';
     if (st === 'member') mine = `<div class="plmc"><div class="plmcin"><div class="plmct">${PLOGO(34)}<span>بطاقة عضوية سِدرة بلس</span></div><b class="plmcn">${esc(u.name || '')}</b><span class="plmce" dir="ltr">${esc(showMail(u.email))}</span><div class="plmcf"><span><small>عضو منذ</small>${ST && ST.c ? `${fmtD(ST.c, 'h')}<br><small>${fmtD(ST.c)}</small>` : '—'}</span><span><small>الحالة</small>مفعّلة ${BDG}</span></div></div></div>
@@ -6285,7 +6328,7 @@ html.still .plglow,html.still .plrays,html.still .plmcin::after{animation:none!i
     else mine = `<div class="row plcta"><button type="button" class="dl" data-pljoin>انضم إلى سِدرة بلس مجاناً</button><button type="button" class="dl ghost" data-pllogin>تسجيل الدخول</button></div>`;
     const cmp = `<h3 class="plh3">الزائر وعضو سِدرة بلس</h3><div class="plcmp" role="table"><div class="plr plrh" role="row"><span role="columnheader">الميزة</span><span role="columnheader">زائر</span><span role="columnheader">عضو بلس</span></div>${ROWS.map(([n, a, b]) => `<div class="plr" role="row"><span role="cell">${n}</span><span role="cell">${a ? yes : no}</span><span role="cell">${b ? yes : no}</span></div>`).join('')}</div><p class="snote">كل الخدمات الدينية تبقى مجانية ومتاحة للجميع بدون حساب. العضوية تضيف لك المزايا الشخصية والمزامنة.</p>`;
     const soon = `<h3 class="plh3">قادمة لأعضاء بلس</h3><p class="snote">هذي قيد التطوير وما هي متاحة للحين. أول ما تجهز بنعلن عنها هنا.</p><div class="plsoon">${SOON.map(([n, d]) => `<div class="plsi"><span class="pltag">قريباً</span><b>${n}</b><small>${d}</small></div>`).join('')}</div>`;
-    box.innerHTML = head + mine + cmp + soon; };
+    return head + mine + cmp + soon; };
   // نافذة الإطلاق (مرة وحدة) والترحيب بالعضو
   const pop = (html, onBtn) => { if (document.querySelector('.adpop')) return false; const w = document.createElement('div'); w.className = 'adpop plpop'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'سِدرة بلس');
     w.innerHTML = `<div class="in"><button type="button" class="adx" data-plx aria-label="إغلاق">✕</button><div class="plpb"><div class="plrays" aria-hidden="true"></div><div class="plpl">${PLOGO(86)}</div>${html}</div></div>`;
@@ -6303,6 +6346,125 @@ html.still .plglow,html.still .plrays,html.still .plmcin::after{animation:none!i
     if (t.closest('[data-plsync]')) { say('جاري المزامنة…'); try { await K().push(); say('تمت المزامنة'); upd(); } catch { say('ما قدرنا نتزامن الحين، تأكد من الاتصال وجرّب مرة ثانية.'); } return; }
     if (t.closest('[data-plexp]')) { const d = { app: 'sidraapp.com', exported: new Date().toISOString(), account: U() ? { name: U().name, email: U().email } : null, data: K().localData ? K().localData() : {} }; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' })); a.download = `sidra-data-${today()}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); say('نزّلنا ملف بياناتك على جهازك.'); return; }
     if (t.closest('[data-plothers]')) { const b = t.closest('[data-plothers]'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'متأكد؟ اضغط مرة ثانية'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'سجّل خروجي من الأجهزة الثانية'; }, 5000); return; } const S = K(); try { await S.fresh(); await S.sbf('/auth/v1/logout?scope=others', { method: 'POST' }); b.textContent = 'تم تسجيل خروجك من الأجهزة الثانية'; b.disabled = true; } catch { b.textContent = 'ما ضبط، جرّب بعد شوي'; } return; } });
+
+  // ---------- بلس: حفظي، مراجعتي، مكتبتي، تقاريري (البيانات بمفاتيح sk- فتتزامن تلقائياً مع الحساب) ----------
+  const QJ = () => window.__plQ || (window.__plQ = fetch('quran.json').then(r => r.json()).then(Q => { let a = 1; Q.forEach(x => { x.st = a; a += x[2].length; }); return Q; }).catch(e => { window.__plQ = null; throw e; }));
+  const g = (k, d) => { const v = store.get(k, d); return v == null ? d : v; };
+  const MEM = () => g('sk-plmem', {}), setMEM = m => store.set('sk-plmem', m);
+  const LIB = () => { const v = g('sk-pllib', []); return Array.isArray(v) ? v : []; }, setLIB = v => store.set('sk-pllib', v);
+  const MSG = () => { const v = g('sk-plmsg', []); return Array.isArray(v) ? v : []; }, setMSG = v => store.set('sk-plmsg', v);
+  const SES = () => { try { return window.trSessAll ? window.trSessAll() : []; } catch { return []; } };
+  const dayN = t => Math.floor((t - new Date().getTimezoneOffset() * 6e4) / 864e5), TODAY = () => dayN(Date.now());
+  const IV = [1, 3, 7, 14, 30, 60, 120];
+  const STN = { n: 'ما بديت', w: 'أحفظها', m: 'محفوظة' };
+  const coverage = (Q) => { const seen = new Set(), err = {}; SES().forEach(o => { o.L.forEach(a => seen.add(a)); o.e.forEach(a => { err[a] = (err[a] || 0) + 1; }); }); return { seen, err, of: i => { const x = Q[i]; let c = 0; for (let a = x.st; a < x.st + x[2].length; a++) if (seen.has(a)) c++; return c / x[2].length; } }; };
+  const TABS = [['me', 'لوحتي'], ['hf', 'حفظي'], ['rv', 'مراجعتي'], ['lb', 'مكتبتي'], ['rp', 'تقاريري'], ['tl', 'تعلّمي'], ['ms', 'رسائل لنفسي']];
+  let TAB = (() => { try { return sessionStorage.getItem('sk-pltab') || 'me'; } catch { return 'me'; } })();
+  const gate = (t, d) => `<div class="plbox plgate">${PLOGO(44)}<h4>${t}</h4><p>${d}</p><p class="snote">ميزة لأعضاء سِدرة بلس، والعضوية مجانية بالكامل.</p><div class="row"><button type="button" class="dl" data-pljoin>انضم مجاناً</button><button type="button" class="dl ghost" data-pllogin>تسجيل الدخول</button></div></div>`;
+  const GATE = { hf: ['رحلة الحفظ', 'خريطة لسور القرآن كلها تبين وش حفظت ووش تحفظ الحين، وخطة حفظ يومية على قد وقتك، تنفتح منها جلسة التسميع على طول.'], rv: ['المراجعة الذكية', 'كل سورة محفوظة لها موعد مراجعة يتباعد كل ما ثبتت، وبنك لأخطائك في التسميع تراجعها بضغطة، واختبار «أكمل الآية».'], lb: ['مكتبتي', 'دفتر لملاحظاتك وأدعيتك واقتباساتك وقائمة «اقرأ لاحقاً»، بمجلدات وبحث، وتتزامن بين أجهزتك.'], rp: ['تقاريري', 'تقرير أسبوعي وشهري لنشاطك وتسميعك، وخريطة أيامك في سِدرة. خاصة فيك وما تُستخدم لتقييم أي شي.'], tl: ['تعلّمي', 'كل أقسام التعلّم في سِدرة بمكان واحد: التجويد التفاعلي، الأحاديث، قصص الأنبياء، الاختبارات، والختمة الجماعية مع أهلك.'], ms: ['رسائل لنفسي', 'اكتب رسالة لنفسك وحدد يوم وصولها، وتطلع لك في سِدرة في يومها.'] };
+  window.plRender = () => { const box = $('plpage'); if (!box) return; const m = member();
+    const bar = `<div class="pltabs" role="tablist">${TABS.map(([k, n]) => `<button type="button" role="tab" data-pltab="${k}" aria-selected="${TAB === k}">${n}</button>`).join('')}</div>`;
+    let body = '';
+    if (TAB === 'me') body = plMain();
+    else if (!m) body = gate(...GATE[TAB]);
+    else body = '<div class="plload" id="plpanel">لحظة…</div>';
+    box.innerHTML = (TAB === 'me' ? '' : `<div class="plmini">${PLOGO(30)}<b>سِدرة بلس</b></div>`) + bar + body;
+    if (TAB !== 'me' && m) QJ().then(Q => { const el = $('plpanel'); if (!el) return; el.className = ''; el.innerHTML = ({ hf: pHF, rv: pRV, lb: pLB, rp: pRP, ms: pMS, tl: pTL })[TAB](Q); }).catch(() => { const el = $('plpanel'); if (el) el.textContent = 'ما قدرنا نحمّل المصحف، تأكد من الاتصال وحدّث الصفحة.'; }); };
+  // حفظي
+  const pHF = Q => { const M = MEM(), C = coverage(Q); const P = g('sk-plplan', null);
+    let done = 0, wip = 0; Q.forEach((x, i) => { const st = (M[i] && M[i].st) || 'n'; if (st === 'm') done++; else if (st === 'w') wip++; });
+    const totA = Q.reduce((a, x, i) => a + ((M[i] && M[i].st === 'm') ? x[2].length : 0), 0);
+    const cells = Q.map((x, i) => { const st = (M[i] && M[i].st) || 'n', cv = C.of(i); return `<button type="button" class="plsu s${st}" data-plsu="${i}" style="--c:${Math.round(cv * 100)}%" title="${esc(x[0])}"><b>${ar(i + 1)}</b><small>${esc(x[0])}</small></button>`; }).join('');
+    let plan = '';
+    if (P && P.n) { const nx = nextPortion(Q, M, P); plan = `<div class="plbox"><h4>خطة حفظك</h4><p>${ar(P.n)} ${P.n <= 10 ? 'آيات' : 'آية'} كل يوم، ${P.dir === 'b' ? 'من البقرة للناس' : 'من الناس للبقرة'}.</p>${nx ? `<p class="plnx">ورد اليوم: <b>${esc(Q[nx.s][0])}</b> من الآية ${ar(nx.a)} إلى ${ar(nx.b)}</p><div class="row"><button type="button" class="dl" data-plgo="${Q[nx.s].st + nx.a - 1}-${Q[nx.s].st + nx.b - 1}">سمّع ورد اليوم</button><button type="button" class="dl ghost" data-plpdone="${nx.s}-${nx.b}">حفظته</button><button type="button" class="alink" data-plplan>غيّر الخطة</button></div>` : '<p>ما شاء الله، كل السور محفوظة على خطتك.</p>'}</div>`; }
+    else plan = `<div class="plbox"><h4>خطة حفظ شخصية</h4><p class="snote">اختر كم آية تقدر تحفظ يومياً ومن وين تبدأ، ونطلع لك ورد كل يوم.</p><div class="row"><button type="button" class="dl" data-plplan>سوّ خطتي</button></div></div>`;
+    return `<div class="plstat"><span><b>${ar(done)}</b><small>سورة محفوظة</small></span><span><b>${ar(wip)}</b><small>أحفظها الحين</small></span><span><b>${ar(totA)}</b><small>آية محفوظة</small></span></div>${plan}
+      <h3 class="plh3">خريطة الحفظ</h3><p class="snote">اضغط أي سورة وحدد حالتها. الخط تحت كل سورة يبين كم سمّعت منها في الترتيل.</p><div class="plleg"><i class="sm"></i>محفوظة<i class="sw"></i>أحفظها<i class="sn"></i>ما بديت</div><div class="plmap">${cells}</div>`; };
+  const nextPortion = (Q, M, P) => { const order = Q.map((x, i) => i); if (P.dir !== 'b') order.reverse();
+    for (const i of order) { const st = (M[i] && M[i].st) || 'n'; if (st === 'm') continue; const a = (M[i] && M[i].upto || 0) + 1, n = Q[i][2].length; if (a > n) continue; return { s: i, a, b: Math.min(n, a + P.n - 1) }; } return null; };
+  // مراجعتي
+  const pRV = Q => { const M = MEM(), C = coverage(Q), td = TODAY();
+    const mem = Object.keys(M).map(Number).filter(i => M[i] && M[i].st === 'm');
+    const due = mem.filter(i => (M[i].due || 0) <= td).sort((a, b) => (M[a].due || 0) - (M[b].due || 0));
+    const later = mem.filter(i => (M[i].due || 0) > td).sort((a, b) => M[a].due - M[b].due).slice(0, 6);
+    const errs = Object.entries(C.err).map(([a, n]) => [+a, n]).sort((x, y) => y[1] - x[1]);
+    const sa = a => { let i = Q.length - 1; while (i > 0 && Q[i].st > a) i--; return [i, a - Q[i].st + 1]; };
+    const row = i => `<div class="plrv"><div><b>${esc(Q[i][0])}</b><small>${M[i].due ? (M[i].due <= td ? (td - M[i].due ? `متأخرة ${ar(td - M[i].due)} يوم` : 'موعدها اليوم') : `بعد ${ar(M[i].due - td)} يوم`) : 'أول مراجعة'}</small></div><div class="plrvb"><button type="button" class="dl ghost" data-plgo="${Q[i].st}-${Q[i].st + Q[i][2].length - 1}">سمّعها</button><button type="button" data-plrate="${i}-3">سهلة</button><button type="button" data-plrate="${i}-2">متوسطة</button><button type="button" data-plrate="${i}-1">صعبة</button></div></div>`;
+    const bank = errs.length ? `<div class="plbank">${errs.slice(0, 30).map(([a, n]) => { const [i, k] = sa(a); return `<button type="button" data-plgo="${a}-${a}"><b>${esc(Q[i][0])} ${ar(k)}</b><small>${n === 1 ? 'غلطة وحدة' : ar(n) + ' مرات'}</small></button>`; }).join('')}</div><div class="row"><button type="button" class="dl" data-plgol="${errs.slice(0, 40).map(x => x[0]).sort((a, b) => a - b).join(',')}">سمّع كل الآيات اللي غلطت فيها</button></div>` : '<p class="snote">ما فيه أخطاء مسجلة للحين. أخطاء التسميع في الترتيل تنجمع هنا تلقائياً.</p>';
+    return `<div class="plbox"><h4>مراجعة اليوم ${due.length ? `<span class="pltag">${ar(due.length)}</span>` : ''}</h4>${mem.length ? (due.length ? due.map(row).join('') : '<p>ما عليك مراجعة اليوم. الله يثبّت حفظك.</p>') : '<p class="snote">علّم السور اللي حافظها «محفوظة» من تبويب حفظي، وتطلع لك هنا بمواعيد مراجعة تتباعد كل ما ثبتت.</p>'}${later.length ? `<p class="snote">الجاية: ${later.map(i => `${esc(Q[i][0])} (${ar(M[i].due - td)} يوم)`).join('، ')}</p>` : ''}</div>
+      <div class="plbox"><h4>اختبار أكمل الآية</h4><p class="snote">نعطيك أول الآية من محفوظك وتكمّلها، وبعدين تكشف وتتأكد.</p><div id="plq"></div><div class="row"><button type="button" class="dl" data-plquiz>${mem.length ? 'اختبرني' : 'اختبرني من جزء عمّ'}</button></div></div>
+      <div class="plbox"><h4>بنك أخطاء التسميع</h4>${bank}</div>
+      <div class="plbox"><h4>سجل جلسات التسميع</h4>${sesList(Q, sa)}</div>`; };
+  const sesList = (Q, sa) => { const S = SES().filter(o => o.L.length).sort((a, b) => b.t - a.t).slice(0, 15); if (!S.length) return '<p class="snote">ما فيه جلسات للحين.</p>';
+    return `<div class="plses">${S.map(o => { const [i1, k1] = sa(o.L[0]), [i2, k2] = sa(o.L[o.L.length - 1]); return `<div><b>${esc(Q[i1][0])} ${ar(k1)}${o.L.length > 1 ? ` – ${i2 !== i1 ? esc(Q[i2][0]) + ' ' : ''}${ar(k2)}` : ''}</b><small>${o.t ? fmtD(o.t) : ''} · ${ar(o.L.length)} آية · ${o.e.length ? (o.e.length === 1 ? 'خطأ واحد' : ar(o.e.length) + ' أخطاء') : 'بدون أخطاء'}</small></div>`; }).join('')}</div>`; };
+  const quiz = Q => { const M = MEM(); let pool = Object.keys(M).map(Number).filter(i => M[i] && M[i].st === 'm'); if (!pool.length) pool = Q.map((x, i) => i).slice(77);
+    const i = pool[Math.floor(Math.random() * pool.length)], A = Q[i][2], k = Math.floor(Math.random() * A.length), w = A[k].split(/\s+/); if (w.length < 4) return quiz(Q);
+    const cut = Math.max(2, Math.ceil(w.length * .4)); const box = $('plq'); if (!box) return;
+    box.innerHTML = `<div class="plqz"><small>${esc(Q[i][0])} · الآية ${ar(k + 1)}</small><p class="plqt">${esc(w.slice(0, cut).join(' '))} <span class="plqh" data-plrev>${esc(w.slice(cut).join(' '))}</span></p><button type="button" class="dl ghost" data-plrevb>اكشف الباقي</button></div>`; };
+  // مكتبتي
+  const LT = { n: 'ملاحظة', d: 'دعاء', q: 'اقتباس', r: 'اقرأ لاحقاً' };
+  let LF = { t: '', q: '', f: '', arch: 0 };
+  const pLB = () => { const L = LIB(); const folders = [...new Set(L.map(x => x.f).filter(Boolean))];
+    const items = L.filter(x => !!x.arch === !!LF.arch && (!LF.t || x.ty === LF.t) && (!LF.f || x.f === LF.f) && (!LF.q || (x.ti + ' ' + x.tx).includes(LF.q))).sort((a, b) => b.ts - a.ts);
+    return `<div class="plbox"><h4>أضف للمكتبة</h4><form class="plform" data-plform><div class="seg plseg">${Object.entries(LT).map(([k, n], j) => `<label><input type="radio" name="ty" value="${k}"${j ? '' : ' checked'}><span>${n}</span></label>`).join('')}</div><input name="ti" maxlength="120" placeholder="العنوان (اختياري)"><textarea name="tx" rows="3" maxlength="4000" placeholder="اكتب هنا…" required></textarea><input name="f" maxlength="40" list="plfl" placeholder="المجلد (اختياري)"><datalist id="plfl">${folders.map(f => `<option value="${esc(f)}">`).join('')}</datalist><button type="submit" class="dl">احفظ</button></form></div>
+      <div class="plfilter"><input type="search" data-plq placeholder="ابحث في مكتبتك" value="${esc(LF.q)}"><div class="plchips"><button type="button" data-plft="" aria-pressed="${!LF.t}">الكل</button>${Object.entries(LT).map(([k, n]) => `<button type="button" data-plft="${k}" aria-pressed="${LF.t === k}">${n}</button>`).join('')}<button type="button" data-plarch aria-pressed="${!!LF.arch}">الأرشيف</button></div>${folders.length ? `<div class="plchips">${['', ...folders].map(f => `<button type="button" data-plff="${esc(f)}" aria-pressed="${LF.f === f}">${f ? esc(f) : 'كل المجلدات'}</button>`).join('')}</div>` : ''}</div>
+      <div class="pllib">${items.length ? items.map(x => `<div class="plli" data-id="${x.id}"><small><span class="pltag">${LT[x.ty] || ''}</span>${x.f ? ` · ${esc(x.f)}` : ''} · ${fmtD(x.ts)}</small>${x.ti ? `<b>${esc(x.ti)}</b>` : ''}<p>${esc(x.tx)}</p><div class="plla"><button type="button" data-plcopy>نسخ</button><button type="button" data-plar>${x.arch ? 'رجّعه' : 'أرشفة'}</button><button type="button" data-pldel>حذف</button></div></div>`).join('') : `<p class="snote">${L.length ? 'ما فيه نتائج.' : 'مكتبتك فاضية. أضف أول ملاحظة أو دعاء.'}</p>`}</div>
+      ${L.length ? `<div class="row"><button type="button" class="dl ghost" data-plexplib>صدّر مكتبتي (ملف نصي)</button></div>` : ''}`; };
+  // تقاريري
+  const pRP = Q => { const days = (g('sk-days', []) || []).map(d => dayN(Date.parse(d) + new Date().getTimezoneOffset() * 6e4)).filter(n => !isNaN(n)); const dset = new Set(days), td = TODAY(); const S = SES();
+    const per = n => { const from = td - n + 1; const ss = S.filter(o => o.t && dayN(o.t) >= from); return { d: days.filter(x => x >= from).length, s: ss.length, a: ss.reduce((a, o) => a + o.L.length, 0), e: ss.reduce((a, o) => a + o.e.length, 0) }; };
+    const w = per(7), pw = (() => { const ss = S.filter(o => o.t && dayN(o.t) >= td - 13 && dayN(o.t) < td - 6); return { d: days.filter(x => x >= td - 13 && x < td - 6).length, a: ss.reduce((a, o) => a + o.L.length, 0) }; })(), mo = per(30);
+    const Kh = g('sk-kh', null), M = MEM(), memN = Object.values(M).filter(x => x && x.st === 'm').length;
+    const card = (t, o) => `<div class="plrpt"><h4>${t}</h4><div class="plstat"><span><b>${ar(o.d)}</b><small>يوم دخلت سِدرة</small></span><span><b>${ar(o.s)}</b><small>جلسة تسميع</small></span><span><b>${ar(o.a)}</b><small>آية سمّعتها</small></span><span><b>${o.a ? ar(Math.max(0, Math.round((1 - o.e / o.a) * 100))) + '٪' : '—'}</b><small>دقة التسميع</small></span></div></div>`;
+    const cmp = (a, b, n) => b ? (a > b ? `أكثر من الأسبوع اللي قبله (${ar(b)})` : a < b ? `أقل من الأسبوع اللي قبله (${ar(b)})` : 'مثل الأسبوع اللي قبله') : '';
+    let heat = ''; const W = 15; const start = td - (W * 7 - 1) - ((new Date().getDay() + 1) % 7 === 0 ? 0 : 0); for (let k = 0; k < W * 7; k++) { const d = start + k; heat += `<i class="${dset.has(d) ? 'on' : ''}${d === td ? ' td' : ''}" title="${fmtD(d * 864e5)}"></i>`; }
+    const bars = (() => { const arr = []; for (let k = 6; k >= 0; k--) { const d = td - k; arr.push(S.filter(o => o.t && dayN(o.t) === d).reduce((a, o) => a + o.L.length, 0)); } const mx = Math.max(1, ...arr); const nm = ['', '', '', '', '', '', '']; return `<div class="plbars">${arr.map((v, k) => `<span><i style="height:${Math.round(v / mx * 100)}%"></i><b>${v ? ar(v) : ''}</b><small>${new Date((td - 6 + k) * 864e5 + 12 * 36e5).toLocaleDateString('ar-SA', { weekday: 'short' })}</small></span>`).join('')}</div>`; })();
+    return `${card('آخر ٧ أيام', w)}<p class="snote plcmpn">${[w.d !== pw.d && pw.d ? `أيام دخولك ${cmp(w.d, pw.d)}` : '', pw.a ? `الآيات المسمّعة ${cmp(w.a, pw.a)}` : ''].filter(Boolean).join(' · ')}</p>
+      <div class="plbox"><h4>الآيات اللي سمّعتها هالأسبوع</h4>${bars}</div>${card('آخر ٣٠ يوم', mo)}
+      <div class="plbox"><h4>خريطة أيامك</h4><div class="plheat">${heat}</div><p class="snote">آخر ${ar(W)} أسبوع · كل مربع يوم دخلت فيه سِدرة. المجموع ${ar(dset.size)} يوم.</p></div>
+      <div class="plbox"><h4>إنجازاتك</h4><div class="plach">${[[Kh && Kh.done ? `${ar(Math.floor(Kh.done / 604 * 100))}٪` : '—', 'من ختمتك الحالية'], [ar(+g('sk-khc', 0) || 0), 'ختمة كاملة'], [ar(memN), 'سورة محفوظة'], [ar(S.length), 'جلسة تسميع كلها']].map(([v, n]) => `<span><b>${v}</b><small>${n}</small></span>`).join('')}</div></div>
+      <p class="snote">تقاريرك خاصة فيك ومحسوبة من نشاطك في هذا الجهاز وحسابك. هي لتشجيعك على الاستمرار، وما تقيس إيمان ولا أجر، والأجر عند الله.</p><div class="row"><button type="button" class="dl ghost" data-plprint>احفظ التقرير PDF</button></div>`; };
+  const pTL = () => { const L = [['tajweed', 'التجويد التفاعلي', 'أحكام التجويد بأمثلة تسمعها'], ['ahadith', 'الأحاديث النبوية', 'أحاديث مختارة بمصادرها'], ['anbiya', 'قصص الأنبياء', 'قصصهم كاملة من القرآن والسنة'], ['qisas', 'القصص', 'قصص الصحابة والعلماء وتاريخ المسلمين'], ['quiz', 'اختبر نفسك', 'أسئلة في العقيدة والفقه والسيرة'], ['tahaddi', 'التحدي', 'تحدّى نفسك وأصحابك'], ['kids', 'ركن الصغار', 'لأطفالك بإشرافك'], ['halaqa', 'الختمة الجماعية وتحدي العائلة', 'ختمة مشتركة مع أهلك وأصحابك برابط خاص'], ['studio', 'استوديو التصاميم', 'صمّم بطاقات الأذكار والأدعية']];
+    return `<p class="snote">أقسام التعلّم والمشاركة الموجودة في سِدرة، مجموعة لك هنا.</p><div class="pltl">${L.map(([g, n, d]) => `<a href="#/${g}" data-go="${g}"><b>${n}</b><small>${d}</small></a>`).join('')}</div>`; };
+  // رسائل لنفسي
+  const pMS = () => { const L = MSG().sort((a, b) => a.at - b.at), td = TODAY(); const d0 = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+    return `<div class="plbox"><h4>اكتب رسالة لنفسك</h4><form class="plform" data-plmsg><textarea name="tx" rows="4" maxlength="1500" placeholder="مثلاً: تذكّر نيتك في حفظ سورة الكهف…" required></textarea><label class="plinl"><span>توصلك يوم</span><input type="date" name="at" value="${d0}" min="${new Date(Date.now() + 864e5).toISOString().slice(0, 10)}" required></label><button type="submit" class="dl">احفظ الرسالة</button></form><p class="snote">تطلع لك في الصفحة الرئيسية يوم وصولها.</p></div>
+      <div class="pllib">${L.length ? L.map(x => { const d = dayN(x.at); const ready = d <= td; return `<div class="plli" data-mid="${x.id}"><small><span class="pltag">${ready ? 'وصلت' : 'بتوصل'}</span> · ${fmtD(x.at)}</small>${ready ? `<p>${esc(x.tx)}</p>` : '<p class="plsealed">مقفلة لين يوم وصولها</p>'}<div class="plla"><button type="button" data-plmdel>حذف</button></div></div>`; }).join('') : '<p class="snote">ما عندك رسائل.</p>'}</div>`; };
+  // رسالة اليوم تطلع في بطاقة العضو
+  const dueMsg = () => { const td = TODAY(); return MSG().find(x => dayN(x.at) <= td && !x.seen); };
+  const home0 = home; home = () => { home0(); const sec = $('plhome'); if (!sec || !member()) return; const m = dueMsg(); let el = sec.querySelector('.plmsgd'); if (m) { const h = `<div class="plmsgd"><small>رسالة منك لنفسك · كتبتها ${fmtD(m.ts)}</small><p>${esc(m.tx)}</p><button type="button" class="alink" data-plmseen="${m.id}">قريتها</button></div>`; if (!el) sec.querySelector('.plcard').insertAdjacentHTML('beforeend', h); else if (el.outerHTML !== h) el.outerHTML = h; } else if (el) el.remove(); };
+  // التفاعل
+  const rr = () => window.plRender();
+  const pick = (title, opts) => new Promise(res => { const w = document.createElement('div'); w.className = 'adpop plpop plpick'; w.innerHTML = `<div class="in"><button type="button" class="adx" data-x aria-label="إغلاق">✕</button><div class="plpb"><h3>${title}</h3>${opts}</div></div>`; document.body.appendChild(w); requestAnimationFrame(() => w.classList.add('on'));
+    const close = v => { w.classList.remove('on'); setTimeout(() => w.remove(), 250); res(v); }; w.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) return close(b.dataset.v); if (e.target === w || e.target.closest('[data-x]')) close(null); }); w.addEventListener('submit', e => { e.preventDefault(); close(new FormData(e.target)); }); });
+  document.addEventListener('click', async e => { const t = e.target; if (!(t.closest && t.closest('#plpage,#plhome'))) return;
+    const tb = t.closest('[data-pltab]'); if (tb) { TAB = tb.dataset.pltab; try { sessionStorage.setItem('sk-pltab', TAB); } catch {} rr(); return; }
+    const go = t.closest('[data-plgo]'); if (go) { const [a, b] = go.dataset.plgo.split('-').map(Number); if (window.trOpen) window.trOpen(a, b); return; }
+    const gl = t.closest('[data-plgol]'); if (gl) { if (window.trOpenL) window.trOpenL(gl.dataset.plgol.split(',').map(Number)); return; }
+    const su = t.closest('[data-plsu]'); if (su) { const i = +su.dataset.plsu, Q = await QJ(), M = MEM(), cur = (M[i] && M[i].st) || 'n';
+      const v = await pick(`سورة ${esc(Q[i][0])}`, `<p class="snote">${ar(Q[i][2].length)} آية</p><div class="plpk">${Object.entries(STN).map(([k, n]) => `<button type="button" class="dl${k === cur ? '' : ' ghost'}" data-v="${k}">${n}</button>`).join('')}</div><button type="button" class="dl ghost" data-v="go" style="margin-top:10px;width:100%">سمّعها في الترتيل</button>`);
+      if (!v) return; if (v === 'go') { window.trOpen && window.trOpen(Q[i].st, Q[i].st + Q[i][2].length - 1); return; }
+      M[i] = Object.assign({}, M[i] || {}, { st: v }); if (v === 'm' && !M[i].due) { M[i].iv = 0; M[i].due = TODAY() + 1; } if (v === 'm') M[i].upto = Q[i][2].length; setMEM(M); toast(`${Q[i][0]}: ${STN[v]}`); rr(); return; }
+    const rt = t.closest('[data-plrate]'); if (rt) { const [i, q] = rt.dataset.plrate.split('-').map(Number), M = MEM(); const x = M[i] || { st: 'm' }; let k = x.iv || 0; k = q === 3 ? Math.min(IV.length - 1, k + 2) : q === 2 ? Math.min(IV.length - 1, k + 1) : 0; x.iv = k; x.due = TODAY() + IV[k]; x.last = Date.now(); x.n = (x.n || 0) + 1; M[i] = x; setMEM(M); toast(`المراجعة الجاية بعد ${ar(IV[k])} ${IV[k] === 1 ? 'يوم' : IV[k] <= 10 ? 'أيام' : 'يوم'}`); rr(); return; }
+    if (t.closest('[data-plplan]')) { const P = g('sk-plplan', {}) || {}; const v = await pick('خطة الحفظ', `<form class="plform"><label class="plinl"><span>كم آية يومياً؟</span><input type="number" name="n" min="1" max="50" value="${P.n || 5}" required></label><div class="seg plseg"><label><input type="radio" name="dir" value="n"${P.dir !== 'b' ? ' checked' : ''}><span>من الناس للبقرة</span></label><label><input type="radio" name="dir" value="b"${P.dir === 'b' ? ' checked' : ''}><span>من البقرة للناس</span></label></div><button type="submit" class="dl">احفظ الخطة</button></form>`);
+      if (v && v.get) { store.set('sk-plplan', { n: Math.max(1, Math.min(50, +v.get('n') || 5)), dir: v.get('dir') === 'b' ? 'b' : 'n', t: Date.now() }); rr(); } return; }
+    const pd = t.closest('[data-plpdone]'); if (pd) { const [i, b] = pd.dataset.plpdone.split('-').map(Number), Q = await QJ(), M = MEM(); const x = Object.assign({}, M[i] || {}); x.upto = b; x.st = b >= Q[i][2].length ? 'm' : 'w'; if (x.st === 'm' && !x.due) { x.iv = 0; x.due = TODAY() + 1; } M[i] = x; setMEM(M); toast(x.st === 'm' ? `ما شاء الله، أتممت ${Q[i][0]}` : 'بارك الله فيك'); rr(); return; }
+    if (t.closest('[data-plquiz]')) { quiz(await QJ()); return; }
+    if (t.closest('[data-plrevb]')) { const h = $('plq') && $('plq').querySelector('.plqh'); if (h) h.classList.add('on'); return; }
+    const ft = t.closest('[data-plft]'); if (ft) { LF.t = ft.dataset.plft; rr(); return; } const ff = t.closest('[data-plff]'); if (ff) { LF.f = ff.dataset.plff; rr(); return; } if (t.closest('[data-plarch]')) { LF.arch = LF.arch ? 0 : 1; rr(); return; }
+    const li = t.closest('.plli[data-id]'); if (li) { const id = li.dataset.id, L = LIB(), x = L.find(y => y.id === id); if (!x) return;
+      if (t.closest('[data-plcopy]')) { try { await navigator.clipboard.writeText((x.ti ? x.ti + '\n' : '') + x.tx); toast('نسخته'); } catch {} return; }
+      if (t.closest('[data-plar]')) { x.arch = !x.arch; setLIB(L); rr(); return; }
+      if (t.closest('[data-pldel]')) { const b = t.closest('[data-pldel]'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'متأكد؟'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'حذف'; }, 4000); return; } setLIB(L.filter(y => y.id !== id)); rr(); return; } }
+    if (t.closest('[data-plexplib]')) { const L = LIB(); const tx = L.map(x => `[${LT[x.ty]}]${x.f ? ' (' + x.f + ')' : ''} ${new Date(x.ts).toLocaleDateString('ar-SA')}\n${x.ti ? x.ti + '\n' : ''}${x.tx}\n`).join('\n———\n\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + tx], { type: 'text/plain;charset=utf-8' })); a.download = `maktabati-${today()}.txt`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800); return; }
+    const md = t.closest('[data-plmdel]'); if (md) { const id = t.closest('[data-mid]').dataset.mid; setMSG(MSG().filter(x => x.id !== id)); rr(); return; }
+    const ms = t.closest('[data-plmseen]'); if (ms) { const L = MSG(); const x = L.find(y => y.id === ms.dataset.plmseen); if (x) { x.seen = 1; setMSG(L); } home(); return; }
+    if (t.closest('[data-plprint]')) { document.body.classList.add('plprint'); setTimeout(() => { window.print(); setTimeout(() => document.body.classList.remove('plprint'), 500); }, 50); return; } });
+  document.addEventListener('submit', e => { const f = e.target; if (!(f.closest && f.closest('#plpage'))) return;
+    if (f.matches('[data-plform]')) { e.preventDefault(); const d = new FormData(f), tx = String(d.get('tx') || '').trim(); if (!tx) return; const L = LIB(); L.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), ty: d.get('ty') || 'n', ti: String(d.get('ti') || '').trim(), tx, f: String(d.get('f') || '').trim(), ts: Date.now() }); setLIB(L); toast('انحفظ في مكتبتك'); rr(); }
+    if (f.matches('[data-plmsg]')) { e.preventDefault(); const d = new FormData(f), tx = String(d.get('tx') || '').trim(), at = Date.parse(d.get('at') + 'T08:00:00'); if (!tx || isNaN(at)) return; const L = MSG(); L.push({ id: Date.now().toString(36), tx, at, ts: Date.now() }); setMSG(L); toast(`بتوصلك ${fmtD(at)} بإذن الله`); rr(); } });
+  document.addEventListener('input', e => { const q = e.target.closest && e.target.closest('[data-plq]'); if (!q) return; LF.q = q.value.trim(); clearTimeout(q._t); q._t = setTimeout(() => { rr(); const n = document.querySelector('[data-plq]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 300); });
+
   let lastU = U() && U().id;
   const upd = () => { try { home(); } catch (e) { console.error(e); } if (location.hash.startsWith('#/plus')) window.plRender(); };
   const check = async () => { const id = U() && U().id; if (id !== lastU) { lastU = id; if (id && !(ST && ST.id === id && ST.v)) { upd(); await refresh(); } } upd(); };
@@ -7312,7 +7474,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797426979'; let pend = false;
+  const BUILD = '1797429957'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
