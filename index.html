@@ -2643,6 +2643,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
 .plmc{max-width:440px}
 @media (max-width:380px){.plmcin{aspect-ratio:auto;gap:12px}}
 .slogout{margin-top:12px}.slogout .sit b{color:#d8735f}
+.hlc.hlhi{outline:2px solid var(--gold);outline-offset:4px;border-radius:14px;transition:outline-color 2s}
 </style>
 </head>
 <body>
@@ -4333,7 +4334,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
     const off = dayNo() % c.items.length; const order = c.items.map((d, i) => i).slice(off).concat(c.items.map((d, i) => i).slice(0, off));
     $('alist').innerHTML = order.map((i, j) => { const d = c.items[i]; return `<div class="acd${j === 0 ? ' today' : ''}" style="animation-delay:${j * 60}ms">${j === 0 ? '<span class="tag">دعاء اليوم</span>' : ''}<p class="${d.q ? 'q' : ''}">${esc(d.t)}</p><div class="foot"><small>${srcH(d.src)}</small><button type="button" data-i="${i}">نسخ</button></div></div>`; }).join('');
   };
-  fetch('adiya.json').then(r => r.json()).then(d => { AD = d; renderAd(); }).catch(() => {});
+  fetch('adiya.json').then(r => r.json()).then(d => { AD = d; let q = null; try { q = new URLSearchParams(location.search).get('adcat'); } catch {} if (q != null && d[+q]) { acat = +q; setTimeout(() => { try { setAT('adiya'); } catch {} const el = $('adiya'); if (el) el.scrollIntoView({ block: 'start' }); try { history.replaceState(null, '', location.pathname + location.hash); } catch {} }, 700); } renderAd(); }).catch(() => {});
   $('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; acat = +b.dataset.c; renderAd(); });
   $('alist').addEventListener('click', async e => {
     const b = e.target.closest('button[data-i]'); if (!b) return; const d = AD[acat].items[+b.dataset.i];
@@ -5062,7 +5063,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
   document.addEventListener('click', e => { const a = e.target.closest('[data-dhk]'); if (a) { TS.i = +a.dataset.dhk; tSave(); } }, true);
 
   // ===================== reminders =====================
-  const RDEF = { wird: { on: 1, t: '21:00' }, am: { on: 1, t: '06:00' }, pm: { on: 1, t: '16:30' }, witr: { on: 1, t: '22:30' }, mon: { on: 1, t: '21:00' }, thu: { on: 1, t: '21:00' }, kahf: { on: 0, t: '10:00' }, hifz: { on: 0, t: '20:00' }, bid: { on: 0, t: '21:00' }, week: { on: 1, t: '20:00' }, duha: { on: 0, t: '09:00' }, mulk: { on: 0, t: '22:00' }, nawm: { on: 0, t: '22:30' }, mwsm: { on: 1, t: '21:00' }, sadq: { on: 0, t: '12:00' }, ayah: { on: 0, t: '08:00' }, brief: { on: 0, t: '06:30' }, slwf: { on: 0, t: '16:00' }, istg: { on: 0, t: '17:30' } };
+  const RDEF = { wird: { on: 1, t: '21:00' }, am: { on: 1, t: '06:00' }, pm: { on: 1, t: '16:30' }, witr: { on: 1, t: '22:30' }, mon: { on: 1, t: '21:00' }, thu: { on: 1, t: '21:00' }, kahf: { on: 0, t: '10:00' }, hifz: { on: 0, t: '20:00' }, bid: { on: 0, t: '21:00' }, week: { on: 1, t: '20:00' }, duha: { on: 0, t: '09:00' }, mulk: { on: 0, t: '22:00' }, nawm: { on: 0, t: '22:30' }, mwsm: { on: 1, t: '21:00' }, sadq: { on: 0, t: '12:00' }, ayah: { on: 0, t: '08:00' }, qsday: { on: 1, t: '20:30' }, hday: { on: 1, t: '13:30' }, dday: { on: 1, t: '10:30' }, brief: { on: 0, t: '06:30' }, slwf: { on: 0, t: '16:00' }, istg: { on: 0, t: '17:30' } };
   let RM = Object.assign({}, RDEF, store.get('sk-rem', {})); if (RM.fast) { RM.mon = RM.mon || { ...RM.fast }; RM.thu = RM.thu || { ...RM.fast }; delete RM.fast; }
   const RINFO = {
     wird: ['الورد اليومي من القرآن', 'يقول لك كم صفحة باقية من ورد ختمتك ومن وين تبدأ، وما يجيك إذا خلّصت ورد اليوم', 'اقرأ وردك من القرآن اليوم'],
@@ -5081,6 +5082,9 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
     brief: ['ملخص يومك الصباحي', 'يومياً · مواقيت اليوم، وكم باقي على وردك، في إشعار واحد', 'مواقيت اليوم ووردك'],
     slwf: ['الصلاة على النبي ﷺ يوم الجمعة', 'كل جمعة · «إن من أفضل أيامكم يوم الجمعة… فأكثروا عليّ من الصلاة فيه» سنن أبي داود (1047)', 'أكثر من الصلاة على النبي ﷺ في يوم الجمعة'],
     istg: ['الاستغفار قبل المغرب', 'يومياً · «والله إني لأستغفر الله وأتوب إليه في اليوم أكثر من سبعين مرة» صحيح البخاري (6307)', 'قل: أستغفر الله وأتوب إليه، ولو مئة مرة'],
+    qsday: ['قصة اليوم', 'يومياً · قصة جديدة من القصص الموثقة، والإشعار يفتحها لك على طول', 'قصة اليوم جاهزة، اضغط واقرأها'],
+    hday: ['حديث اليوم', 'يومياً · حديث من الأربعين النووية بنصه، والإشعار يفتحه لك', 'حديث اليوم جاهز، اضغط واقرأه'],
+    dday: ['دعاء اليوم', 'يومياً · دعاء من القرآن والسنة بمصدره، والإشعار يفتحه لك', 'دعاء اليوم لك، اضغط واقرأه'],
     ayah: ['آية اليوم', 'يومياً · آية جديدة مع تفسيرها، والإشعار يفتحها لك على طول', 'آية اليوم جاهزة، اقرأها مع تفسيرها'],
     sadq: ['صدقة اليوم', 'يومياً · «ما نقصت صدقة من مال» صحيح مسلم (2588)', 'تصدّق اليوم ولو بالقليل، والدال على الخير كفاعله'],
     bid: ['صيام الأيام البيض', 'ليلة ١٣ و١٤ و١٥ من كل شهر هجري · «صوم ثلاثة أيام من كل شهر صوم الدهر كله» رواه البخاري (١٩٧٩)', 'بكرة من الأيام البيض، يُسن صيامه. انوِ الصيام وتسحّر']
@@ -5088,7 +5092,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
   window.skMwsm = dt => { try { const P = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', timeZone: 'UTC' }).formatToParts(dt), g = t => +(P.find(x => x.type === t) || {}).value; const m = g('month'), d = g('day'); return m === 12 && d === 9 ? 'عرفة' : m === 1 && d === 9 ? 'تاسوعاء' : m === 1 && d === 10 ? 'عاشوراء' : ''; } catch { return ''; } };
   window.skRem = { get: () => RM, info: RINFO, set: (k, o) => { RM[k] = Object.assign({}, RM[k] || {}, o); store.set('sk-rem', RM); try { renderHome(); } catch {} } };
   const renderR = () => {
-    { const G = [['القرآن', ['wird', 'ayah', 'kahf', 'mulk', 'hifz']], ['الأذكار والصلاة', ['brief', 'am', 'pm', 'istg', 'nawm', 'duha', 'witr', 'slwf']], ['الصيام', ['mon', 'thu', 'bid', 'mwsm']], ['أخرى', ['sadq', 'week']]]; const seen = new Set(G.flatMap(g => g[1])); const rest = Object.keys(RINFO).filter(k => !seen.has(k)); if (rest.length) G[3][1].push(...rest);
+    { const G = [['القرآن', ['wird', 'ayah', 'kahf', 'mulk', 'hifz']], ['يومياتك', ['qsday', 'hday', 'dday']], ['الأذكار والصلاة', ['brief', 'am', 'pm', 'istg', 'nawm', 'duha', 'witr', 'slwf']], ['الصيام', ['mon', 'thu', 'bid', 'mwsm']], ['أخرى', ['sadq', 'week']]]; const seen = new Set(G.flatMap(g => g[1])); const rest = Object.keys(RINFO).filter(k => !seen.has(k)); if (rest.length) G[3][1].push(...rest);
       const hs = document.documentElement.classList.contains('hsrc'), ds = k => { const d = RINFO[k][1]; return hs ? d.split(' · ')[0] : d; };
       $('rset').innerHTML = G.map(([gn, ks], gi) => { const L = ks.filter(k => RINFO[k]); const on = L.filter(k => RM[k].on).length; return `<details class="rgrp"${gi === 0 || on ? ' open' : ''}><summary>${gn} <small>${on ? `${ar(on)} مفعّل` : 'كلها موقفة'}</small></summary><div class="rgl">${L.map(k => `<div class="rrow"><label class="rsw"><input type="checkbox" data-rk="${k}" ${RM[k].on ? 'checked' : ''}><span></span></label><div><b>${RINFO[k][0]}</b><small>${esc(ds(k))}</small></div><input type="time" data-rt="${k}" value="${RM[k].t}" aria-label="وقت ${RINFO[k][0]}"></div>`).join('')}</div></details>`; }).join(''); }
     $('rnotif').textContent = 'Notification' in window && Notification.permission === 'granted' ? 'تنبيهات المتصفح مفعّلة' : 'تفعيل تنبيهات المتصفح';
@@ -7823,7 +7827,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797439421'; let pend = false;
+  const BUILD = '1797439833'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -8510,6 +8514,7 @@ self.onmessage = async e => { const m = e.data;
         { const nD = +store.get('sk-dhn', 3) || 0; const sl = DHS[nD] || []; const PTs = P5.map(([p]) => T[p]).filter(Boolean); const day = D2.y * 400 + D2.m * 32 + D2.d;
           sl.forEach((w, j) => { const [a, b] = DHW[w]; let h = a + (b - a) * dhRnd(day * 7 + j); if (PTs.some(pt => Math.abs(pt - h) < .3)) h += .45; const t = at(h); if (t <= now) return; let di = Math.floor(dhRnd(day * 13 + j * 5) * DHK.length); if (D2.wd === 5 && j === 0) di = 1; const d = DHK[di]; items.push({ at: new Date(t).toISOString(), title: d[1].replace(/[\u064B-\u0652]/g, ''), body: d[2], tag: 'dhk', url: './?dh=' + d[0] + '#/home' }); }); }
         Object.keys(RI).forEach(r => { const x = R[r]; if (!x || !x.on || !x.t) return; if (r === 'hifz' && !store.get('sk-hifz', null)) return; if ((r === 'mon' && D2.wd !== 0) || (r === 'thu' && D2.wd !== 3) || (r === 'kahf' && D2.wd !== 5) || (r === 'week' && D2.wd !== 5) || (r === 'slwf' && D2.wd !== 5)) return; if (r === 'bid') { const hd = +new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(D2.y, D2.m - 1, D2.d, 12))); if (![12, 13, 14].includes(hd)) return; } if (r === 'mwsm') { const nm = window.skMwsm(new Date(Date.UTC(D2.y, D2.m - 1, D2.d, 12) + 864e5)); if (!nm) return; } let body = RI[r][2] || ''; if (r === 'wird') { const W = window.skKhWird && window.skKhWird(); if (W) { if (k === 0 && W.doneToday) return; body = window.skWirdMsg(W, k > 0); } }
+          if (k === 0 && r === 'qsday' && window.qsTodayT) body = `${window.qsTodayT}، اضغط واقرأها`; if (r === 'hday' && window.skHdayT) { const t0 = window.skHdayT(D2); if (t0) body = t0; } if (r === 'dday' && window.skDdayT) { const t0 = window.skDdayT(D2); if (t0) body = t0; }
           if (r === 'brief') { body = `${CITY[0]}: الفجر ${hm(T.fajr)} · الظهر ${hm(T.dhuhr)} · العصر ${hm(T.asr)} · المغرب ${hm(T.maghrib)} · العشاء ${hm(T.isha)}`; const W = window.skKhWird && window.skKhWird(); if (W) body += ' · ' + window.skWirdMsg(W, true); if (D2.wd === 5) body += ' · اليوم جمعة: الكهف والصلاة على النبي ﷺ'; } const [hh, mm] = x.t.split(':').map(Number), t = at(hh + mm / 60); if (t > now) items.push({ at: new Date(t).toISOString(), title: RI[r][0], body, tag: 'rem-' + r, url: window.skNUrl(r) }); }); }
       { const q = adh.qh; if (q && q.on && q.f && q.t) { const [fh, fm] = q.f.split(':').map(Number), [th, tm2] = q.t.split(':').map(Number), F = fh * 60 + fm, Tt = th * 60 + tm2; const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: ZONE || 'Asia/Riyadh' }); for (let i = items.length - 1; i >= 0; i--) { const it = items[i]; if (q.adh !== 0 && /^(adhan|suhoor|iftar)/.test(it.tag)) continue; const [h2, m2] = fmt.format(new Date(it.at)).split(':').map(Number), x = h2 * 60 + m2; const inQ = F <= Tt ? (x >= F && x < Tt) : (x >= F || x < Tt); if (inQ) items.splice(i, 1); } } }
     return items.sort((a, b) => a.at.localeCompare(b.at)).slice(0, 120); };
@@ -8526,8 +8531,17 @@ self.onmessage = async e => { const m = e.data;
     window.skShowMsg = async id => { const S = window.skSB; let m = null; try { const r = await S.sbf('/rest/v1/site_config?key=eq.bmsgs&select=value', { auth: false }); const L = (r && r[0] && r[0].value) || []; m = L.find(x => x.id === id) || null; } catch {}
       if (!m) { dhOv('<h4>سدرة</h4><p class="dhb">ما لقينا الرسالة، يمكن انحذفت.</p><div class="row"><button type="button" data-dx>إغلاق</button></div>'); return; }
       const lk = m.l && /^(https:\/\/|#\/)/.test(m.l) ? m.l : ''; const o = dhOv(`<h4>${esc(m.t || 'سدرة')}</h4><p class="dhb">${esc(m.b || '')}</p>${m.at ? `<small>${new Date(m.at).toLocaleDateString('ar-SA-u-nu-arab-ca-islamic-umalqura', { day: 'numeric', month: 'long' })}</small>` : ''}<div class="row">${lk ? `<a class="dl dhc" href="${esc(lk)}"${lk.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} data-dl>افتح</a>` : ''}<button type="button" data-dx>إغلاق</button></div>`); const a = o.querySelector('[data-dl]'); if (a && lk.startsWith('#/')) a.onclick = () => o.remove(); };
-    // كل إشعار يفتح مكانه بالضبط
-    window.skNUrl = r => './?n=' + r + '#/' + ({ wird: 'quran', hifz: 'tasmee', week: 'plan', am: 'adhkar', pm: 'adhkar', nawm: 'adhkar', witr: 'adhkar', duha: 'adhkar', mulk: 'quran', kahf: 'quran', sadq: 'sadaqa', ayah: 'home', brief: 'salah', slwf: 'adhkar', istg: 'adhkar', mon: 'ibadat', thu: 'ibadat', bid: 'ibadat', mwsm: 'ibadat' }[r] || 'home');
+  
+  // حديث اليوم ودعاء اليوم للإشعارات: نفس الترتيب اليومي، والنص كما هو من الملفات
+  { let HN = null, ADY = null; fetch('hadith.json').then(r => r.json()).then(d => { HN = (d.books.find(b => b.id === 'nawawi') || {}).h || []; }).catch(() => {}); fetch('adiya.json').then(r => r.json()).then(d => { ADY = d; }).catch(() => {});
+    const dn = D2 => D2 ? Math.floor(Date.UTC(D2.y, D2.m - 1, D2.d) / 864e5) : Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+    const core = t => { const m = String(t).match(/["«“]([^"»”]{15,})["»”]/); return (m ? m[1] : t).replace(/\s+/g, ' ').trim(); };
+    const cut = (t, n) => t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t;
+    window.skHdayI = D2 => HN && HN.length ? dn(D2) % HN.length : 0;
+    window.skHdayT = D2 => HN && HN.length ? cut('«' + core(HN[window.skHdayI(D2)].t) + '»', 190) : '';
+    window.skDdayO = D2 => { if (!ADY) return null; const all = ADY.filter(c => !/^(riyadh|ramadan|umrah)/.test(c.id)).flatMap(c => c.items); return all.length ? all[dn(D2) % all.length] : null; }; window.skDdayT = D2 => { const d = window.skDdayO(D2); return d ? cut(d.t, 190) : ''; }; }
+  // كل إشعار يفتح مكانه بالضبط
+    window.skNUrl = r => './?n=' + r + '#/' + ({ wird: 'quran', hifz: 'tasmee', week: 'plan', am: 'adhkar', pm: 'adhkar', nawm: 'adhkar', witr: 'adhkar', duha: 'adhkar', mulk: 'quran', kahf: 'quran', sadq: 'sadaqa', ayah: 'home', brief: 'salah', slwf: 'adhkar', istg: 'adhkar', qsday: 'qisas', hday: 'ahadith', dday: 'adhkar', mon: 'ibadat', thu: 'ibadat', bid: 'ibadat', mwsm: 'ibadat' }[r] || 'home');
     const libTab = id => { go('adhkar'); setTimeout(() => { try { setAT('lib'); } catch {} const t = document.createElement('i'); t.dataset.tab = id; document.body.appendChild(t); t.click(); t.remove(); const l = $('lib'); if (l) l.scrollIntoView({ block: 'start' }); }, 350); };
     const runN = n => { if (!n) return; try {
       if (n === 'wird') { go('quran'); setTimeout(() => { const t = document.querySelector('[data-qt="khatma"]'); if (t) t.click(); setTimeout(() => { const b = $('kread'); if (b) b.click(); else { const k = $('khatma'); if (k) k.scrollIntoView({ block: 'start' }); } }, 400); }, 350); }
@@ -8545,6 +8559,9 @@ self.onmessage = async e => { const m = e.data;
       else if (n === 'sadq') go('sadaqa');
       else if (['mon', 'thu', 'bid', 'mwsm'].includes(n)) { go('ibadat'); setTimeout(() => { const f = $('sawm'); if (f) f.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 450); }
       else if (n === 'hifz') go('tasmee'); else if (n === 'week') go('plan');
+      else if (n === 'qsday') { if (window.qsOpenToday) window.qsOpenToday(); else go('qisas'); }
+      else if (n === 'hday') { const i = window.skHdayI ? window.skHdayI() : 0; if (window.skOpenHadith) window.skOpenHadith(i); else go('ahadith'); }
+      else if (n === 'dday') { go('adhkar'); setTimeout(() => { try { setAT('adiya'); } catch {} const d = window.skDdayO && window.skDdayO(); if (d) { const o = dhOv(`<h4>دعاء اليوم</h4><p class="dht">${esc(d.t)}</p><small>${srcH(d.src || '')}</small><div class="row"><button type="button" data-dx>آمين</button></div>`); } else { const el = $('adiya'); if (el) el.scrollIntoView({ block: 'start' }); } }, 600); }
     } catch {} };
     window.skRunN = runN;
     // تنبيه لطيف في الرئيسية لمن ما فعّل الإشعارات
@@ -10283,7 +10300,9 @@ self.onmessage = async e => { const m = e.data;
       const d = e.target.closest('[data-hdl]'); if (d) { const h = B().h[+d.dataset.hdl]; go('ai'); setTimeout(() => { const w = h.t.replace(/[^ء-ي\s]/g, ' ').split(/\s+/).filter(x => x.length > 3).slice(6, 9).join(' '); $('aiin').value = 'حديث ' + w; $('aiform').requestSubmit(); }, 400); } });
     document.addEventListener('change', e => { if (e.target.id === 'hlc') { ch = e.target.value; lim = 40; render(); } });
     let qt = 0; document.addEventListener('input', e => { if (e.target.id === 'hlq') { clearTimeout(qt); qt = setTimeout(() => { lim = 40; render(); }, 250); } });
-    window.skPageInit = Object.assign(window.skPageInit || {}, { ahadith: render }); if (document.body.dataset.pg === 'ahadith') render();
+    const initH = async () => { let nh = null; try { nh = new URLSearchParams(location.search).get('nh'); } catch {} if (nh != null && !initH.d) { initH.d = 1; bk = 'nawawi'; ch = ''; lim = Math.max(40, +nh + 1); await render(); const el = $('hd-nawawi-' + (+nh)); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('hlhi'); } try { history.replaceState(null, '', location.pathname + location.hash); } catch {} return; } return render(); };
+    window.skOpenHadith = i => { initH.d = 1; bk = 'nawawi'; ch = ''; lim = Math.max(40, i + 1); go('ahadith'); setTimeout(async () => { await render(); const el = $('hd-nawawi-' + i); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('hlhi'); } }, 350); };
+    window.skPageInit = Object.assign(window.skPageInit || {}, { ahadith: initH }); if (document.body.dataset.pg === 'ahadith') initH();
   }
   // ---------- أهداف الشهر + تقويم العبادة + الشارات ----------
   {
@@ -10502,7 +10521,8 @@ self.onmessage = async e => { const m = e.data;
     const para = t => esc(t).replace(/﴿([^﴾]+)﴾/g, '<q class="qay">﴿$1﴾</q>').replace(/«([^»]+)»/g, '<q class="qhd">«$1»</q>');
 
     // ---- home card
-    const homeCard = async () => { const el = $('qsday'); if (!el) return; await load(); const it = today(); if (!it) { el.hidden = true; return; } el.hidden = false; const P = PROG()[it.id];
+    window.qsOpenToday = async () => { await load(); const it = today(); go('qisas'); if (it) setTimeout(() => { try { open(it.id); } catch {} }, 350); };
+    const homeCard = async () => { const el = $('qsday'); if (!el) return; await load(); const it = today(); if (it) window.qsTodayT = it.t; if (!it) { el.hidden = true; return; } el.hidden = false; const P = PROG()[it.id];
       const nch = (it.ch || []).length, pc = P && nch ? Math.min(100, Math.round(((P.c || 0) + 1) / nch * 100)) : 0;
       el.innerHTML = `<div class="pwhead"><h2>قصة اليوم</h2><a class="mall" href="#/qisas">كل القصص ‹</a></div><article class="qscard qsday qsd2"><div class="qsart" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 46c7-3 14-3 20 1 6-4 13-4 20-1v12c-7-3-14-3-20 1-6-4-13-4-20-1z" fill="currentColor" opacity=".9"/></svg><span>${nch ? ar(nch) + ' فصول' : ''}</span></div><div class="qsbd"><div class="qstg"><span>${esc(catN(it.cat))}</span><span>قراءة ${MN(mins(it))}</span></div><h3>${esc(it.t)}</h3><p>${esc(it.sub)}</p>${pc ? `<div class="qspg"><i style="width:${pc}%"></i></div>` : ''}<div class="row"><button type="button" class="dl" data-qopen="${esc(it.id)}">${P && P.c ? 'كمّل القراءة' : 'اقرأ القصة'}</button><button type="button" class="dl ghost" data-qlisten="${esc(it.id)}">استمع لها</button></div><p class="mnote">تتجدد كل يوم إن شاء الله.</p></div></article>`; };
 
