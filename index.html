@@ -2685,6 +2685,9 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
 .mstat{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);text-align:center}
 .mfl{display:grid;gap:10px;margin-top:8px}.mfi{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg2)}.minpop .sm{font-size:16px;margin:2px 0;line-height:1.9}.mfi .row{gap:12px;margin-top:4px}
 .minpop [data-mindone].pulse{animation:mpl 1.4s ease-in-out 3}@keyframes mpl{50%{transform:scale(1.05)}}
+
+.adm1{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.adm1 div p{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0 0;font-size:12px;color:var(--mute)}.adm1 div p span{border:1px solid var(--line);border-radius:999px;padding:1px 8px}.adm1 .big b{font-size:38px}
+.admh4{margin:14px 0 6px;font-size:14px}.admch.su i{background:color-mix(in srgb,var(--gold) 55%,#7fb4a0)}
 </style>
 </head>
 <body>
@@ -8105,7 +8108,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797453326'; let pend = false;
+  const BUILD = '1797456066'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -8619,10 +8622,16 @@ self.onmessage = async e => { const m = e.data;
       catch (e) { B.innerHTML = '<p>ما قدرت أجيب الإحصائيات. تأكد من الاتصال.</p><div id="admx"></div>'; }
       Promise.resolve(admExtra()).then(() => admMore()); admAcc(); admLive(); const rb = $('admref'); if (rb) rb.onclick = () => { rb.disabled = true; rb.textContent = 'يحدّث…'; admRender().finally(() => {}); }; };
     const AGO = t => { if (!t) return 'ما دخل'; const m = Math.round((Date.now() - new Date(t)) / 6e4); if (m < 1) return 'الحين'; if (m < 60) return m === 1 ? 'قبل دقيقة' : m === 2 ? 'قبل دقيقتين' : 'قبل ' + ar(m) + (m <= 10 ? ' دقائق' : ' دقيقة'); const h = Math.round(m / 60); if (h < 24) return 'قبل ' + ar(h) + (h <= 10 ? ' ساعات' : ' ساعة'); const d = Math.round(h / 24); return 'قبل ' + ar(d) + (d === 1 ? ' يوم' : d === 2 ? ' يومين' : d <= 10 ? ' أيام' : ' يوم'); };
-    const admLive = async () => { const W = $('admlive'); if (!W) return; let d; try { await S3.fresh(); d = await S3.sbf('/rest/v1/rpc/admin_live', { method: 'POST', body: {} }); } catch { W.innerHTML = ''; return; } if (!d) return; const mx = Math.max(1, ...(d.days || []).map(x => x.n));
-      W.innerHTML = `<div class="admtop"><h3>الزوار (كل شخص يُحسب مرة)</h3></div><div class="admg"><div class="live"><b>${ar(d.online)}</b><small>موجود في الموقع الحين<br>${ar(d.online_acc)} بحساب · ${ar(d.online_anon)} بدون حساب</small></div><div><b>${ar(d.today)}</b><small>شخص دخل اليوم<br>${ar(d.today_acc)} بحساب · ${ar(d.today_anon)} بدون حساب</small></div><div><b>${ar(d.week)}</b><small>شخص آخر ٧ أيام</small></div><div><b>${ar(d.month)}</b><small>شخص آخر ٣٠ يوم</small></div></div>
-        <div class="admch">${(d.days || []).map(x => `<div><b>${ar(x.n)}</b><i style="height:${Math.round(x.n / mx * 100)}%"></i>${ar(String(x.d).slice(8))}</div>`).join('')}</div>
-        <p class="mnote">صاحب الحساب يُحسب مرة وحدة حتى لو دخل من أكثر من جهاز أو أكثر من مرة. الزائر بدون حساب يُحسب مرة لكل جهاز. «الحين» يعني آخر ٥ دقائق. آخر تحديث ${new Date().toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit', second: '2-digit' })}، ويتحدث كل ٣٠ ثانية.</p>`;
+    const admLive = async () => { const W = $('admlive'); if (!W) return; let d, P = null; try { await S3.fresh(); [d, P] = await Promise.all([S3.sbf('/rest/v1/rpc/admin_live', { method: 'POST', body: {} }), S3.sbf('/rest/v1/rpc/plus_stats', { method: 'POST', body: {} }).catch(() => null)]); } catch { W.innerHTML = ''; return; } if (!d) return;
+      const SU = (P && Array.isArray(P.signups)) ? P.signups : [], suT = SU.length ? +SU[SU.length - 1].n || 0 : 0, suW = SU.slice(-7).reduce((a, x) => a + (+x.n || 0), 0);
+      const days = d.days || [], mx = Math.max(1, ...days.map(x => x.n)), smx = Math.max(1, ...SU.map(x => +x.n || 0));
+      const dn = x => ar(String(x.d).slice(8).replace(/^0/, ''));
+      W.innerHTML = `<div class="admtop"><h3>اليوم</h3><small class="mnote">من ١٢ الليل بتوقيت الرياض</small></div>
+        <div class="admg adm1"><div class="big"><b>${ar(d.today)}</b><small>زار الموقع اليوم</small><p><span>${ar(d.today_acc)} بحساب</span><span>${ar(d.today_anon)} بدون حساب</span></p></div><div class="live"><b>${ar(d.online)}</b><small>موجود الحين</small><p><span>${ar(d.online_acc)} بحساب</span><span>${ar(d.online_anon)} بدون</span></p></div><div><b>${ar(suT)}</b><small>سجّل حساب جديد اليوم</small><p><span>${ar(suW)} آخر ٧ أيام</span></p></div></div>
+        <div class="admg"><div><b>${ar(d.week)}</b><small>شخص آخر ٧ أيام</small></div><div><b>${ar(d.month)}</b><small>شخص آخر ٣٠ يوم</small></div>${P ? `<div><b>${ar(P.total)}</b><small>كل الحسابات</small></div>` : ''}</div>
+        <h4 class="admh4">الزوار كل يوم (آخر ١٤ يوم)</h4><div class="admch">${days.map(x => `<div><b>${ar(x.n)}</b><i style="height:${Math.round(x.n / mx * 100)}%"></i>${dn(x)}</div>`).join('')}</div>
+        ${SU.length ? `<h4 class="admh4">الحسابات الجديدة كل يوم (آخر ١٤ يوم)</h4><div class="admch su">${SU.map(x => `<div><b>${ar(x.n)}</b><i style="height:${Math.round((+x.n || 0) / smx * 100)}%"></i>${dn(x)}</div>`).join('')}</div>` : ''}
+        <p class="mnote">الشخص يُحسب مرة وحدة في اليوم: صاحب الحساب مرة حتى لو دخل من أكثر من جهاز، واللي بدون حساب مرة لكل جهاز. «الحين» يعني آخر ٥ دقائق. هذا العدّ بدأ ليلة ١٧ ديسمبر، فالأيام اللي قبلها تطلع صفر. آخر تحديث ${new Date().toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit', second: '2-digit' })}، ويتحدث كل ٣٠ ثانية.</p>`;
       const old = $('admoldv'); if (old) old.hidden = true; document.querySelectorAll('#admbody .oldv').forEach(x => x.hidden = true); };
     let admQ = '';
     const admAcc = async () => { const W = $('admacc'); if (!W) return; let a; try { await S3.fresh(); a = await S3.sbf('/rest/v1/rpc/admin_accounts', { method: 'POST', body: {} }); } catch { W.innerHTML = '<p class="mnote">ما قدرت أجيب الحسابات، اضغط «حدّث الحين».</p>'; return; }
