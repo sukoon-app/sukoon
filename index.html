@@ -4496,12 +4496,14 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
       ${night ? `<text class="anight" x="170" y="${(cy - 30).toFixed(1)}">الليل · يبدأ يومك الجديد مع الفجر</text>` : ''}`; }
   // weather (open-meteo, optional)
   const ICON = { sun: '<circle cx="12" cy="12" r="5" fill="#ffd36b"/><path d="M12 1v3M12 20v3M3.5 3.5l2 2M18.5 18.5l2 2M1 12h3M20 12h3M3.5 20.5l2-2M18.5 5.5l2-2" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"/>', moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="#f3ead6" stroke-width="1.8"/>' };
-  let wxCity = -1;
-  const loadWx = () => {
-    if (wxCity === CITY[0]) return; wxCity = CITY[0];
-    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${CITY[1]}&longitude=${CITY[2]}&current=temperature_2m,apparent_temperature,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=${encodeURIComponent(ZONE)}&forecast_days=1`)
-      .then(r => r.json()).then(w => { const c = w.current, d = w.daily; $('wxt').textContent = `${Math.round(c.temperature_2m)}°`; $('wxi').innerHTML = c.is_day ? ICON.sun : ICON.moon; $('wxf').textContent = `${Math.round(c.apparent_temperature)}°`; $('wxmin').textContent = `${Math.round(d.temperature_2m_min[0])}°`; $('wxmax').textContent = `${Math.round(d.temperature_2m_max[0])}°`; $('wx').hidden = false; })
-      .catch(() => { $('wx').hidden = true; });
+  let wxCity = -1, wxAt = 0, wxOk = false;
+  const loadWx = force => {
+    const la = +CITY[1], lo = +CITY[2]; if (!isFinite(la) || !isFinite(lo)) return;
+    const key = la.toFixed(3) + ',' + lo.toFixed(3);
+    if (!force && wxCity === key && Date.now() - wxAt < 10 * 60 * 1000) return; wxCity = key; wxAt = Date.now();
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la.toFixed(4)}&longitude=${lo.toFixed(4)}&current=temperature_2m,apparent_temperature,is_day&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1&cell_selection=land`, { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw 0; return r.json(); }).then(w => { if (wxCity !== key || !w || !w.current || !w.daily) return; wxOk = true; const c = w.current, d = w.daily; $('wxt').textContent = `${Math.round(c.temperature_2m)}°`; $('wxi').innerHTML = c.is_day ? ICON.sun : ICON.moon; $('wxf').textContent = `${Math.round(c.apparent_temperature)}°`; $('wxmin').textContent = `${Math.round(d.temperature_2m_min[0])}°`; $('wxmax').textContent = `${Math.round(d.temperature_2m_max[0])}°`; $('wx').hidden = false; })
+      .catch(() => { if (wxCity === key) wxAt = 0; if (!wxOk) $('wx').hidden = true; });
   };
 
   // prayer times — Jeddah, Umm al-Qura
@@ -4632,7 +4634,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
     const sec = Math.max(0, Math.floor(rem * 3600)); $('mcd').textContent = `${String(Math.floor(sec / 3600)).padStart(2, '0')}:${String(Math.floor(sec % 3600 / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; $('tbcd').textContent = nd($('mcd').textContent);
   };
   tickPT(); const ptTimer = setInterval(tickPT, 1000);
-  loadWx(); setInterval(() => { wxCity = -1; loadWx(); }, 30 * 60 * 1000);
+  loadWx(); setInterval(() => loadWx(true), 10 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) loadWx(); });
 
 
   // grandfather sadaqa — daily dua with hijri dates
@@ -8051,7 +8053,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797443312'; let pend = false;
+  const BUILD = '1797443762'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
