@@ -2490,14 +2490,14 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
 
 /* سِدرة بلس */
 .pllink{display:flex!important;align-items:center;gap:10px;margin:0 0 10px;padding:10px 12px!important;border-radius:16px;border:1px solid rgba(201,178,124,.45);background:linear-gradient(135deg,rgba(201,178,124,.14),rgba(201,178,124,.04))}
-.pllink .plmk{width:30px;height:30px;flex:none;border-radius:9px;background:#16352A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 9l3.6 8.9L36.5 21l-8.9 3.6L24 33.5l-3.6-8.9L11.5 21l8.9-3.1z' fill='%23C3A15B'/%3E%3Cpath d='M24 16v10M19 21h10' stroke='%2316352A' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat;box-shadow:inset 0 0 0 1px rgba(195,161,91,.5)}
+.pllink .plmk{width:30px;height:30px;flex:none;border-radius:9px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 9l3.6 8.9L36.5 21l-8.9 3.6L24 33.5l-3.6-8.9L11.5 21l8.9-3.1z' fill='%23C3A15B'/%3E%3Cpath d='M24 16v10M19 21h10' stroke='%2316352A' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
 .pllink b{display:block;font-size:15px}.pllink small{display:block;font-size:12px;color:var(--mute)}
 .plbdg{display:inline-flex;align-items:center;gap:3px;padding:1px 8px 1px 7px;margin-inline-start:6px;border-radius:999px;background:var(--gold,#C3A15B);color:#16352A;font:700 11px/1.6 system-ui,sans-serif;vertical-align:middle;white-space:nowrap}
 .plhome{padding-top:6px!important;padding-bottom:6px!important}
 .plcard{position:relative;overflow:hidden;border-radius:22px;padding:16px;border:1px solid rgba(201,178,124,.45);background:linear-gradient(150deg,color-mix(in srgb,var(--gold,#C3A15B) 12%,var(--bg2)),var(--bg2))}
 .plcard p{margin:8px 0;line-height:1.9;color:var(--mute)}.plcard .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .plh{display:flex;align-items:center;gap:12px}.plht{flex:1;min-width:0}.plht small{display:block;color:var(--gold,#C3A15B);font-size:12.5px}.plht b{display:block;font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.plg{flex:none;border-radius:13px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.plg{flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.22))}
 .plsl{color:var(--gold,#C3A15B)!important;font-weight:700;font-size:16px;margin:10px 0 2px!important}
 .plgo{flex:none;padding:7px 14px;border-radius:999px;border:1px solid rgba(201,178,124,.55);color:var(--gold,#C3A15B);font-size:13.5px;text-decoration:none}
 .plglow{position:absolute;inset:-40% -30% auto auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(201,178,124,.28),transparent 65%);pointer-events:none;animation:plglow 6s ease-in-out infinite alternate}
@@ -2525,7 +2525,7 @@ body[data-pg="kids"] [data-page]:not([data-page="kids"]){display:none!important}
 .plsi{position:relative;padding:14px;border-radius:16px;border:1px dashed rgba(201,178,124,.4);background:rgba(201,178,124,.04)}.plsi b{display:block;margin:4px 0}.plsi small{color:var(--mute);line-height:1.8}
 .pltag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:rgba(201,178,124,.18);color:var(--gold,#C3A15B)}
 .plpop .in{max-width:400px;text-align:center}.plpb{position:relative;padding:26px 20px 20px;overflow:hidden}
-.plpl{position:relative;display:inline-block;animation:plin .8s .1s cubic-bezier(.2,.9,.3,1.3) both}.plpl .plg{border-radius:24px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.plpl{position:relative;display:inline-block;animation:plin .8s .1s cubic-bezier(.2,.9,.3,1.3) both}.plpl .plg{filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
 .plrays{position:absolute;left:50%;top:70px;width:420px;height:420px;margin:-210px 0 0 -210px;background:repeating-conic-gradient(rgba(201,178,124,.13) 0 8deg,transparent 8deg 24deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:plspin 30s linear infinite}
 @keyframes plspin{to{transform:rotate(360deg)}}
 .plpb h3{margin:14px 0 4px;font-size:22px}.plpb p{color:var(--mute);line-height:1.9;margin:6px 0}.plk{display:block;margin-top:12px;color:var(--gold,#C3A15B);font-size:13px}
@@ -2600,7 +2600,7 @@ html.still .plbars i{animation:none}
 .mjmem{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 0;border-top:1px solid rgba(201,178,124,.15)}.mjmem b{display:block}.mjmem small{color:var(--mute);font-size:12px}.mja{display:flex;gap:10px}.mja button{background:none;border:0;color:var(--gold,#C3A15B);font:inherit;font-size:12.5px;cursor:pointer}
 .acpb.big{height:12px;margin:6px 0}
 
-.plbtn{position:fixed;z-index:40;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(201,178,124,.6);background:var(--bg2);box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .2s}.plbtn:active{transform:scale(.92)}.plbtn .plg{width:72%;height:72%;border-radius:9px;box-shadow:none}
+.plbtn{position:fixed;z-index:40;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(201,178,124,.6);background:var(--bg2);box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .2s}.plbtn:active{transform:scale(.92)}.plbtn .plg{width:78%;height:78%;filter:none}
 body.qmode .plbtn,body.rvopen .plbtn,body.trvon .plbtn{display:none!important}
 .plmq{font-family:"Sukoon Quran",Amiri,serif;font-size:19px;line-height:2}
 .sjh{text-align:center;margin:12px 0}.sjh h3{margin:0}.sjh small{color:var(--mute)}
@@ -6366,7 +6366,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
   window.skSB = { SB, SBON, sbf, fresh, push, localData, setSession: j => auSave(sess(j)), get AU() { return AU; }, get dirty() { return dirty; } };
   // ===================== سِدرة بلس: عضوية مجانية للمسجّلين بالبريد =====================
   {
-  const PLOGO = (z = 40) => `<svg class="plg" viewBox="0 0 48 48" width="${z}" height="${z}" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="#16352A"/><rect x="2.75" y="2.75" width="42.5" height="42.5" rx="12.4" fill="none" stroke="#C3A15B" stroke-opacity=".4" stroke-width="1.5"/><path d="M24 7.5l3.4 8.3L35.5 19l-8.1 3.3L24 30.5l-3.4-8.2L12.5 19l8.1-3.2z" fill="#C3A15B"/><path d="M24 14.5v9M19.5 19h9" stroke="#16352A" stroke-width="2.4" stroke-linecap="round"/><text x="24" y="40.5" text-anchor="middle" font-size="7.4" font-weight="700" letter-spacing=".4" fill="#C3A15B" font-family="system-ui,sans-serif">PLUS</text></svg>`;
+  const PLOGO = (z = 40) => `<svg class="plg" viewBox="0 0 48 48" width="${z}" height="${z}" aria-hidden="true"><path d="M24 3l4.4 10.6L39 18l-10.6 4.4L24 33l-4.4-10.6L9 18l10.6-4.4z" fill="var(--gold,#C3A15B)"/><path d="M24 12.5v11M18.5 18h11" stroke="var(--bg,#16352A)" stroke-width="2.6" stroke-linecap="round"/><text x="24" y="44" text-anchor="middle" font-size="8" font-weight="700" letter-spacing=".5" fill="var(--gold,#C3A15B)" font-family="system-ui,sans-serif">PLUS</text></svg>`;
   const BDG = '<span class="plbdg" title="عضو سِدرة بلس"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>بلس</span>';
   const K = () => window.skSB || {}, U = () => K().AU;
   const STK = 'sukoon-plst', ANK = 'sukoon-plann', WLK = 'sukoon-plwel';
@@ -7818,7 +7818,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797437718'; let pend = false;
+  const BUILD = '1797438112'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
