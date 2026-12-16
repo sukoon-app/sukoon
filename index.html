@@ -6334,7 +6334,7 @@ html.still .plbars i{animation:none}
       .map(([g, n, v]) => `<a class="pltile" href="#/${g}" data-go="${g}"><b>${v}</b><small>${n}</small></a>`).join(''); };
   const syncLine = () => { const u = U(); return u ? `<span class="pldot${K().dirty ? ' w' : ''}"></span>${K().dirty ? 'فيه تغييرات بتتزامن خلال ثواني' : `آخر نسخة احتياطية: ${ago(u.last)}`}` : ''; };
   // بطاقة الصفحة الرئيسية: إعلان دائم للزائر لين يسجّل، وبعدها بطاقة العضوية
-  let home = () => { let sec = $('plhome'); if (!sec) { sec = document.createElement('section'); sec.className = 'band plhome'; sec.id = 'plhome'; sec.dataset.page = 'home'; const at = $('pchips') || document.querySelector('[data-page="home"]'); if (!at) return; at.after(sec); }
+  let home = () => { let sec = $('plhome'); const at = document.querySelector('.hgrid.r1') || $('pchips') || document.querySelector('[data-page="home"]'); if (!sec) { sec = document.createElement('section'); sec.className = 'band plhome'; sec.id = 'plhome'; sec.dataset.page = 'home'; if (!at) return; at.after(sec); } else if (at && !at.contains(sec) && at.nextElementSibling !== sec && !(at.nextElementSibling && at.nextElementSibling.classList.contains('pnban') && at.nextElementSibling.nextElementSibling === sec)) at.after(sec);
     const st = state(), u = U(); let h;
     if (st === 'member') h = `<div class="plcard plme"><div class="plh">${PLOGO(42)}<div class="plht"><small>عضو سِدرة بلس ${BDG}</small><b>${esc(u.name || '')}</b></div><a class="plgo" href="#/plus" data-go="plus">لوحتي</a></div><div class="pltiles">${tiles()}</div><p class="plsync">${syncLine()}</p></div>`;
     else if (st === 'pending') h = `<div class="plcard plad"><div class="plh">${PLOGO(42)}<div class="plht"><small>باقي خطوة وحدة</small><b>أكّد بريدك وتتفعّل سِدرة بلس</b></div></div><p>أرسلنا لك رابط تأكيد على ${esc(showMail(u.email))}. افتحه وبتتفعّل عضويتك مجاناً.</p><div class="row"><button type="button" class="dl" data-plresend>أرسل رابط التأكيد مرة ثانية</button><button type="button" class="dl ghost" data-plcheck>أكّدت، حدّث الحالة</button></div><p class="status" data-plst></p></div>`;
@@ -6646,7 +6646,9 @@ html.still .plbars i{animation:none}
   const upd = () => { try { home(); } catch (e) { console.error(e); } try { stProj(); } catch {} if (location.hash.startsWith('#/plus')) window.plRender(); };
   const check = async () => { const id = U() && U().id; if (id !== lastU) { lastU = id; if (id && !(ST && ST.id === id && ST.v)) { upd(); await refresh(); } } upd(); };
   window.addEventListener('sk-profile', () => { check(); setTimeout(launch, 1200); }); window.addEventListener('storage', e => { if (e.key === 'sukoon-auth') check(); });
-  setInterval(() => { const id = U() && U().id; if (id !== lastU) check(); else if (document.querySelector('#plhome .plsync')) { const p = document.querySelector('#plhome .plsync'); const h = syncLine(); if (p.innerHTML !== h) p.innerHTML = h; } }, 4000);
+  const pos = () => { const sec = $('plhome'), at = document.querySelector('.hgrid.r1'); if (sec && at && at.nextElementSibling !== sec) at.after(sec); };
+  setTimeout(pos, 1500); setTimeout(pos, 4000);
+  setInterval(() => { pos(); const id = U() && U().id; if (id !== lastU) check(); else if (document.querySelector('#plhome .plsync')) { const p = document.querySelector('#plhome .plsync'); const h = syncLine(); if (p.innerHTML !== h) p.innerHTML = h; } }, 4000);
   upd(); if (U() && (!ST || ST.id !== U().id || !ST.v || Date.now() - (ST.t || 0) > 864e5)) refresh().then(upd);
   // نافذة بلس تحل محل نافذة «احفظ تقدّمك» عند الإطلاق، عشان ما تطلع نافذتين
   if (!U() && !ls.get(ANK)) window.__lgShown = 1;
@@ -7652,7 +7654,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797431155'; let pend = false;
+  const BUILD = '1797431624'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
