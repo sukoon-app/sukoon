@@ -2688,6 +2688,13 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
 
 .adm1{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.adm1 div p{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0 0;font-size:12px;color:var(--mute)}.adm1 div p span{border:1px solid var(--line);border-radius:999px;padding:1px 8px}.adm1 .big b{font-size:38px}
 .admh4{margin:14px 0 6px;font-size:14px}.admch.su i{background:color-mix(in srgb,var(--gold) 55%,#7fb4a0)}
+
+.tmlp{position:fixed;z-index:120;display:flex;flex-direction:column;gap:6px;min-width:190px;padding:10px;border-radius:14px;background:var(--bg2);border:1px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.35)}.tmlp b{font-size:13px;color:var(--gold)}.tmlp button{font:inherit;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer;text-align:start}.tmlp button.alink{border:0;background:none;padding:4px 12px;font-size:13px}
+#tmtext .tmw{-webkit-touch-callout:none}
+
+.admpgs{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}.admpgs .adck{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);cursor:pointer;line-height:1.4}.admpgs .adck input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--gold)}.admpgs .adck span{font-size:14px}.admpgs .adck:has(input:not(:checked)){opacity:.55}
+
+#trtext .tra.lpon{background:color-mix(in srgb,var(--gold,#C3A15B) 22%,transparent);border-radius:6px}#trtext .trw{-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -7720,7 +7727,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
       const commit = (T0, fin) => { if (!S) return; const T = unfill(T0); if (T.length > recN) { recN += feed(T.slice(recN), false, fin) || 0; } };
       rec.onstart = () => status('أسمعك… اقرأ من حفظك');
       rec.onresult = e => { let acc = '', fin = ''; for (let k = 0; k < e.results.length; k++) { const t = tq(e.results[k][0].transcript); if (!t) continue; acc = acc && t.startsWith(acc) ? t : (acc + ' ' + t).trim(); if (e.results[k].isFinal) fin = acc; } const F = fin ? fin.split(' ') : [], A = acc ? acc.split(' ') : []; lastA = A;
-        $('tmheard').textContent = 'سمعتك: ' + A.slice(-14).join(' '); commit(F, true); const U = S ? unfill(A) : []; if (S && U.length - 1 > recN) { let k = recN; while (k < U.length - 1 && S && S.p < S.W.length && sim(U[k], S.W[S.p].n) >= .8) { feed([U[k]]); k++; } recN = k; } if (S && U.length > recN) { tentative(U.slice(recN).join(' ')); if (!recT) recT = setTimeout(() => { recT = 0; commit(lastA, false); }, 1300); } };
+        $('tmheard').textContent = 'سمعتك: ' + A.slice(-14).join(' '); commit(F, true); const U = S ? unfill(A) : []; if (S && U.length > recN) { let k = recN; while (k < U.length && S && S.p < S.W.length && (k < U.length - 1 ? sim(U[k], S.W[S.p].n) >= .8 : (U[k].length >= 3 && sim(U[k], S.W[S.p].n) >= .93))) { feed([U[k]]); k++; } recN = k; } if (S && U.length > recN) { tentative(U.slice(recN).join(' ')); if (!recT) recT = setTimeout(() => { recT = 0; commit(lastA, false); }, 650); } };
       rec.onerror = e => { if (e.error === 'no-speech' || e.error === 'aborted') return; const m = SRERR[e.error]; if (m) { status(m); if (e.error !== 'network') { stopAll(); } } else status('صار خطأ في المايك (' + e.error + ')، اضغط المايك مرة ثانية'); };
       rec.onend = () => { clearTimeout(recT); recT = 0; try { commit(lastA, true); } catch {} lastA = []; recN = 0; if (S && S.on && SET.eng === 'live') { try { rec.start(); } catch { S.on = false; micUI(); status('وقف المايك، اضغطه وكمّل'); } } };
       try { rec.start(); } catch (err) { status('ما قدرت أشغّل المايك: ' + ((err && err.message) || '')); return false; } return true; };
@@ -7774,6 +7781,27 @@ self.onmessage = async e => { const m = e.data;
       $('tmnext').addEventListener('click', () => { if (/^صفحة/.test(lab) && SET.pg && SET.pg < 604) { SET.pg++; saveSet(); start(pgList(SET.pg), `صفحة ${ar(SET.pg)}`); return; } const end = L0[L0.length - 1]; if (end >= 6236) return backToSetup(); const [s, a] = absSA(end + 1); const n = Math.min(L0.length, 15); const L = []; for (let k = 0; k < n && a + k <= VC[s]; k++) L.push(absOf(s, a + k)); start(L); });
       $('tmshr').addEventListener('click', () => { const t = `سمّعت ${lab} في «سدرة» ودقتي ${acc}٪\nجرّب «ترتيل» في سدرة: ${SITE}`; if (navigator.share) navigator.share({ text: t }).catch(() => {}); else navigator.clipboard.writeText(t).then(() => toast('تم النسخ')).catch(() => {}); }); };
     const play = abs => { const wasOn = S && S.on; if (wasOn) stopAll(); if (au) au.pause(); const rep = Math.max(1, +SET.rep || 1); let k = 0; au = new Audio(ayUrl(abs)); const a0 = au; au.play().catch(() => toast('ما قدرت أشغّل الآية')); status(rep > 1 ? `▶ نشغّل الآية ${ar(rep)} مرات للحفظ… المايك موقف وقت التشغيل` : '▶ نشغّل الآية… المايك موقف وقت التشغيل'); au.onended = () => { k++; if (au === a0 && k < rep) { status(`▶ التكرار ${ar(k + 1)} من ${ar(rep)}`); setTimeout(() => { if (au === a0) a0.play().catch(() => {}); }, 600); return; } status(wasOn ? 'كمّل، اضغط المايك' : ''); }; };
+    // ---------- القارئ يقرأ اللي حددته: ضغطة مطوّلة على أي كلمة، أو حدّد نص بإصبعك ----------
+    let lpT = 0, lpXY = null, lpSeq = null;
+    const playRange = (k1, k2) => { if (!S) return; const wasOn = S.on; if (wasOn) stopAll(); if (au) au.pause(); lpSeq = { L: S.A.slice(k1, k2 + 1).map(A => A.abs), i: 0, wasOn };
+      const nx = () => { if (!lpSeq) return; if (lpSeq.i >= lpSeq.L.length) { status(lpSeq.wasOn ? 'خلص القارئ. اضغط المايك وكمّل' : 'خلص القارئ'); lpSeq = null; micUI && micUI(); return; } const abs = lpSeq.L[lpSeq.i]; const [, a] = absSA(abs); status(`▶ القارئ يقرأ الآية ${ar(a)}${lpSeq.L.length > 1 ? ` (${ar(lpSeq.i + 1)} من ${ar(lpSeq.L.length)})` : ''}… المايك موقف`); au = new Audio(ayUrl(abs)); const a0 = au; au.onended = () => { if (au !== a0 || !lpSeq) return; lpSeq.i++; nx(); }; au.play().catch(() => { toast('ما قدرت أشغّل التلاوة'); lpSeq = null; }); };
+      nx(); };
+    const lpHide = () => { const m = $('tmlp'); if (m) m.remove(); };
+    const lpShow = (x, y, k1, k2) => { lpHide(); if (!S) return; const m = document.createElement('div'); m.id = 'tmlp'; m.className = 'tmlp'; m.setAttribute('role', 'menu');
+      const a1 = S.A[k1].a, a2 = S.A[k2].a, one = k1 === k2;
+      m.innerHTML = `<b>${one ? `الآية ${ar(a1)}` : `الآيات ${ar(a1)}–${ar(a2)}`}</b><button type="button" role="menuitem" data-lp="sel">${one ? 'خل القارئ يقرأها' : 'خل القارئ يقرأها كلها'}</button>${k2 < S.A.length - 1 ? `<button type="button" role="menuitem" data-lp="end">يقرأ من هنا للنهاية</button>` : ''}<button type="button" role="menuitem" data-lp="x" class="alink">إلغاء</button>`;
+      document.body.appendChild(m); const w = m.offsetWidth, h = m.offsetHeight; m.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + 'px'; m.style.top = Math.max(8, Math.min(innerHeight - h - 8, y - h - 14)) + 'px';
+      m.onclick = e => { const b = e.target.closest('[data-lp]'); if (!b) return; const v = b.dataset.lp; lpHide(); try { getSelection().removeAllRanges(); } catch {} if (v === 'sel') playRange(k1, k2); else if (v === 'end') playRange(k1, S.A.length - 1); }; };
+    const kOf = el => { const a = el && el.closest && el.closest('.tma'); return a ? +a.dataset.k : -1; };
+    const tbox = $('tmtext');
+    if (tbox) {
+      tbox.addEventListener('pointerdown', e => { if (!S) return; clearTimeout(lpT); const k = kOf(e.target); if (k < 0) return; lpXY = [e.clientX, e.clientY]; lpT = setTimeout(() => { const sel = getSelection && getSelection(); if (sel && !sel.isCollapsed && tbox.contains(sel.anchorNode)) return; try { navigator.vibrate && navigator.vibrate(15); } catch {} lpShow(lpXY[0], lpXY[1], k, k); }, 550); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => tbox.addEventListener(ev, () => clearTimeout(lpT)));
+      tbox.addEventListener('pointermove', e => { if (lpXY && Math.hypot(e.clientX - lpXY[0], e.clientY - lpXY[1]) > 10) clearTimeout(lpT); });
+      tbox.addEventListener('contextmenu', e => { if (S && kOf(e.target) >= 0) e.preventDefault(); });
+      let selT = 0; document.addEventListener('selectionchange', () => { clearTimeout(selT); selT = setTimeout(() => { if (!S) return; const sel = getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return; const r = sel.getRangeAt(0); if (!tbox.contains(r.commonAncestorContainer)) return; const el1 = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement, el2 = r.endContainer.nodeType === 1 ? r.endContainer : r.endContainer.parentElement; let k1 = kOf(el1), k2 = kOf(el2); if (k1 < 0 && k2 < 0) return; if (k1 < 0) k1 = k2; if (k2 < 0) k2 = k1; if (k1 > k2) [k1, k2] = [k2, k1]; const bb = r.getBoundingClientRect(); lpShow(bb.left + bb.width / 2, bb.top, k1, k2); }, 450); });
+      document.addEventListener('pointerdown', e => { const m = $('tmlp'); if (m && !m.contains(e.target) && !tbox.contains(e.target)) lpHide(); });
+    }
     window.tmRandom = () => { let pool = []; try { const M = MH(); if (M && M.L && M.L.length) pool = M.L.slice(); } catch {} if (!pool.length) { const h2 = H(); pool = [...new Set(h2.ss.flatMap(x => (x.L || []).map(a => absSA(a)[0])))]; } if (!pool.length) pool = Array.from({ length: 37 }, (_, i) => 77 + i);
       const si = pool[Math.floor(Math.random() * pool.length)], n = Math.min(3, VC[si]), a = 1 + Math.floor(Math.random() * Math.max(1, VC[si] - n + 1)), L = []; for (let j = 0; j < n; j++) L.push(absOf(si, a + j)); SET.mode = 'hide'; start(L, `اختبار عشوائي · ${Q[si][0]}`); };
     const backToSetup = () => { stopAll(); S = null; if ($('tmrun').classList.contains('tmfull')) tmFull(false); $('tmrun').hidden = true; $('tmsum').hidden = true; $('tmsetup').hidden = false; $('mhf').hidden = false; quick(); hist(); errUI(); goalUI(); lsUI(); mhUI(); };
@@ -8117,7 +8145,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797497358'; let pend = false;
+  const BUILD = '1797497866'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -8722,8 +8750,8 @@ self.onmessage = async e => { const m = e.data;
           const d = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); CC.add = [{ id, title: t, file, poster: post, ratio: $('acvr').value, date: d, topic: $('acvtp').value.trim() || 'منوّع' }].concat(CC.add).slice(0, 60); await cfgSave('clips', CC); st.textContent = 'انرفع المقطع وصار أول القائمة'; $('acvf').value = ''; $('acvt').value = ''; drawC(); applyCfg(); }
         catch (err) { st.textContent = CFG.ok ? 'ما انرفع: ' + (/413|too large|exceeded/i.test(err.message) ? 'الملف كبير' : 'جرّب مرة ثانية') : 'يحتاج تفعيل قاعدة البيانات أول'; } b.disabled = false; pg.hidden = true; pg.firstChild.style.width = '0'; };
       // pages
-      const PGS = []; document.querySelectorAll('#pnav a[data-go], #tabbar a[data-go], #mpanel a[data-go]').forEach(a => { const g = a.dataset.go; if (g && g !== 'home' && g !== 'admin' && !PGS.some(x => x[0] === g)) PGS.push([g, (a.textContent || '').trim().split('\n')[0] || g]); });
-      const hid = (cfg.pages && cfg.pages.hidden) || []; $('apgl').innerHTML = PGS.map(([g, t]) => `<label class="adck"><input type="checkbox" data-pgv="${g}" ${hid.includes(g) ? '' : 'checked'}> ${esc(t)}</label>`).join('');
+      const PGS = []; document.querySelectorAll('#pnav a[data-go], #tabbar a[data-go], #mpanel a[data-go]').forEach(a => { const g = a.dataset.go; if (g && g !== 'home' && g !== 'admin' && !PGS.some(x => x[0] === g)) { const c = a.cloneNode(true); c.querySelectorAll('small,em,svg,i,.badge,.pldot,[aria-hidden="true"]').forEach(x => x.remove()); const t = (a.getAttribute('aria-label') || c.textContent || '').replace(/\s+/g, ' ').trim(); PGS.push([g, t || g]); } }); PGS.sort((x, y) => x[1].localeCompare(y[1], 'ar'));
+      const hid = (cfg.pages && cfg.pages.hidden) || []; $('apgl').innerHTML = PGS.map(([g, t]) => `<label class="adck"><input type="checkbox" data-pgv="${g}" ${hid.includes(g) ? '' : 'checked'}><span>${esc(t)}</span></label>`).join('');
       $('apgsv').onclick = async () => { const st = $('apgst'); const H2 = [...$('apgl').querySelectorAll('[data-pgv]')].filter(x => !x.checked).map(x => x.dataset.pgv); st.textContent = 'نحفظ…'; try { await cfgSave('pages', { hidden: H2 }); st.textContent = H2.length ? `انخفى ${ar(H2.length)} من الأقسام عن الزوار` : 'كل الأقسام ظاهرة'; applyCfg(); } catch { st.textContent = CFG.ok ? 'ما انحفظ' : 'يحتاج تفعيل قاعدة البيانات أول'; } };
       // books
       let BK = (Array.isArray(cfg.books) && cfg.books.length ? cfg.books : BOOKS).map(b => b.slice());
@@ -10079,6 +10107,23 @@ self.onmessage = async e => { const m = e.data;
         if (k === 'exit') return close(); if (k === 'all') return open(L0); if (k === 'err') return open(errAyat(E));
         if (k === 'next') { const n = L0.length, a = L0[L0.length - 1] + 1; return open(rangeList(a, a + n - 1)); } } });
     $('trtext').addEventListener('click', e => { const n = e.target.closest('.trn'); if (n) { const a = n.closest('.tra'); if (a) { pauseMic(); ayMenu(+a.dataset.abs); } return; } const w = e.target.closest('.trw'); if (w && T.done) { const W = T.W[+w.dataset.k]; if (W) play(W.abs); } });
+    // ----- اضغط مطوّل على أي كلمة أو حدّد نص، والقارئ يقراه -----
+    { let lpT = 0, lpXY = null, seq = null; const tb = $('trtext');
+      const absOfEl = el => { const a = el && el.closest && el.closest('.tra[data-abs]'); return a ? +a.dataset.abs : 0; };
+      const readRange = (a1, a2) => { pauseMic(); stopAud(); const rid = store.get('sk-trrec', REC), L = []; for (let x = a1; x <= a2; x++) L.push(x); seq = { L, i: 0 };
+        const nx = () => { if (!seq) return; if (seq.i >= seq.L.length) { seq = null; msg('خلص القارئ. اضغط المايك وكمّل من مكانك', 'in'); return; } const abs = seq.L[seq.i], [s0, a] = absSA(abs); msg(`القارئ يقرأ: سورة ${esc(SN(s0))}، الآية ${ar(a)}${seq.L.length > 1 ? ` (${ar(seq.i + 1)} من ${ar(seq.L.length)})` : ''} · <button type="button" class="trbtn" data-lpstop>إيقاف</button>`, 'in'); traOf(abs).forEach(e => e.classList.add('lpon')); TA.onended = null; TA.src = recURL(rid, abs); TA.play().catch(() => { toast('ما قدرت أشغّل التلاوة، تأكد من النت'); seq = null; }); };
+        TA.addEventListener('ended', function h() { if (!seq) { TA.removeEventListener('ended', h); return; } traOf(seq.L[seq.i]).forEach(e => e.classList.remove('lpon')); seq.i++; if (seq.i >= seq.L.length) TA.removeEventListener('ended', h); nx(); }); nx(); };
+      const stopSeq = () => { if (seq) { seq.L.forEach(a => traOf(a).forEach(e => e.classList.remove('lpon'))); seq = null; } stopAud(); msg(''); };
+      const menu = (a1, a2) => { const one = a1 === a2, [s1, x1] = absSA(a1), [s2, x2] = absSA(a2), end = T.L.length ? T.L[T.L.length - 1] : a2;
+        sheet(`<h3 class="trsh">${one ? ayHead(a1) : `من ${esc(SN(s1))} ${ar(x1)} إلى ${s1 === s2 ? '' : esc(SN(s2)) + ' '}${ar(x2)}`}<button type="button" data-shx aria-label="إغلاق">×</button></h3><div class="tracts"><button type="button" class="trbtn pri" data-lpr="${a1}-${a2}">${one ? 'خل القارئ يقرأ الآية' : 'خل القارئ يقرأ اللي حددته'}</button>${end > a2 ? `<button type="button" class="trbtn" data-lpr="${a1}-${end}">يقرأ من هنا للنهاية</button>` : ''}</div><p class="trnote">القارئ: ${esc((RL.find(r => r[0] === store.get('sk-trrec', REC)) || RL[0])[1])}. تقدر تغيّره من «استمع». المايك يوقف وقت التلاوة عشان ما يحسبها عليك.</p>`); };
+      document.addEventListener('click', e => { const b = e.target.closest('[data-lpr]'); if (b) { const [a1, a2] = b.dataset.lpr.split('-').map(Number); try { getSelection().removeAllRanges(); } catch {} const sx = $('trsheet') && $('trsheet').querySelector('[data-shx]'); if (sx) sx.click(); readRange(a1, a2); return; } if (e.target.closest('[data-lpstop]')) stopSeq(); });
+      tb.addEventListener('pointerdown', e => { clearTimeout(lpT); const abs = absOfEl(e.target); if (!abs) return; lpXY = [e.clientX, e.clientY]; lpT = setTimeout(() => { const sel = getSelection && getSelection(); if (sel && !sel.isCollapsed && tb.contains(sel.anchorNode)) return; try { navigator.vibrate && navigator.vibrate(15); } catch {} tb.dataset.lp = '1'; menu(abs, abs); }, 550); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => tb.addEventListener(ev, () => clearTimeout(lpT)));
+      tb.addEventListener('pointermove', e => { if (lpXY && Math.hypot(e.clientX - lpXY[0], e.clientY - lpXY[1]) > 10) clearTimeout(lpT); });
+      tb.addEventListener('click', e => { if (tb.dataset.lp) { delete tb.dataset.lp; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+      tb.addEventListener('contextmenu', e => { if (absOfEl(e.target)) e.preventDefault(); });
+      let selT = 0; document.addEventListener('selectionchange', () => { clearTimeout(selT); selT = setTimeout(() => { if (V.hidden) return; const sel = getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return; const r = sel.getRangeAt(0); if (!tb.contains(r.commonAncestorContainer)) return; const e1 = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentElement, e2 = r.endContainer.nodeType === 1 ? r.endContainer : r.endContainer.parentElement; let a1 = absOfEl(e1), a2 = absOfEl(e2); if (!a1 && !a2) return; a1 = a1 || a2; a2 = a2 || a1; if (a1 > a2) [a1, a2] = [a2, a1]; menu(a1, a2); }, 600); });
+    }
     // ----- صفحة ترتيل -----
     const box = document.createElement('div'); box.id = 'tr2'; const lead = document.querySelector('#tasmee > .lead'); (lead || document.querySelector('#tasmee > h2')).after(box);
     const opt = (n, f) => Array.from({ length: n }, (_, i) => `<option value="${i + 1}">${f(i + 1)}</option>`).join('');
