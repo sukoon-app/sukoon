@@ -8145,7 +8145,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797497866'; let pend = false;
+  const BUILD = '1797498935'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -10713,7 +10713,11 @@ self.onmessage = async e => { const m = e.data;
     const favs = () => store.get('sk-minfav', []) || [];
     const isFav = it => it && favs().some(x => x.t === it.t);
     const stopT = () => { clearInterval(tmr); tmr = null; };
-    const startT = () => { stopT(); t0 = Date.now(); const bar = () => { const d = $('minw'); if (!d) return stopT(); const p = Math.min(1, (Date.now() - t0) / 60000); const i = d.querySelector('.mbar i'); if (i) i.style.width = (p * 100).toFixed(1) + '%'; const tl = d.querySelector('.mtl'); if (tl) tl.textContent = p >= 1 ? 'اكتملت دقيقتك' : `${ar(Math.ceil(60 - p * 60))} ث`; if (p >= 1) { stopT(); d.querySelector('.mbar')?.classList.add('ok'); if (mode === 'tasbih') { const b = d.querySelector('[data-mindone]'); if (b) b.classList.add('pulse'); } } }; bar(); tmr = setInterval(bar, 250); };
+    const nDk = n => n === 1 ? 'ذكر واحد' : n === 2 ? 'ذكرين' : n <= 10 ? `${ar(n)} أذكار` : `${ar(n)} ذكر`;
+    let sessN = 0; const el60 = () => t0 && Date.now() - t0 >= 60000;
+    const doneLbl = () => el60() ? 'تم، الحمد لله' : 'تم، التالي';
+    const markFull = d => { d.querySelector('.mbar')?.classList.add('ok'); const b = d.querySelector('[data-mindone]'); if (b) { b.textContent = 'تم، الحمد لله'; b.classList.add('pulse'); } const r = d.querySelector('.mact'); if (r && !r.querySelector('[data-minmore]')) r.insertAdjacentHTML('beforeend', '<button type="button" class="dl ghost" data-minmore>دقيقة ثانية</button>'); };
+    const startT = () => { stopT(); if (!t0) { t0 = Date.now(); sessN = 0; } const bar = () => { const d = $('minw'); if (!d) return stopT(); const p = Math.min(1, (Date.now() - t0) / 60000); const i = d.querySelector('.mbar i'); if (i) i.style.width = (p * 100).toFixed(1) + '%'; const tl = d.querySelector('.mtl'); if (tl) tl.textContent = p >= 1 ? `اكتملت دقيقتك${sessN ? ` · قرأت ${nDk(sessN + 1)}` : ''}` : `باقي ${ar(Math.ceil(60 - p * 60))} ثانية${sessN ? ` · خلصت ${nDk(sessN)}` : ''}`; if (p >= 1) { stopT(); markFull(d); } }; bar(); tmr = setInterval(bar, 250); };
     const fs = () => +store.get('sk-minfs', 0) || 0;
     const chips = () => `<div class="mmodes" role="tablist">${MODES.map(([k, n]) => `<button type="button" role="tab" aria-selected="${k === mode}" data-minmode="${k}">${n}</button>`).join('')}</div>`;
     const foot = () => { const s = stats(); if (!s.total) return '<p class="mstat">دقيقة وحدة كل يوم تكفي. ابدأ أول دقيقة لك.</p>'; if (!s.today) return `<p class="mstat">ما سجّلت دقيقة اليوم للحين · المجموع ${ar(s.total)}</p>`; return `<p class="mstat">اليوم ${ar(s.today)} ${s.today === 1 ? 'دقيقة' : 'دقائق'} · سلسلة ${ar(s.streak)} ${s.streak === 1 ? 'يوم' : 'أيام'} · المجموع ${ar(s.total)}</p>`; };
@@ -10722,12 +10726,12 @@ self.onmessage = async e => { const m = e.data;
     const render = it => { cur = it; cnt = 0; mark(it);
       const n = it.n > 1 ? it.n : 0, ctr = it.c || n ? `<button type="button" class="mctr" data-minctr aria-label="عدّاد">${n ? `<b>${ar(0)}</b><small>من ${ar(n)}</small>` : `<b>${ar(0)}</b><small>اضغط مع كل مرة</small>`}</button>` : '';
       shell(`<div class="mcard"><small class="mk">${esc(it.k)}</small>${it.h ? `<h4 class="mh">${esc(it.h)}</h4>` : ''}<p class="${it.q ? 'mq' : it.a ? 'ma' : 'mt'}">${esc(it.t)}</p>${it.s ? `<small class="ms">${esc(it.s)}</small>` : ''}${it.x ? `<p class="mx"><b>التفسير الميسر:</b> ${esc(it.x)}</p>` : ''}${it.a ? '<p class="mx">ادعُ الله بهذا الاسم الحين بما في قلبك.</p>' : ''}${ctr}</div>
-        <div class="row mact"><button type="button" class="dl" data-mindone>تم، الحمد لله</button><button type="button" class="dl ghost" data-minnext>غيرها</button></div>
+        <div class="row mact"><button type="button" class="dl" data-mindone>${doneLbl()}</button><button type="button" class="dl ghost" data-minnext>غيرها</button></div>
         <div class="row mtools"><button type="button" class="alink" data-minfav aria-pressed="${isFav(it)}">${isFav(it) ? 'محفوظة' : 'احفظها'}</button><button type="button" class="alink" data-minshare>شارك</button>${it.sa ? `<button type="button" class="alink" data-minplay>استمع</button><button type="button" class="alink" data-minopen="${it.sa.join(':')}">افتح في المصحف</button>` : ''}</div>`);
       startT(); };
     const renderTasbih = () => { cur = { k: 'دقيقة تسبيح', t: MTS[tsI % MTS.length] }; cnt = 0;
       shell(`<div class="mcard mts"><small class="mk">دقيقة تسبيح · غيّر الذكر بالأسهم</small><div class="mtsr"><button type="button" class="alink" data-mints="-1" aria-label="الذكر السابق">›</button><p class="mt">${esc(cur.t)}</p><button type="button" class="alink" data-mints="1" aria-label="الذكر التالي">‹</button></div><button type="button" class="mctr big" data-minctr aria-label="اضغط للتسبيح"><b>${ar(0)}</b><small>اضغط مع كل تسبيحة</small></button></div>
-        <div class="row mact"><button type="button" class="dl" data-mindone>تم، الحمد لله</button></div>`); startT(); };
+        <div class="row mact"><button type="button" class="dl" data-mindone>${el60() ? 'تم، الحمد لله' : 'تم، الذكر التالي'}</button></div>`); startT(); };
     const renderFav = () => { cur = null; stopT(); const F = favs();
       shell(`<div class="mcard"><small class="mk">محفوظاتي · ${ar(F.length)}</small>${F.length ? `<div class="mfl">${F.map((x, i) => `<div class="mfi"><p class="${x.q ? 'mq sm' : 'mt sm'}">${esc(x.t)}</p><small class="ms">${esc(x.s || x.k || '')}</small><div class="row"><button type="button" class="alink" data-minfo="${i}">اقرأها الحين</button><button type="button" class="alink danger" data-minfd="${i}">إزالة</button></div></div>`).join('')}</div>` : '<p class="mx">ما حفظت شي للحين. اضغط «احفظها» تحت أي ذكر أو دعاء يعجبك وبيطلع لك هنا.</p>'}</div>`); };
     const open = async m => { if (m) mode = m; store.set('sk-minmode', mode); try { au && au.pause(); } catch {}
@@ -10735,14 +10739,15 @@ self.onmessage = async e => { const m = e.data;
       shell('<div class="mcard"><div class="ldg" aria-busy="true"><i></i><i></i><i></i></div></div>');
       let it = null; try { const P = await pool(); it = await itemFor(mode, P); } catch {}
       if (!it) { shell('<div class="mcard"><p class="mx">ما قدرنا نجيب المحتوى، تأكد من الإنترنت.</p></div>'); return; } render(it); };
-    const close = () => { stopT(); try { au && au.pause(); } catch {} const d = $('minw'); if (d) { d.classList.remove('on'); setTimeout(() => d.remove(), 300); } };
+    const close = () => { stopT(); t0 = 0; sessN = 0; try { au && au.pause(); } catch {} const d = $('minw'); if (d) { d.classList.remove('on'); setTimeout(() => d.remove(), 300); } };
     const done = () => { store.set('sk-min', (+store.get('sk-min', 0) || 0) + 1); const lg = store.get('sk-minlog', {}) || {}; const k = dkey(); lg[k] = (lg[k] || 0) + 1; const ks = Object.keys(lg).sort(); while (ks.length > 400) delete lg[ks.shift()]; store.set('sk-minlog', lg); const s = stats(); toast(s.streak > 1 ? `تقبّل الله منك. سلسلتك ${ar(s.streak)} أيام` : 'تقبّل الله منك'); };
     document.addEventListener('click', async e => { if (e.target.closest('[data-minopen1]')) { open(); return; } const d = $('minw'); if (!d || !d.contains(e.target) && e.target !== d) return;
       if (e.target === d || e.target.closest('[data-minx]')) return close();
       const mm = e.target.closest('[data-minmode]'); if (mm) return open(mm.dataset.minmode);
       if (e.target.closest('[data-minfs]')) { store.set('sk-minfs', fs() ? 0 : 1); const i = d.querySelector('.in'); if (i) { i.classList.toggle('mfs1', !!fs()); i.classList.toggle('mfs0', !fs()); } e.target.closest('[data-minfs]').textContent = fs() ? 'خط عادي' : 'خط أكبر'; return; }
       if (e.target.closest('[data-minnext]')) return open();
-      if (e.target.closest('[data-mindone]')) { done(); if (mode === 'tasbih' || mode === 'fav') return close(); return open(); }
+      if (e.target.closest('[data-mindone]')) { if (!t0 || el60()) { done(); return close(); } sessN++; if (mode === 'tasbih') { tsI = (tsI + 1) % MTS.length; return renderTasbih(); } if (mode === 'fav') { const F = favs(); if (F.length > 1) { const x = F[Math.floor(Math.random() * F.length)]; return render({ ...x }); } mode = 'auto'; } return open(); }
+      if (e.target.closest('[data-minmore]')) { t0 = 0; sessN = 0; done(); return open(); }
       const ts = e.target.closest('[data-mints]'); if (ts) { tsI = (tsI + MTS.length + +ts.dataset.mints) % MTS.length; const p = d.querySelector('.mts .mt'); if (p) p.textContent = MTS[tsI]; cur = { k: 'دقيقة تسبيح', t: MTS[tsI] }; cnt = 0; const b = d.querySelector('[data-minctr] b'); if (b) b.textContent = ar(0); return; }
       const ct = e.target.closest('[data-minctr]'); if (ct) { cnt++; const b = ct.querySelector('b'); if (b) b.textContent = ar(cnt); try { navigator.vibrate && navigator.vibrate(12); } catch {} if (cur && cur.n > 1 && cnt >= cur.n) { ct.classList.add('ok'); const sm = ct.querySelector('small'); if (sm) sm.textContent = 'أتممتها، الحمد لله'; } return; }
       if (e.target.closest('[data-minfav]')) { if (!cur) return; let F = favs(); if (isFav(cur)) F = F.filter(x => x.t !== cur.t); else F.unshift({ k: cur.k, t: cur.t, s: cur.s || '', q: cur.q ? 1 : 0, sa: cur.sa || null }); store.set('sk-minfav', F.slice(0, 200)); const b = e.target.closest('[data-minfav]'); b.textContent = isFav(cur) ? 'محفوظة' : 'احفظها'; b.setAttribute('aria-pressed', isFav(cur)); toast(isFav(cur) ? 'انحفظت في محفوظاتي' : 'انشالت من محفوظاتي'); return; }
