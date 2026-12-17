@@ -4216,7 +4216,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
     const jv = !q && QV === 'j'; if (jv) { $('slist').innerHTML = Array.from({ length: 30 }, (_, k) => { const [s0, a0] = absSA(JZ[k]); return `<div class="sitem"><button type="button" class="sbtn" data-s="${s0}" data-a="${a0}"><span class="n"><span>${ar(k + 1)}</span></span><span><b>الجزء ${ar(k + 1)}</b><small>يبدأ من ${esc(Q[s0][0])} آية ${ar(a0)} · ص ${ar(pageOfSA(s0, a0))}</small></span></button></div>`; }).join(''); }
     if (!q && (QV === 'm' || QV === 'd')) list.splice(0, list.length, ...list.filter(([x]) => QV === 'm' ? x[1] : !x[1]));
     if (!jv) $('slist').innerHTML = (list.length ? list.map(([x, i]) => `<div class="sitem"><button type="button" class="sbtn" data-s="${i}"><span class="n"><span>${ar(i + 1)}</span></span><span><b>${esc(x[0])}</b><small>${x[1] ? 'مكية' : 'مدنية'} · ${ar(x[2].length)} آية · ص ${ar(pageOfSA(i, 1))}</small></span></button><button type="button" class="splay" data-play="${i}" aria-label="استمع لسورة ${esc(x[0])}"></button></div>`).join('') : (ah ? '' : '<div class="empty" style="grid-column:1/-1">ما لقيت سورة أو آية بهذا البحث</div>')) + ah;
-    const mkx = store.get('sk-mark', null), ps = store.get('sk-pos', null), last = store.get('sk-last', null);
+    const mkx = store.get('sk-mark', null), ps = getRPos(), last = ps ? ps.s : null;
     const go = mkx || ps || (last !== null ? { s: last, a: 1 } : null);
     if (go && Q[go.s]) { $('qcont').hidden = false; $('qcont').textContent = `${mkx ? 'وقفت عند' : 'تابع القراءة'}: سورة ${Q[go.s][0]} — الآية ${ar(go.a)}`; }
   };
@@ -4224,6 +4224,12 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
   const hasMark = (s2, a) => getMarks().some(m => m.s === s2 && m.a === a);
   const toggleMark = (s2, a) => { let m = getMarks(); const on = !m.some(x => x.s === s2 && x.a === a); m = on ? [{ s: s2, a, d: Date.now() }, ...m] : m.filter(x => !(x.s === s2 && x.a === a)); store.set('sk-marks', m.slice(0, 200)); store.set('sk-mark', m[0] ? { s: m[0].s, a: m[0].a } : null); try { renderQM(); } catch {} return on; };
   let rPage = 1;
+  // آخر موضع قراءة حقيقي: ينحفظ بس إذا جلست على الصفحة ١٥ ثانية أو مرّرت فيها بنفسك، مو لما تفتح آية من بحث أو بطاقة
+  const getRPos = () => { const o = store.get('sk-rpos', null); return o && typeof o.s === 'number' && o.t ? o : null; }; window.skRPos = getRPos;
+  let rpT = 0, rpPend = null, rpLive = false, rpUser = 0;
+  const rpCommit = o => { if (!o) return; store.set('sk-rpos', { s: o.s, a: o.a, p: o.p, t: Date.now() }); store.set('sk-last', o.s); rpLive = true; };
+  const rpStart = o => { clearTimeout(rpT); rpPend = o; rpLive = false; rpT = setTimeout(() => { if (!document.hidden && $('reader').classList.contains('open') && rpPend && rpPend.p === rPage) rpCommit(rpPend); }, 15000); };
+  ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, e => { if (e.target && e.target.closest && e.target.closest('#rbody,#reader')) rpUser = Date.now(); }, { passive: true }));
   const pageOfSA = (s2, a) => { const abs = CUM[s2] + a; let lo = 0, hi = 603; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (PG[m] <= abs) lo = m; else hi = m - 1; } return lo + 1; };
   const juzOf = abs => { let k = 0; while (k < 29 && JZ[k + 1] <= abs) k++; return k + 1; };
   const hizbOf = abs => { let k = 0; while (k < 239 && HQ[k + 1] <= abs) k++; return { h: Math.floor(k / 4) + 1, q: k % 4 }; };
@@ -4246,7 +4252,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
     $('stitle').innerHTML = `صفحة ${ar(p)}<small>الجزء ${ar(L0.juz)} · ${QTR[L0.q]}الحزب ${ar(L0.hizb)}</small>`;
     $('rprev').disabled = p === 1; $('rnext').disabled = p === 604; if (window.skPageSeen) window.skPageSeen(p);
     const pm = getMarks().some(m => pageOfSA(m.s, m.a) === p); $('rmark').setAttribute('aria-pressed', pm); $('rmark').classList.toggle('on', pm);
-    store.set('sk-last', s1); store.set('sk-pos', { s: s1, a: a1, p }); renderS();
+    rpStart(fa && typeof fs === 'number' && pageOfSA(fs, fa) === p ? { s: fs, a: fa, p } : { s: s1, a: a1, p }); renderS();
     const r = $('reader'); if (!r.classList.contains('open')) { r.classList.add('open'); r.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; $('rclose').focus(); }
     $('rbody').scrollTop = 0; if ($('reader').classList.contains('fp')) fpFit();
     if (fa && (fs !== s1 || fa !== a1)) requestAnimationFrame(() => { const el = $('ayat').querySelector(`[data-s="${fs}"][data-a="${fa}"]`); if (el) { $('rbody').scrollTop += el.getBoundingClientRect().top - $('rbody').getBoundingClientRect().top - 80; } });
@@ -4254,7 +4260,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
   };
   let qmWL = null; const qmLock = async () => { try { if (navigator.wakeLock && !qmWL) { qmWL = await navigator.wakeLock.request('screen'); qmWL.addEventListener('release', () => { qmWL = null; }); } } catch {} };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && document.body.classList.contains('qmode')) qmLock(); });
-  $('qmode').addEventListener('click', async () => { document.body.classList.add('qmode'); const g = store.get('sk-mark', null) || store.get('sk-pos', null) || { s: store.get('sk-last', 0), a: 1 }; await openS(g.s || 0, g.a || 1); qmLock(); toast('وضع القرآن: «استمع» للتلاوة، واضغط أي آية لتفسيرها'); });
+  $('qmode').addEventListener('click', async () => { document.body.classList.add('qmode'); const g = getRPos() || store.get('sk-mark', null) || { s: 0, a: 1 }; await openS(g.s || 0, g.a || 1); qmLock(); toast('وضع القرآن: «استمع» للتلاوة، واضغط أي آية لتفسيرها'); });
   const closeR = () => { if (window.rtsmStop) window.rtsmStop(); if (window.tmvLeave) window.tmvLeave(true); document.body.classList.remove('qmode'); try { if (qmWL) { qmWL.release(); qmWL = null; } } catch {} closeT(); fpExitFS(); const r = $('reader'); r.classList.remove('open'); r.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; };
   const setQs = n => { qs = Math.max(20, Math.min(48, n)); if (!$('reader').classList.contains('fp')) $('reader').style.setProperty('--qs', qs + 'px'); store.set('sk-qs', qs); };
   setQs(qs);
@@ -4262,7 +4268,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
   $('qfav').addEventListener('click', e => { const b = e.target.closest('.qfc'); if (b) openS(+b.dataset.s); });
   $('qview').addEventListener('click', e => { const b = e.target.closest('[data-qv]'); if (!b) return; QV = b.dataset.qv; $('qview').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('qsearch').value = ''; renderS(); $('slist').scrollTop = 0; });
   $('qsearch').addEventListener('input', renderS);
-  $('qcont').addEventListener('click', () => { const g = store.get('sk-mark', null) || store.get('sk-pos', null) || { s: store.get('sk-last', 0), a: 1 }; openS(g.s, g.a); });
+  $('qcont').addEventListener('click', () => { const g = getRPos() || store.get('sk-mark', null) || { s: 0, a: 1 }; openS(g.s, g.a); });
   $('rclose').addEventListener('click', closeR);
   $('rprev').addEventListener('click', () => openP(rPage - 1));
   $('rnext').addEventListener('click', () => openP(rPage + 1));
@@ -4872,7 +4878,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
   $('rbody').addEventListener('scroll', () => {
     clearTimeout(posT); posT = setTimeout(() => {
       const top = $('rbody').getBoundingClientRect().top + 60; const els = $('ayat').querySelectorAll('.ay');
-      for (const el of els) { if (el.getBoundingClientRect().bottom > top) { store.set('sk-pos', { s: +el.dataset.s, a: +el.dataset.a, p: rPage }); break; } }
+      if (Date.now() - rpUser < 2500) for (const el of els) { if (el.getBoundingClientRect().bottom > top) { const o = { s: +el.dataset.s, a: +el.dataset.a, p: rPage }; if (rpLive) rpCommit(o); else rpPend = o; break; } }
       renderS();
     }, 400);
   }, { passive: true });
@@ -5870,7 +5876,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
     // ---- my progress
     if (!fatwa && /(ختمتي|وين وقفت|كم سبحت|تقدمي|انجازي|إنجازي|احصائياتي|إحصائياتي|كم قريت|كم قرأت|وش سويت اليوم)/.test(n)) { await loadQ(); const L = []; const K2 = store.get('sk-kh', null);
       if (K2) { const di = Math.max(0, Math.floor((Date.parse(today()) - Date.parse(K2.start)) / 864e5)), days = K2.ppd ? Math.ceil(604 / K2.ppd) : K2.days, exp = Math.min(604, K2.ppd ? (di + 1) * K2.ppd : Math.round((di + 1) * 604 / days)), beh = exp - K2.done; L.push(`الختمة: قرأت ${ar(K2.done)} من ٦٠٤ صفحة (${ar(Math.round(K2.done / 6.04))}٪)، باقي ${ar(604 - K2.done)} صفحة. ${beh > 0 ? `متأخر ${ar(beh)} صفحة عن خطتك.` : 'ماشي على خطتك أو أسرع، ما شاء الله.'}`); } else L.push('ما بديت ختمة للحين.');
-      const P2 = store.get('sk-pos', null); if (P2 && Q[P2.s]) L.push(`آخر موضع: سورة ${Q[P2.s][0]}، الآية ${ar(P2.a)}${P2.p ? '، صفحة ' + ar(P2.p) : ''}.`);
+      const P2 = getRPos(); if (P2 && Q[P2.s]) L.push(`آخر موضع: سورة ${Q[P2.s][0]}، الآية ${ar(P2.a)}${P2.p ? '، صفحة ' + ar(P2.p) : ''}.`);
       const TS2 = store.get('sk-tsb', {}); L.push(`التسبيح اليوم: ${ar((TS2.log || {})[today()] || 0)}، والمجموع ${ar(TS2.all || 0)}.`);
       const az = (store.get('sk-azh', {}) || {})[today()] || {}; L.push(`أذكار الصباح: ${az.m ? 'مكتملة ✓' : 'ما اكتملت'} · المساء: ${az.e ? 'مكتملة ✓' : 'ما اكتملت'}.`);
       const ht = hifzToday(); if (ht) L.push(`الحفظ: ${ht.H.name}، اليوم ${ar(ht.di + 1)} من ${ar(Math.ceil(ht.H.seq.length / ht.H.per))}.`);
@@ -6184,7 +6190,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
   // ===================== quran progress & bookmarks =====================
   const sNm = s2 => (Q ? Q[s2][0] : `السورة ${ar(s2 + 1)}`);
   const renderQM = () => { if (!$('qprog')) return; if (!Q) { loadQ().then(renderQM); return; }
-    const ps = store.get('sk-pos', null) || (store.get('sk-last', null) !== null ? { s: store.get('sk-last', 0), a: 1 } : null), lq = store.get('sk-qp', null);
+    const ps = getRPos(), lq = store.get('sk-qp', null);
     const cards = [];
     cards.push(ps ? `<div class="qpc2"><small>آخر قراءة</small><b>سورة ${esc(sNm(ps.s))}</b> <span>الآية ${ar(ps.a)} · ${esc(locTxt(ps.s, ps.a).txt)}</span><button type="button" class="dl" data-qo="${ps.s}:${ps.a}">تابع القراءة</button></div>` : `<div class="qpc2"><small>آخر قراءة</small><b>ما بدأت بعد</b> <span>افتح أي سورة من المصحف</span></div>`);
     cards.push(lq ? `<div class="qpc2"><small>آخر استماع</small><b>سورة ${esc(sNm(lq.s))}</b> <span>الآية ${ar(lq.a)} · ${esc(recName())}</span><button type="button" class="dl ghost" data-qp="${lq.s}:${lq.a}">▶ تابع الاستماع</button></div>` : `<div class="qpc2"><small>آخر استماع</small><b>ما استمعت بعد</b> <span>اضغط ▶ بجانب أي سورة</span></div>`);
@@ -6198,7 +6204,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
     const q2 = e.target.closest('[data-qp]'); if (q2) { const [a1, a2] = q2.dataset.qp.split(':').map(Number); qpPlay(a1, a2); return; }
     const d2 = e.target.closest('[data-mdel]'); if (d2) { const m = getMarks(); const x = m[+d2.dataset.mdel]; if (x) toggleMark(x.s, x.a); renderQM(); }
   });
-  const renderQW = () => { const el = $('qwb'); if (!el) return; if (!Q && (store.get('sk-pos', null) || store.get('sk-qp', null))) { loadQ().then(renderQW); } const ps = store.get('sk-pos', null), lq = store.get('sk-qp', null), n = getMarks().length;
+  const renderQW = () => { const el = $('qwb'); if (!el) return; if (!Q && (getRPos() || store.get('sk-qp', null))) { loadQ().then(renderQW); } const ps = getRPos(), lq = store.get('sk-qp', null), n = getMarks().length;
     el.innerHTML = `${ps ? `<button type="button" data-qo="${ps.s}:${ps.a}">تابع: ${esc(sNm(ps.s))} ${ar(ps.a)}</button>` : `<a href="#/quran">افتح المصحف</a>`}${lq ? `<button type="button" data-qp="${lq.s}:${lq.a}">▶ ${esc(sNm(lq.s))}</button>` : ''}<a href="#qmarks">علاماتي (${ar(n)})</a>`; };
   new MutationObserver(() => { if (page === 'home') renderQW(); }).observe($('reader'), { attributes: true, attributeFilter: ['class'] });
 
@@ -6296,10 +6302,10 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
 
 
   // ===================== home: last Mushaf progress =====================
-  const renderLQ = async () => { const box = $('lqbox'); if (!box) return; const ps = store.get('sk-pos', null);
-    if (!ps) { box.innerHTML = `<small>آخر تقدّمك في المصحف</small><h3>ابدأ القراءة</h3><span class="lqm">افتح المصحف من سورة الفاتحة، والموقع يحفظ لك وين وقفت</span><div class="row"><button type="button" class="dl" data-qo="0:1">ابدأ من الفاتحة</button><a class="dl ghost" href="#/tasmee">جرّب ترتيل</a></div>`; return; }
-    await loadQ(); const L0 = locTxt(ps.s, ps.a), pct = Math.floor(L0.page / 604 * 100);
-    box.innerHTML = `<small>آخر تقدّمك في المصحف</small><h3>سورة ${esc(Q[ps.s][0])} · الآية ${ar(ps.a)}</h3><span class="lqm">${esc(L0.txt)}</span><p class="lqa">${esc(Q[ps.s][2][ps.a - 1])}</p><div class="bar"><i style="width:${pct}%"></i></div><span class="lqm">وصلت لصفحة ${ar(L0.page)} من ٦٠٤ (${ar(pct)}٪)</span>${(() => { try { const k = (typeof K !== 'undefined' && K) ? kInfo() : null; return k ? `<span class="lqm">الختمة: ${ar(k.pct)}٪ · ${k.doneToday ? 'أتممت ورد اليوم' : `ورد اليوم ص ${ar(k.from)}–${ar(k.to)}`}</span>` : ''; } catch { return ''; } })()}${(() => { try { const mk = getMarks()[0]; return mk && Q[mk.s] && !(mk.s === ps.s && mk.a === ps.a) ? `<button type="button" class="lqmk" data-qo="${mk.s}:${mk.a}">علامتك المحفوظة: ${esc(Q[mk.s][0])} ${ar(mk.a)} ‹</button>` : ''; } catch { return ''; } })()}<div class="row"><button type="button" class="dl" data-qo="${ps.s}:${ps.a}">تابع القراءة</button><button type="button" class="dl ghost" data-qp="${ps.s}:${ps.a}">▶ استمع من هنا</button><a class="dl ghost" href="#/tasmee">سمّع في ترتيل</a></div>`; };
+  const renderLQ = async () => { const box = $('lqbox'); if (!box) return; const ps = getRPos();
+    if (!ps) { box.innerHTML = `<small>آخر قراءة</small><h3>ما فيه قراءة محفوظة</h3><span class="lqm">اقرأ أي صفحة في المصحف ربع دقيقة أو مرّر فيها، وينحفظ لك مكانك. فتح آية من البحث أو البطاقات ما يُحسب قراءة.</span><div class="row"><button type="button" class="dl" data-qo="0:1">ابدأ من الفاتحة</button><a class="dl ghost" href="#/tasmee">جرّب ترتيل</a></div>`; return; }
+    await loadQ(); const L0 = locTxt(ps.s, ps.a), mins = Math.round((Date.now() - ps.t) / 60000), when = mins < 2 ? 'قبل شوي' : mins < 60 ? `قبل ${ar(mins)} دقيقة` : mins < 1440 ? `قبل ${ar(Math.round(mins / 60))} ساعة` : `قبل ${ar(Math.round(mins / 1440))} يوم`;
+    box.innerHTML = `<small>آخر قراءة · ${when}</small><h3>سورة ${esc(Q[ps.s][0])} · الآية ${ar(ps.a)}</h3><span class="lqm">${esc(L0.txt)}</span><p class="lqa">${esc(Q[ps.s][2][ps.a - 1])}</p>${(() => { try { const k = (typeof K !== 'undefined' && K) ? kInfo() : null; return k ? `<span class="lqm lqk"><b>ورد الختمة (منفصل عن القراءة):</b> قرأت ${ar(K.done)} من ٦٠٤ صفحة (${ar(k.pct)}٪) · ${k.doneToday ? 'أتممت ورد اليوم' : `ورد اليوم ص ${ar(k.from)}–${ar(k.to)}`}</span>` : ''; } catch { return ''; } })()}${(() => { try { const mk = getMarks()[0]; return mk && Q[mk.s] && !(mk.s === ps.s && mk.a === ps.a) ? `<button type="button" class="lqmk" data-qo="${mk.s}:${mk.a}">علامتك المحفوظة: ${esc(Q[mk.s][0])} ${ar(mk.a)} ‹</button>` : ''; } catch { return ''; } })()}<div class="row"><button type="button" class="dl" data-qo="${ps.s}:${ps.a}">تابع القراءة</button><button type="button" class="dl ghost" data-qp="${ps.s}:${ps.a}">▶ استمع من هنا</button><a class="dl ghost" href="#/tasmee">سمّع في ترتيل</a></div>`; };
   new MutationObserver(() => { if (!$('reader').classList.contains('open') && page === 'home') renderLQ(); }).observe($('reader'), { attributes: true, attributeFilter: ['class'] });
 
   // ===================== share daily items (as image) + sources =====================
@@ -6383,7 +6389,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
     return out; };
   const afterLogin = async () => { const st = $('ast2'); try { const row = await pull(); const loc = localData();
       if (!row) { await push(); st.textContent = 'تم إنشاء نسختك في الحساب وحفظ تقدّم هذا الجهاز.'; return; }
-      const PK = ['sk-kh', 'sk-khc', 'sk-tsb', 'sk-az', 'sk-marks', 'sk-mark', 'sk-pos', 'sk-mine', 'sk-minec', 'sk-rem', 'sk-adh', 'sk-raw', 'sk-rate', 'sk-fav', 'sk-favg']; const meaningful = Object.keys(loc).filter(k => PK.includes(k) && !['[]', '{}', 'null', '0', '""'].includes(loc[k])).length;
+      const PK = ['sk-kh', 'sk-khc', 'sk-tsb', 'sk-az', 'sk-marks', 'sk-mark', 'sk-rpos', 'sk-mine', 'sk-minec', 'sk-rem', 'sk-adh', 'sk-raw', 'sk-rate', 'sk-fav', 'sk-favg']; const meaningful = Object.keys(loc).filter(k => PK.includes(k) && !['[]', '{}', 'null', '0', '""'].includes(loc[k])).length;
       if (!meaningful) { st.textContent = 'جاري استرجاع تقدّمك…'; applyRemote(row); return; }
       if (JSON.stringify(row.data) === JSON.stringify(loc)) { st.textContent = 'تقدّمك متزامن ✓'; return; }
       st.textContent = 'نجمع تقدّمك من الجهاز والحساب…'; const M = mergeData(row.data || {}, loc); Object.entries(M).forEach(([k, v]) => { if (typeof v === 'string') localStorage.setItem(k, v); }); await push(); AU.last = Date.now(); auSave(AU); try { sessionStorage.setItem('sk-merged', '1'); } catch {} location.reload();
@@ -6590,7 +6596,10 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
     const cmp = (a, b, n) => b ? (a > b ? `أكثر من الأسبوع اللي قبله (${ar(b)})` : a < b ? `أقل من الأسبوع اللي قبله (${ar(b)})` : 'مثل الأسبوع اللي قبله') : '';
     let heat = ''; const W = 15; const start = td - (W * 7 - 1) - ((new Date().getDay() + 1) % 7 === 0 ? 0 : 0); for (let k = 0; k < W * 7; k++) { const d = start + k; heat += `<i class="${dset.has(d) ? 'on' : ''}${d === td ? ' td' : ''}" title="${fmtD(d * 864e5)}"></i>`; }
     const bars = (() => { const arr = []; for (let k = 6; k >= 0; k--) { const d = td - k; arr.push(S.filter(o => o.t && dayN(o.t) === d).reduce((a, o) => a + o.L.length, 0)); } const mx = Math.max(1, ...arr); const nm = ['', '', '', '', '', '', '']; return `<div class="plbars">${arr.map((v, k) => `<span><i style="height:${Math.round(v / mx * 100)}%"></i><b>${v ? ar(v) : ''}</b><small>${new Date((td - 6 + k) * 864e5 + 12 * 36e5).toLocaleDateString('ar-SA', { weekday: 'short' })}</small></span>`).join('')}</div>`; })();
-    return `${card('آخر ٧ أيام', w)}<p class="snote plcmpn">${[w.d !== pw.d && pw.d ? `أيام دخولك ${cmp(w.d, pw.d)}` : '', pw.a ? `الآيات المسمّعة ${cmp(w.a, pw.a)}` : ''].filter(Boolean).join(' · ')}</p>
+    const qr = (() => { const rn = riyadhNow(), keys = n => { const o = []; for (let i = 0; i < n; i++) { const x = new Date(rn); x.setDate(rn.getDate() - i); o.push(ymdL(x)); } return o; }; const PRD = g('sk-pread', {}) || {}, KL = (Kh && Kh.log) || {};
+      const rd = n => { const k = new Set(keys(n)); return Object.values(PRD).filter(d => k.has(d)).length; }, wd = n => keys(n).reduce((a, d) => a + (+KL[d] || 0), 0);
+      return `<div class="plbox"><h4>القرآن</h4><div class="plstat"><span><b>${ar(rd(7))}</b><small>صفحة قرأتها آخر ٧ أيام</small></span><span><b>${ar(wd(7))}</b><small>صفحة من ورد الختمة آخر ٧ أيام</small></span><span><b>${ar(rd(30))}</b><small>صفحة قرأتها آخر ٣٠ يوم</small></span><span><b>${ar(wd(30))}</b><small>صفحة من ورد الختمة آخر ٣٠ يوم</small></span></div><p class="snote">«قرأتها» تعني صفحات جلست عليها في المصحف ١٢ ثانية أو أكثر، والصفحة تنحسب مرة وحدة حتى لو رجعت لها. «ورد الختمة» هي الصفحات اللي سجّلتها في ختمتك بزر «قرأت ورد اليوم». الاثنين منفصلين.</p></div>`; })();
+    return `${card('آخر ٧ أيام', w)}${qr}<p class="snote plcmpn">${[w.d !== pw.d && pw.d ? `أيام دخولك ${cmp(w.d, pw.d)}` : '', pw.a ? `الآيات المسمّعة ${cmp(w.a, pw.a)}` : ''].filter(Boolean).join(' · ')}</p>
       <div class="plbox"><h4>الآيات اللي سمّعتها هالأسبوع</h4>${bars}</div>${card('آخر ٣٠ يوم', mo)}
       <div class="plbox"><h4>خريطة أيامك</h4><div class="plheat">${heat}</div><p class="snote">آخر ${ar(W)} أسبوع · كل مربع يوم دخلت فيه سِدرة. المجموع ${ar(dset.size)} يوم.</p></div>
       <div class="plbox"><h4>إنجازاتك</h4><div class="plach">${[[Kh && Kh.done ? `${ar(Math.floor(Kh.done / 604 * 100))}٪` : '—', 'من ختمتك الحالية'], [ar(+g('sk-khc', 0) || 0), 'ختمة كاملة'], [ar(memN), 'سورة محفوظة'], [ar(S.length), 'جلسة تسميع كلها']].map(([v, n]) => `<span><b>${v}</b><small>${n}</small></span>`).join('')}</div></div>
@@ -7779,13 +7788,13 @@ self.onmessage = async e => { const m = e.data;
     $('tmvib').addEventListener('change', () => { SET.vib = $('tmvib').checked; saveSet(); });
     const pgList = p => { const a0 = PG[p - 1], a1 = (p < 604 ? PG[p] : 6237) - 1, L = []; for (let x = a0; x <= a1; x++) L.push(x); return L; };
     const pgClamp = () => { const p = Math.max(1, Math.min(604, Math.round(+$('tmpg').value || 1))); $('tmpg').value = p; SET.pg = p; if (Q) { const L = pgList(p); $('tmpgd').textContent = `${descL(L)} · ${ar(L.length)} ${L.length > 10 ? 'آية' : L.length > 2 ? 'آيات' : 'آية'}`; } return p; };
-    const byUI = () => { const p = SET.by === 'p'; segSet('tmby', p ? 'p' : 's'); $('tmpgw').hidden = !p; $('tmsw').hidden = p; if (p) { $('tmpg').value = SET.pg || 1; loadQ().then(pgClamp); const P0 = store.get('sk-pos', null); $('tmpglast').hidden = !(P0 && P0.p); } };
+    const byUI = () => { const p = SET.by === 'p'; segSet('tmby', p ? 'p' : 's'); $('tmpgw').hidden = !p; $('tmsw').hidden = p; if (p) { $('tmpg').value = SET.pg || 1; loadQ().then(pgClamp); const P0 = (window.skRPos && window.skRPos()); $('tmpglast').hidden = !(P0 && P0.p); } };
     window.tmStartPage = p => loadQ().then(() => { SET.by = 'p'; SET.pg = Math.max(1, Math.min(604, p)); saveSet(); startSync(pgList(SET.pg), `صفحة ${ar(SET.pg)}`); });
     $('tmby').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; SET.by = b.dataset.v; saveSet(); byUI(); });
     $('tmpg').addEventListener('change', () => { pgClamp(); saveSet(); });
     $('tmpgm').addEventListener('click', () => { $('tmpg').value = (+$('tmpg').value || 1) - 1; pgClamp(); saveSet(); });
     $('tmpgp').addEventListener('click', () => { $('tmpg').value = (+$('tmpg').value || 1) + 1; pgClamp(); saveSet(); });
-    $('tmpglast').addEventListener('click', () => { const P0 = store.get('sk-pos', null); if (P0 && P0.p) { $('tmpg').value = P0.p; pgClamp(); saveSet(); } });
+    $('tmpglast').addEventListener('click', () => { const P0 = (window.skRPos && window.skRPos()); if (P0 && P0.p) { $('tmpg').value = P0.p; pgClamp(); saveSet(); } });
     $('tmgo').addEventListener('click', () => { if (SET.view !== 't' && window.rtsmStartAt) { let L; if (SET.by === 'p') { L = pgList(pgClamp()); } else { clampA(); SET.s0 = +$('tmsur').value; SET.a1 = +$('tma1').value; SET.a2 = +$('tma2').value; L = rangeList(SET.s0, SET.a1, SET.a2); } saveSet(); window.rtsmStartAt(L[0], L[L.length - 1]); return; } if (SET.by === 'p') { const p = pgClamp(); saveSet(); if (!Q) { loadQ().then(() => startSync(pgList(p), `صفحة ${ar(p)}`)); return; } startSync(pgList(p), `صفحة ${ar(p)}`); go1(); return; } clampA(); SET.s0 = +$('tmsur').value; SET.a1 = +$('tma1').value; SET.a2 = +$('tma2').value; saveSet(); if (!Q) { loadQ().then(() => startSync(rangeList(SET.s0, SET.a1, SET.a2))); return; } startSync(rangeList(SET.s0, SET.a1, SET.a2)); go1(); });
     $('tmmic').addEventListener('click', go1);
     $('tmhint').addEventListener('click', () => { if (!S || S.p >= S.W.length) return; if (S.pk !== S.p) { S.pk = S.p; const fl = ([...S.W[S.p].raw.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')][0] || '').replace('ٱ', 'ا'); $('tmheard').textContent = `تلميح: الكلمة الجاية تبدأ بحرف «${fl}». اضغط «تلميح» مرة ثانية لو تبيها كاملة`; return; } mark(S.p, 'hint'); S.p++; S.tent = 0; if (S.p >= S.W.length || S.W[S.p].k !== S.W[S.p - 1].k) ayahDone(S.W[S.p - 1].k); render(); if (S.p >= S.W.length) finish(); });
@@ -8087,7 +8096,7 @@ self.onmessage = async e => { const m = e.data;
     w.addEventListener('click', e => { if (e.target.closest('[data-lggo]')) { close(); try { openSet(true); spShow('acct'); } catch { location.hash = '#/backup'; } return; }
       if (e.target.closest('[data-lgno]')) { try { localStorage.setItem('sukoon-lgsn', today()); } catch {} close(); return; }
       if (e.target === w || e.target.closest('[data-lgx]')) close(); }); };
-  const DAYS = (() => { let d = store.get('sk-days', []); if (!Array.isArray(d)) d = []; if (!d.includes(today())) { d.push(today()); d = d.slice(-60); store.set('sk-days', d); } return d; })();
+  const DAYS = (() => { let d = store.get('sk-days', []); if (!Array.isArray(d)) d = []; if (!d.includes(today())) { d.push(today()); d = d.slice(-400); store.set('sk-days', d); } return d; })();
   const lgOk = () => { if (DAYS.length < 3) return false; const l = store.get('sk-lglast', ''); if (l && (Date.parse(today()) - Date.parse(l)) / 864e5 < 3) return false; store.set('sk-lglast', today()); return true; };
   const showLogin0 = showLogin;
   const showAd = () => { const showLogin = () => { if (lgOk()) showLogin0(); }; if (DAYS.length < 2) return; const lastAd = store.get('sk-adday', ''); if (lastAd && (Date.parse(today()) - Date.parse(lastAd)) / 864e5 < 3) { setTimeout(showLogin, 600); return; } const gave = store.get('sk-adgave', []); const act = FCASES.filter(x => x._cfg && x.url && (window.skCaseActive ? window.skCaseActive(x) : true) && (!window.skCaseShown || window.skCaseShown(x)) && !(Array.isArray(gave) && gave.includes(x.no || x.title))); if (!act.length) { showLogin(); return; } const an = +store.get('sk-adn', 0) || 0; const c = act[an % act.length]; store.set('sk-adn', an + 1); store.set('sk-adday', today());
@@ -8108,7 +8117,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797456066'; let pend = false;
+  const BUILD = '1797497358'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -9657,7 +9666,7 @@ self.onmessage = async e => { const m = e.data;
     const enter = () => { const r = R(); if (r.classList.contains('tmv')) { info(); return; } prevFp = r.classList.contains('fp'); r.classList.add('tmv'); document.body.classList.add('tmvon'); if (!prevFp && window.skFp) window.skFp(true, true); eyeUI(); markCircles(); info(); micUI(); setTimeout(() => window.skFpFit && window.skFpFit(), 60); };
     const leave = closing => { const r = R(); if (!r.classList.contains('tmv')) return; r.classList.remove('tmv', 'tvshow'); document.body.classList.remove('tmvon'); pnlClose(); if (prevFp === false && window.skFp && !closing) window.skFp(false, true); prevFp = null; if (!closing && window.skRP) openP(window.skRP); };
     window.tmvLeave = leave;
-    window.tmvOpen = async p => { await loadQ(); const g = store.get('sk-pos', null); await openP(p || (g && g.p) || 1); enter(); };
+    window.tmvOpen = async p => { await loadQ(); const g = window.skRPos && window.skRPos(); await openP(p || (g && g.p) || 1); enter(); };
     // keep the page in mushaf form after every page change
     new MutationObserver(() => { if (!R().classList.contains('tmv')) return; markCircles(); info(); micUI(); if (window.skFpFit) requestAnimationFrame(window.skFpFit); }).observe($('ayat'), { childList: true });
     const startHere = () => { const A = api(); if (!A) return; const p = curPage(), S = store.get('sk-tmset', {}); window.rtsmStartAt(PG[p - 1], S.nx === 0 ? (p < 604 ? PG[p] : 6237) - 1 : 6236).then(() => { enter(); micUI(); }); };
@@ -10208,7 +10217,7 @@ self.onmessage = async e => { const m = e.data;
   {
     let tmr = 0;
     const PR = () => store.get('sk-pread', {});
-    window.skPageSeen = p => { clearTimeout(tmr); tmr = setTimeout(() => { const o = PR(); if (!o[p]) { o[p] = today(); store.set('sk-pread', o); } }, 12000); };
+    window.skPageSeen = p => { clearTimeout(tmr); tmr = setTimeout(() => { const o = PR(); if (o[p] !== today()) { o[p] = today(); store.set('sk-pread', o); } }, 12000); };
     const render = async () => { const el = $('njbody'); if (!el) return; await loadQ(); const o = PR(); const pages = Object.keys(o).length;
       const pr = s => { const p1 = pageOfSA(s, 1), p2 = pageOfSA(s, VC[s]); let n = 0; for (let p = p1; p <= p2; p++) if (o[p]) n++; return n / (p2 - p1 + 1); };
       const juzDone = []; for (let j = 0; j < 30; j++) { const p1 = j === 0 ? 1 : j * 20 + 2, p2 = j === 29 ? 604 : (j + 1) * 20 + 1; let n = 0; for (let p = p1; p <= p2; p++) if (o[p]) n++; juzDone.push(n === p2 - p1 + 1); }
@@ -10256,7 +10265,7 @@ self.onmessage = async e => { const m = e.data;
       const items = [];
       if (nx) items.push(['salah', 'الصلاة القادمة', `${nx[1]} ${hm(T[nx[0]])}`, rem, '#/salah']);
       try { if (K) { const ki = kInfo(); items.push(['quran', 'ورد الختمة', ki.doneToday ? 'أتممت ورد اليوم' : `من صفحة ${ar(ki.from)} إلى ${ar(ki.to)}`, `${ar(ki.pct)}٪ من الختمة`, '#/quran']); } else items.push(['quran', 'ورد الختمة', 'ما بدأت ختمة', 'ابدأ خطة ختمة', '#/quran']); } catch {}
-      const pos = store.get('sk-pos', null); if (pos && Q && Q[pos.s]) items.push(['read', 'آخر موضع قراءة', `${Q[pos.s][0]} ${ar(pos.a)}`, 'كمّل من هنا', 'open:' + pos.s + ':' + pos.a]);
+      const pos = window.skRPos && window.skRPos(); if (pos && Q && Q[pos.s]) items.push(['read', 'آخر موضع قراءة', `${Q[pos.s][0]} ${ar(pos.a)}`, 'كمّل من هنا', 'open:' + pos.s + ':' + pos.a]);
       const h = store.get('sk-tmh', { ss: [] }), goal = Math.max(1, (store.get('sk-tmset', {}).goal) || 10); const dn = (h.ss || []).filter(x => x.d === today()).reduce((a, x) => a + (x.n || 0), 0); items.push(['tasmee', 'ورد التسميع', `${ar(dn)} من ${ar(goal)} آية`, dn >= goal ? 'أتممته' : 'سمّع الحين', '#/tasmee']);
       const hf = store.get('sk-hifz', null); if (hf && hf.s != null && Q && Q[hf.s]) items.push(['hifz', 'آخر موضع حفظ', `${Q[hf.s][0]}${hf.a ? ' ' + ar(hf.a) : ''}`, 'راجعه', '#/tasmee']);
       if (window.shToday) { const t = window.shToday(); items.push(['tree', 'شجرة الخير', `${ar(t.done)} من ${ar(t.on)} أعمال اليوم`, t.done >= t.on ? 'ما شاء الله' : 'كمّلها', '#/shajara']); }
