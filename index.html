@@ -2697,6 +2697,8 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
 #trtext .tra.lpon{background:color-mix(in srgb,var(--gold,#C3A15B) 22%,transparent);border-radius:6px}#trtext .trw{-webkit-touch-callout:none}
 
 #jumuah .jgrid{display:none}#jumuah .lead{margin-bottom:10px}
+
+.annpop .in{max-height:82vh;overflow:auto;text-align:center}.annpop .in p{letter-spacing:0!important;word-spacing:normal!important;font-family:inherit;text-transform:none}.annimg{display:block;width:100%;max-height:160px;object-fit:cover;border-radius:14px;margin:4px 0 12px}.annk{display:block;color:var(--gold);font-weight:700;font-size:13px;margin-bottom:6px}.annp{font-size:14.5px;line-height:1.9;margin:0 0 8px}.annpop .in .annd{font-family:'Amiri',var(--qf,serif),serif;font-size:17px;line-height:1.9;color:var(--gold);margin:6px 0}.annpop .in .annd.sm{font-size:15px}.annpop .row{justify-content:center;margin-top:10px}.annsaw{font-family:'Amiri',serif;display:inline-block}
 </style>
 </head>
 <body>
@@ -5200,6 +5202,31 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
   }, 20000);
   const toast = (msg, dur) => { let t = $('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } try { const fs = document.fullscreenElement; if (fs && !fs.contains(t)) fs.appendChild(t); } catch {} t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 5000); };
 
+  // ===== إعلان دعاء لجنودنا: يطلع أول ما يدخل الزائر، مرة كل يوم، لمدة أسبوع (١٨ إلى ٢٤ ديسمبر ٢٠٢٦) وكل يوم بكلام مختلف =====
+  (() => {
+    const START = Date.UTC(2026, 11, 18), DAYS7 = 7;
+    const T = [
+      ['نمضي في أيامنا آمنين، وننام قريري الأعين، وعلى حدود الوطن رجالٌ لا يعرفون الراحة، اختاروا أن يكونوا بيننا وبين الخطر.', 'وفي زمنٍ تشتد فيه المحن وتتكالب فيه الأخطار، تبقى المملكة شامخة، بفضل الله ثم بقيادتها ورجالها الذين بذلوا أرواحهم دفاعاً عن أرضٍ وطئها أشرف الخلق ﷺ.', 'اللهم إن لنا جنوداً غابوا عن أعين أهلهم ولم يغيبوا عن دعائنا، فكن لهم عوناً ونصيراً، وسدّد رميهم، وثبّت أقدامهم، واحفظ أرواحهم، وارحم من استشهد منهم، واجبر قلوب من ينتظرون عودتهم.', 'اللهم لا تنزع عنّا نعمة الأمن، ولا تُرنا في وطننا بأساً يبكينا.'],
+      ['كل ليلة تنام فيها مطمئناً في بيتك، هناك من يسهر على الحد ليبقى هذا الأمان.', 'رجالٌ تركوا دفء البيوت وضحكات الأبناء، ووقفوا في الحرّ والبرد حراساً لأرضٍ فيها بيت الله الحرام ومسجد رسوله ﷺ.', 'اللهم احفظ جنودنا المرابطين من بين أيديهم ومن خلفهم، وعن أيمانهم وعن شمائلهم ومن فوقهم، وكن لهم حافظاً ومعيناً، وردّهم إلى أهلهم سالمين غانمين.', 'اللهم أدم على بلادنا أمنها وإيمانها، واجعلها سخاءً رخاءً وسائر بلاد المسلمين.'],
+      ['الأمن نعمة لا يعرف قدرها إلا من فقدها، وفي بلادنا نعيشها كل يوم بفضل الله.', 'وخلف هذه النعمة رجالٌ صدقوا ما عاهدوا الله عليه، يقفون على الثغور لا يطلبون منا إلا دعوة صادقة.', 'اللهم انصر جنودنا نصراً عزيزاً، وقوّ عزائمهم، واربط على قلوبهم، واجعل لهم من كل همٍّ فرجاً ومن كل ضيقٍ مخرجاً.', 'اللهم ارحم شهداءنا وتقبّلهم عندك، واجعل ما قدّموه في ميزان حسناتهم.'],
+      ['خلف كل جندي على الحد أمٌّ ترفع يديها، وزوجةٌ تعدّ الأيام، وأطفالٌ ينتظرون عودة أبيهم.', 'هم غابوا عن بيوتهم ليبقى بيتنا آمناً، فأقل حقهم علينا ألا ننساهم من الدعاء.', 'اللهم اربط على قلوب أهالي جنودنا، وأقرّ أعينهم بعودتهم سالمين، وأبدلهم بعد الخوف أمناً وبعد الانتظار فرحاً.', 'اللهم احفظ بلادنا من كل سوء، واجمع كلمتنا على الحق.'],
+      ['ونحن نتنقل بين أعمالنا وبيوتنا بسلام، تذكّر أن هناك من يحرس هذا السلام بروحه.', 'رجالٌ رابطوا على ثغور أرضٍ شرّفها الله بالحرمين، فكانوا درعها بعد الله.', 'اللهم سدّد رمي جنودنا، وثبّت أقدامهم، وأنزل عليهم سكينتك، واكتب لهم الأجر والثواب، واحفظهم بحفظك الذي لا يُرام.', 'اللهم لا تفجعنا في وطننا، ولا تُرنا فيه مكروهاً أبداً.'],
+      ['دعوة في ظهر الغيب لجندي لا تعرفه، قد تكون سبباً في حفظه وثباته.', 'جنودنا اليوم في حاجة لدعائنا أكثر من أي وقت، وهم الذين قدّموا أرواحهم فداءً لديننا ووطننا.', 'اللهم كن لجنودنا المرابطين سنداً ومعيناً، وارزقهم الصبر والثبات، واشف جرحاهم، وارحم شهداءهم، واخلف أهلهم بخير.', 'اللهم احفظ لنا ديننا وأمننا وولاة أمرنا وبلادنا.'],
+      ['أسبوعٌ مرّ ونحن ندعو، ولن يتوقف الدعاء ما دام على حدودنا رجالٌ يحرسوننا.', 'شكراً لكل من وقف على الثغر، وشكراً لكل أمٍّ وأبٍ وزوجةٍ صبروا واحتسبوا.', 'اللهم احفظ جنودنا وردّهم إلى أهلهم سالمين، واجعل عاقبة أمرهم نصراً وعزاً، وارحم من استشهد منهم واجعل منازلهم في الفردوس الأعلى.', 'اللهم أدم علينا نعمة الأمن والإيمان، ولا تُرنا في وطننا بأساً يبكينا.']
+    ];
+    const show = () => { try {
+      const r = riyadhNow(), day = Math.floor((Date.UTC(r.getFullYear(), r.getMonth(), r.getDate()) - START) / 864e5); if (day < 0 || day >= DAYS7) return;
+      const key = 'sk-annj-' + day; if (store.get(key, 0)) return; if (document.querySelector('.adpop')) { setTimeout(show, 1500); return; }
+      store.set(key, 1); const P = T[day];
+      const w = document.createElement('div'); w.className = 'adpop annpop'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'دعاء لجنودنا');
+      w.innerHTML = `<div class="in"><button type="button" class="adx" aria-label="إغلاق">✕</button><img class="annimg" src="img/ann-jund.jpg" alt="جنود سعوديون يصلّون في الميدان"><small class="annk">دعاء لجنودنا المرابطين</small>${P.slice(0, 2).map(x => `<p class="annp">${esc(x).replace(/ﷺ/g, '<span class="annsaw">ﷺ</span>')}</p>`).join('')}<p class="annd">${esc(P[2])}</p><p class="annd sm">${esc(P[3])}</p><div class="row"><button type="button" class="dl" data-annok>آمين</button><button type="button" class="dl ghost" data-annsh>شارك الدعاء</button></div></div>`;
+      document.body.appendChild(w); requestAnimationFrame(() => w.classList.add('on'));
+      const cl = () => { w.classList.remove('on'); setTimeout(() => w.remove(), 300); };
+      w.addEventListener('click', async e => { if (e.target === w || e.target.closest('.adx') || e.target.closest('[data-annok]')) return cl();
+        if (e.target.closest('[data-annsh]')) { const tx = `${P.join('\n\n')}\n\nsidraapp.com`; try { if (navigator.share) { await navigator.share({ text: tx }); return; } } catch (er) { if (er && er.name === 'AbortError') return; } try { await navigator.clipboard.writeText(tx); toast('نسخت الدعاء'); } catch {} } });
+    } catch {} };
+    setTimeout(show, 250);
+  })();
   // ===== بطاقة يوم الجمعة في الرئيسية (تظهر يوم الجمعة فقط) + لوحة الجمعة في صفحتها =====
   (() => {
     const C = $('jmc'); if (!C) return;
@@ -8130,7 +8157,7 @@ self.onmessage = async e => { const m = e.data;
   const DAYS = (() => { let d = store.get('sk-days', []); if (!Array.isArray(d)) d = []; if (!d.includes(today())) { d.push(today()); d = d.slice(-400); store.set('sk-days', d); } return d; })();
   const lgOk = () => { if (DAYS.length < 3) return false; const l = store.get('sk-lglast', ''); if (l && (Date.parse(today()) - Date.parse(l)) / 864e5 < 3) return false; store.set('sk-lglast', today()); return true; };
   const showLogin0 = showLogin;
-  const showAd = () => { const showLogin = () => { if (lgOk()) showLogin0(); }; if (DAYS.length < 2) return; const lastAd = store.get('sk-adday', ''); if (lastAd && (Date.parse(today()) - Date.parse(lastAd)) / 864e5 < 3) { setTimeout(showLogin, 600); return; } const gave = store.get('sk-adgave', []); const act = FCASES.filter(x => x._cfg && x.url && (window.skCaseActive ? window.skCaseActive(x) : true) && (!window.skCaseShown || window.skCaseShown(x)) && !(Array.isArray(gave) && gave.includes(x.no || x.title))); if (!act.length) { showLogin(); return; } const an = +store.get('sk-adn', 0) || 0; const c = act[an % act.length]; store.set('sk-adn', an + 1); store.set('sk-adday', today());
+  const showAd = () => { if (document.querySelector('.adpop')) return; const showLogin = () => { if (lgOk()) showLogin0(); }; if (DAYS.length < 2) return; const lastAd = store.get('sk-adday', ''); if (lastAd && (Date.parse(today()) - Date.parse(lastAd)) / 864e5 < 3) { setTimeout(showLogin, 600); return; } const gave = store.get('sk-adgave', []); const act = FCASES.filter(x => x._cfg && x.url && (window.skCaseActive ? window.skCaseActive(x) : true) && (!window.skCaseShown || window.skCaseShown(x)) && !(Array.isArray(gave) && gave.includes(x.no || x.title))); if (!act.length) { showLogin(); return; } const an = +store.get('sk-adn', 0) || 0; const c = act[an % act.length]; store.set('sk-adn', an + 1); store.set('sk-adday', today());
     const tot = c.kind === 'orphan' ? 0 : (c.got || 0) + (c.left || 0), pct = tot ? Math.min(Math.round(c.got / tot * 100), c.left ? 99 : 100) : 0;
     const w = document.createElement('div'); w.className = 'adpop'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'فرصة صدقة');
     w.innerHTML = `<div class="in"><button type="button" class="adx" data-adx="1" aria-label="إغلاق">✕</button>
@@ -8148,7 +8175,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797619582'; let pend = false;
+  const BUILD = '1797620942'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
