@@ -7278,21 +7278,22 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
       // الإطار
       x.strokeStyle = deep; x.lineWidth = 14; x.strokeRect(34, 34, W - 68, H - 68); x.strokeStyle = gold; x.lineWidth = 3; x.strokeRect(58, 58, W - 116, H - 116); x.strokeStyle = col; x.lineWidth = 2; x.setLineDash([2, 8]); x.strokeRect(74, 74, W - 148, H - 148); x.setLineDash([]);
       [[90, 90], [W - 90, 90], [90, H - 90], [W - 90, H - 90]].forEach(([cx, cy]) => { x.fillStyle = col; star8(cx, cy, 30); x.fill(); x.fillStyle = '#fffdf8'; star8(cx, cy, 13); x.fill(); });
-      const lg = await logo('logo-full-dark.png'); if (lg) x.drawImage(lg, W / 2 - 70, 100, 140, 179);
+      const lg = await logo('logo-full-dark.png'); if (lg) x.drawImage(lg, W / 2 - 55, 92, 110, 141);
       x.direction = 'rtl'; x.textAlign = 'center';
-      x.fillStyle = gold; x.font = `500 32px ${ff}`; x.fillText('بسم الله الرحمن الرحيم', W / 2, 330);
-      x.fillStyle = deep; x.font = `800 92px ${ff}`; x.fillText('شهادة شكر وتقدير', W / 2, 440);
+      x.fillStyle = gold; x.font = `500 32px ${ff}`; x.fillText('بسم الله الرحمن الرحيم', W / 2, 282);
+      x.fillStyle = deep; x.font = `800 84px ${ff}`; x.fillText('شهادة شكر وتقدير', W / 2, 378);
       const orn = y => { x.strokeStyle = gold; x.lineWidth = 2; x.beginPath(); x.moveTo(330, y); x.lineTo(560, y); x.moveTo(680, y); x.lineTo(910, y); x.stroke(); x.fillStyle = col; star8(W / 2, y, 16); x.fill(); };
-      orn(485);
-      x.fillStyle = '#4a4a4a'; x.font = `500 38px ${ff}`; x.fillText('تُهدى بكل حبٍّ وتقدير إلى', W / 2, 560);
-      x.fillStyle = dark; x.font = `800 84px ${ff}`; x.fillText(nm || 'صاحب هذه الشهادة', W / 2, 660);
-      x.fillStyle = '#3a3a3a'; x.font = `500 38px ${ff}`; const ML = wrapT(x, T[6] || T[2], 900); ML.forEach((l, k) => x.fillText(l, W / 2, 745 + k * 60)); let y = 745 + ML.length * 60;
+      orn(418);
+      x.fillStyle = '#4a4a4a'; x.font = `500 34px ${ff}`; x.fillText('تُهدى بكل حبٍّ وتقدير إلى', W / 2, 485);
+      x.fillStyle = dark; x.font = `800 72px ${ff}`; x.fillText(nm || 'صاحب هذه الشهادة', W / 2, 568);
+      const LET = (kind === 's' ? 'بكل امتنانٍ ومحبة نكتب لك هذه الكلمات. في زمنٍ تتسابق فيه المشاغل على القلوب، اخترتَ أن يكون لربك نصيبٌ ثابت من يومك، وعُدتَ إليه كل يوم ولو بقليل، والقليل الدائم عند الله عظيم. ' : 'بكل امتنانٍ ومحبة نكتب لك هذه الكلمات. لقد كنتَ سبباً في أن يصل الخير إلى قلوبٍ لا تعرفها، وأن تُفتح أبوابٌ للذكر والقرآن بكلمةٍ منك ورابطٍ شاركته بنيةٍ صادقة، وما تراه رقماً قد يكون عند الله أثراً يبقى بعدك. ') + (T[6] || '') + ' شكراً من القلب لأنك جعلت سِدرة رفيقةً لطريقك إلى الله.';
+      x.fillStyle = '#3a3a3a'; let lfs = 34, ML; do { x.font = `500 ${lfs}px ${ff}`; ML = wrapT(x, LET, 960); lfs -= 1; } while (ML.length * lfs * 1.62 > 440 && lfs > 24); lfs += 1; const llh = lfs * 1.62; x.fillStyle = mix(col, '#ffffff', .9); x.fillRect(120, 612, W - 240, ML.length * llh + 44); x.fillStyle = col; x.fillRect(W - 126, 612, 6, ML.length * llh + 44); x.fillStyle = '#333'; ML.forEach((l, k) => x.fillText(l, W / 2, 612 + 22 + lfs + k * llh)); let y = 612 + ML.length * llh + 44;
       // الميدالية والشريط
-      const my = y + 70; x.fillStyle = mix(col, '#000000', .25); x.beginPath(); x.moveTo(W / 2 - 60, my + 40); x.lineTo(W / 2 - 90, my + 150); x.lineTo(W / 2 - 55, my + 130); x.lineTo(W / 2 - 30, my + 165); x.lineTo(W / 2, my + 60); x.closePath(); x.fill(); x.beginPath(); x.moveTo(W / 2 + 60, my + 40); x.lineTo(W / 2 + 90, my + 150); x.lineTo(W / 2 + 55, my + 130); x.lineTo(W / 2 + 30, my + 165); x.lineTo(W / 2, my + 60); x.closePath(); x.fill();
-      const mg = x.createRadialGradient(W / 2 - 20, my - 20, 10, W / 2, my, 90); mg.addColorStop(0, mix(col, '#ffffff', .45)); mg.addColorStop(1, col); x.fillStyle = mg; x.beginPath(); x.arc(W / 2, my, 72, 0, 7); x.fill(); x.strokeStyle = gold; x.lineWidth = 5; x.stroke(); x.fillStyle = '#fffdf8'; star8(W / 2, my, 40); x.fill(); x.fillStyle = dark; x.font = `800 40px ${ff}`; x.fillText(ar(n), W / 2, my + 14);
-      y = my + 205; x.fillStyle = dark; x.font = `800 50px ${ff}`; x.fillText(T[1], W / 2, y); x.fillStyle = '#666'; x.font = `500 28px ${ff}`; x.fillText(`${kind === 's' ? 'مسار المواظبة' : 'مسار نشر الخير'} · المستوى ${ar(lvl)} من ${ar(L0.length)}`, W / 2, y + 48);
+      const my = y + 92; x.fillStyle = mix(col, '#000000', .25); x.beginPath(); x.moveTo(W / 2 - 60, my + 40); x.lineTo(W / 2 - 80, my + 112); x.lineTo(W / 2 - 52, my + 98); x.lineTo(W / 2 - 30, my + 124); x.lineTo(W / 2, my + 60); x.closePath(); x.fill(); x.beginPath(); x.moveTo(W / 2 + 60, my + 40); x.lineTo(W / 2 + 80, my + 112); x.lineTo(W / 2 + 52, my + 98); x.lineTo(W / 2 + 30, my + 124); x.lineTo(W / 2, my + 60); x.closePath(); x.fill();
+      const mg = x.createRadialGradient(W / 2 - 20, my - 20, 10, W / 2, my, 90); mg.addColorStop(0, mix(col, '#ffffff', .45)); mg.addColorStop(1, col); x.fillStyle = mg; x.beginPath(); x.arc(W / 2, my, 62, 0, 7); x.fill(); x.strokeStyle = gold; x.lineWidth = 5; x.stroke(); x.fillStyle = '#fffdf8'; star8(W / 2, my, 34); x.fill(); x.fillStyle = dark; x.font = `800 34px ${ff}`; x.fillText(ar(n), W / 2, my + 12);
+      y = my + 190; x.fillStyle = dark; x.font = `800 46px ${ff}`; x.fillText(T[1], W / 2, y); x.fillStyle = '#666'; x.font = `500 28px ${ff}`; x.fillText(`${kind === 's' ? 'مسار المواظبة' : 'مسار نشر الخير'} · المستوى ${ar(lvl)} من ${ar(L0.length)}`, W / 2, y + 42);
       // الدعاء
-      const dy = y + 90; const fy = H - 215; let dfs = 40, DL; do { x.font = `600 ${dfs}px ${ff}`; DL = wrapT(x, T[3], 880); dfs -= 2; } while (dy + 70 + DL.length * dfs * 1.5 > fy - 40 && dfs > 24); dfs += 2; const dlh = dfs * 1.5, dh = 60 + DL.length * dlh; x.fillStyle = mix(col, '#ffffff', .85); x.beginPath(); x.roundRect ? x.roundRect(140, dy, W - 280, dh, 30) : x.rect(140, dy, W - 280, dh); x.fill(); x.strokeStyle = col; x.lineWidth = 2.5; x.stroke();
+      const dy = y + 82; const fy = H - 215; let dfs = 40, DL; do { x.font = `600 ${dfs}px ${ff}`; DL = wrapT(x, T[3], 880); dfs -= 2; } while (dy + 70 + DL.length * dfs * 1.5 > fy - 40 && dfs > 24); dfs += 2; const dlh = dfs * 1.5, dh = 60 + DL.length * dlh; x.fillStyle = mix(col, '#ffffff', .85); x.beginPath(); x.roundRect ? x.roundRect(140, dy, W - 280, dh, 30) : x.rect(140, dy, W - 280, dh); x.fill(); x.strokeStyle = col; x.lineWidth = 2.5; x.stroke();
       x.fillStyle = '#fffdf8'; x.fillRect(W / 2 - 110, dy - 22, 220, 44); x.fillStyle = col; x.font = `700 32px ${ff}`; x.fillText('دعاءٌ لك', W / 2, dy + 11); x.fillStyle = deep; x.font = `600 ${dfs}px ${ff}`; DL.forEach((l, k) => x.fillText(l, W / 2, dy + 48 + dfs * .9 + k * dlh));
       // التاريخ والتوقيع والختم
       const hij = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
@@ -8587,7 +8588,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797793071'; let pend = false;
+  const BUILD = '1797793301'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
