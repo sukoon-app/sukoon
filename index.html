@@ -7544,7 +7544,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fdthx]'); if (!b) return; e.preventDefault(); if (!window.skFounder && !(window.skIsAdm && window.skIsAdm())) { toast('هذي الميزة للمؤسس'); return; }
     document.querySelectorAll('.fdpop').forEach(x => x.remove()); const w = document.createElement('div'); w.className = 'crpop fdpop'; w.setAttribute('role', 'dialog');
     const DF = { title: 'شهادة شكرٍ وتقدير', opener: 'تتشرّف أسرة سِدرة بتقديم هذه الشهادة إلى المكرَّم:', msg: 'السلام عليكم ورحمة الله وبركاته، وبعد: فإنّ ما بذلتموه من جهدٍ صادق في نشر سِدرة كان بفضل الله سبباً في وصول القرآن الكريم والذكر إلى قلوبٍ كثيرة، وكم من قارئٍ وذاكرٍ اهتدى إلى الخير من بابكم وأنتم لا تعلمون. نسأل الله أن يكتب لكم أجر كل من انتفع بها، وأن يجعله في موازين حسناتكم يوم تلقونه. فلكم منا خالص الشكر وعظيم الامتنان. جزاكم الله عنا خير الجزاء، وجعل ما قدّمتموه صدقةً جاريةً لا ينقطع أجرها، وبارك لكم في أهلكم وأموالكم وأعماركم.', rem: 'من دلّ على خيرٍ فله مثلُ أجرِ فاعله', dua: 'جزاكم الله عنا خير الجزاء، وجعل ما قدّمتموه صدقةً جاريةً لا ينقطع أجرها، وبارك لكم في أهلكم وأموالكم وأعماركم، ورزقكم الفردوس الأعلى من الجنة.', side: 'شكرٌ وتقدير', sub: 'نظير إسهامكم المبارك في نشر سِدرة والتعريف بها', sign: 'مع خالص التقدير، مؤسس سِدرة' };
-    const SV = Object.assign({}, DF, store.get('sk-fdthx', {}) || {}); const F = [['title', 'العنوان', 1], ['opener', 'السطر اللي قبل الاسم', 1], ['msg', 'نص الخطاب', 7], ['side', 'العنوان في اللوح الجانبي', 1], ['sub', 'السطر تحته', 2], ['sign', 'التوقيع', 1], ['rem', 'التذكير (يطلع آخر شي في الخطاب)', 2]];
+    const SV = Object.assign({}, DF, store.get('sk-fdthx', {}) || {}); const F = [['title', 'العنوان', 1], ['opener', 'السطر اللي قبل الاسم', 1], ['msg', 'نص الخطاب', 7], ['side', 'العنوان في اللوح الجانبي', 1], ['sub', 'السطر تحته', 2], ['sign', 'التوقيع', 1], ['rem', 'العبارة الأخيرة في الخطاب (اتركها فاضية إذا ما تبيها)', 2]];
     const CL = [['الأخضر', '#2f7d5b'], ['زمرّد ملكي', '#0f7a5a'], ['ياقوتي', '#2a5fa8'], ['كحلي', '#22406e'], ['جمشتي', '#7b4fa8'], ['بنفسجي', '#5c3f9e'], ['وردي داكن', '#a8476b'], ['عنّابي', '#7d2638'], ['برونزي', '#a8743a'], ['بنّي', '#6b4a2f'], ['رملي', '#b08d57'], ['الغسق', '#b45f3c'], ['أسود', '#2b2b2b']]; const col0 = /^#[0-9a-f]{6}$/i.test(SV.col || '') ? SV.col : '#3f8f6a';
     w.innerHTML = `<div class="crc"><div class="crh"><b>خطاب شكر لمن نشر سِدرة</b><button type="button" data-x aria-label="قفل">✕</button></div><p class="snote">كل شي في الخطاب تقدر تعدّله. تعديلاتك تنحفظ للمرة الجاية، وزر «رجّع النص الأصلي» يرجعها مثل ما كانت.</p>
       <label class="fdl">اسم الشخص<input id="fdnm" maxlength="60" placeholder="مثلاً: الأستاذ عبدالله بن محمد"></label><label class="fdl">تاريخ الخطاب<input id="fddt" type="date" value="${today()}"></label>
@@ -7660,9 +7660,9 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
       // تذكير
       let rem = kind === 's' ? '' : 'من دلّ على خيرٍ فله مثلُ أجرِ فاعله'; let remQ = false;
       if (kind === 's') { try { await loadQ(); rem = Q[14][2][98]; remQ = true; } catch { rem = 'أحبُّ الأعمال إلى الله أدومُها وإن قلّ'; } }
-      if (kind === 'f') y = Math.max(y, H - 290); x.fillStyle = mix(col, '#fffdf7', .8); const bh = 112; x.beginPath(); x.roundRect ? x.roundRect(L0x, y, CW, bh, 18) : x.rect(L0x, y, CW, bh); x.fill(); x.fillStyle = col; x.fillRect(R0 - 6, y + 16, 6, bh - 32);
-      x.fillStyle = mix(col, '#000000', .35); x.font = `700 24px ${ff}`; x.fillText('تذكير', R0 - 26, y + 40);
-      x.textAlign = 'center'; x.fillStyle = deep; x.font = remQ ? `400 40px "Sukoon Quran","Sukoon Quran Amiri",${ff}` : `700 36px ${ff}`; { const rv = ovs('rem', ''); if (rv) { remQ = false; rem = rv; } } x.fillText(remQ ? `﴿${rem}﴾` : /^[«﴿"]/.test(rem) ? rem : `«${rem}»`, mid, y + 84); y += bh + 46;
+      const noRem = kind === 'f' && OV.rem != null && !String(OV.rem).trim(); if (kind === 'f') y = Math.max(y, H - 290); if (!noRem) { x.fillStyle = mix(col, '#fffdf7', .8); const bh = 112; x.beginPath(); x.roundRect ? x.roundRect(L0x, y, CW, bh, 18) : x.rect(L0x, y, CW, bh); x.fill(); x.fillStyle = col; x.fillRect(R0 - 6, y + 16, 6, bh - 32);
+      if (kind !== 'f') { x.fillStyle = mix(col, '#000000', .35); x.font = `700 24px ${ff}`; x.fillText('تذكير', R0 - 26, y + 40); }
+      x.textAlign = 'center'; x.fillStyle = deep; x.font = remQ ? `400 40px "Sukoon Quran","Sukoon Quran Amiri",${ff}` : `700 36px ${ff}`; { const rv = ovs('rem', ''); if (rv) { remQ = false; rem = rv; } } x.fillText(remQ ? `﴿${rem}﴾` : /^[«﴿"]/.test(rem) ? rem : `«${rem}»`, mid, y + (kind === 'f' ? 68 : 84)); y += bh + 46; }
       // الدعاء بالأخير
       if (kind !== 'f') { x.textAlign = 'right'; x.fillStyle = gold; x.font = `700 26px ${ff}`; x.fillText(kind === 'f' ? 'دعاءٌ لكم' : 'دعاءٌ لك', R0, y); y += 16;
       let df = 32, DL; do { x.font = `600 ${df}px ${ff}`; DL = wrap(ovs('dua', T[3]), CW); df -= 1; } while (DL.length * df * 1.7 > H - 150 - y && df > 22); df += 1;
@@ -8975,7 +8975,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797796950'; let pend = false;
+  const BUILD = '1797797111'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
