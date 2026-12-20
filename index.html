@@ -3107,7 +3107,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
   <section class="band" id="lib" data-page="adhkar" data-at="lib">
     <h2>الأذكار والسنن</h2>
     <p class="lead">أسماء الله الحسنى، قصص الأنبياء، أذكار الصباح والمساء، أدعية من القرآن، الرقية الشرعية، أذكار الصلاة، السنن الرواتب، والحج والعمرة. اضغط على العدّاد مع كل ذكر.</p>
-    <div class="book"><div><b>كتيّب الأذكار</b> <span>أذكار الصباح والمساء والنوم والصلاة، وأدعية من القرآن والرقية، في ملف PDF للطباعة أو الجوال.</span></div><button type="button" class="dl" id="bookdl">تحميل الكتيّب PDF</button></div>
+    <div class="book"><div><b>كتيّب الأذكار والأدعية</b> <span>أذكار الصباح والمساء والنوم والصلاة، وأدعية القرآن والرقية، وأدعية الكرب وجوامع الدعاء والأدعية النبوية، في ملف PDF واحد</span></div><button type="button" class="dl" id="bookdl">تحميل الكتيّب PDF</button></div>
     <div class="book"><div><b>كتيّب العمرة</b> <span>صفة العمرة خطوة بخطوة بالأدلة، وأدعية لنفسك وأهلك وجميع المسلمين.</span></div><a class="dl" href="#/umrah" data-go="umrah">افتح كتيّب العمرة</a></div>
     <div class="ltabs seg" id="ltabs"></div>
     <div id="lsub"></div>
@@ -4790,7 +4790,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
   window.umRender = () => { const box = $('umdua'); if (!box || box.dataset.ok) return; fetch('adiya.json').then(r => r.json()).then(A => { const c = A.find(x => x.id === 'umrah'); if (!c) return; box.dataset.ok = 1; box.innerHTML = c.items.map(d => `<div class="rmdua"><b${d.q ? ' class="q"' : ''}>${esc(d.t)}</b><small>${srcH(d.src)}</small></div>`).join(''); }).catch(() => {}); };
   $('bookdl').addEventListener('click', async () => {
     const b = $('bookdl'); if (!downloads) { b.textContent = 'التحميل غير متاح هنا'; return; } const t = b.textContent; b.textContent = 'جاري التجهيز…';
-    try { const blob = await (await fetch('adhkar-booklet.pdf')).blob(); await downloads.save({ filename: 'كتيب الأذكار - سدرة.pdf', data: blob }); b.textContent = 'تم التحميل'; } catch (err) { b.textContent = err && err.code === 'declined' ? 'تم الإلغاء' : 'صار خطأ'; }
+    try { const blob = await (await fetch('adhkar-booklet.pdf')).blob(); await downloads.save({ filename: 'كتيب الأذكار والأدعية - سدرة.pdf', data: blob }); b.textContent = 'تم التحميل'; } catch (err) { b.textContent = err && err.code === 'declined' ? 'تم الإلغاء' : 'صار خطأ'; }
     setTimeout(() => { b.textContent = t; }, 2200);
   });
 
@@ -8985,7 +8985,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797799236'; let pend = false;
+  const BUILD = '1797799469'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -11618,7 +11618,7 @@ self.onmessage = async e => { const m = e.data;
       MDK.forEach(([t, s]) => P.dhikr.push({ k: 'ذكر', t, s, c: 1 }));
       ad('riyadh_adhkar').concat(ad('istighfar')).forEach(x => x && x.t && P.dhikr.push({ k: 'ذكر وفضله', t: x.t, s: x.src || '' }));
       lb('salah').forEach(x => x && x.t && P.dhikr.push({ k: 'من أذكار ما بعد الصلاة', t: x.t, s: x.src || '', n: x.n || 0 }));
-      ['nafs', 'ahl', 'muslimin', 'tawfiq', 'huzn', 'rizq', 'riyadh_dua', 'walidayn'].forEach(id => ad(id).forEach(x => x && x.t && P.dua.push({ k: 'دعاء · ' + ((A || []).find(c => c.id === id) || {}).name, t: x.t, s: x.src || '' })));
+      ['nafs', 'ahl', 'muslimin', 'tawfiq', 'huzn', 'karb', 'jawami', 'rizq', 'riyadh_dua', 'walidayn'].forEach(id => ad(id).forEach(x => x && x.t && P.dua.push({ k: 'دعاء · ' + ((A || []).find(c => c.id === id) || {}).name, t: x.t, s: x.src || '' })));
       lb('muslimin').forEach(x => x && x.t && P.dua.push({ k: 'دعاء جامع', t: x.t, s: x.src || '' }));
       ((D && D.daily) || []).concat(lb('quranic')).forEach(x => x && x.t && P.dua.push({ k: 'دعاء من القرآن', t: x.t, s: x.src || '', q: x.q || /﴿/.test(x.t) ? 1 : 0 }));
       lb('ahadith').concat((D && D.hadith) || []).forEach(x => x && x.t && P.hadith.push({ k: 'حديث نبوي', t: x.t, s: x.src || '' }));
