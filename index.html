@@ -1829,6 +1829,8 @@ html.calm #nwhome{display:block!important}
 .plcmp .plmore summary{position:relative;z-index:1;color:var(--gold);font-weight:700}
 @media (prefers-reduced-motion:reduce){.plcmp::after,.plcmp .plr,.plcmp .plcp svg,.plnw{animation:none!important}}
 .fdr{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#f3dc8f,#b8995a);color:#111;margin-inline-start:6px;vertical-align:middle;box-shadow:0 0 12px rgba(243,220,143,.5)}
+.hlhide{display:none!important}.hlcust{text-align:center}.hlcust .dl{display:inline-flex;gap:6px;align-items:center}.hlpi{text-align:start;max-height:86vh;overflow:auto}.hll{list-style:none;margin:8px 0;padding:0}.hll li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;background:var(--bg2)}.hll li.off{opacity:.55}.hlv{display:flex;gap:8px;align-items:center;cursor:pointer}.hlv input{width:18px;height:18px;accent-color:var(--gold)}.hlbt{display:flex;gap:4px}.hlbt button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.hlbt button:disabled{opacity:.3}.hlpi h4{margin:14px 0 6px}
+html.fxoff .rwpi,html.fxoff .nwpi,html.fxoff .rwglow,html.fxoff .plcmp::after,html.fxoff .plnw{animation:none!important}html.fxoff .rwglow{display:none!important}
 .qsbio{margin:8px 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card,transparent)}.qsbio b{display:block;font-size:13px;color:var(--gold);margin-bottom:4px}.qsbio .qssub{margin:0}
 .qscm{margin:0 0 14px;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.qscm summary{cursor:pointer;font-weight:700}.qscm summary small{font-weight:400;opacity:.7}.qscmf{list-style:none;margin:12px 0 2px;padding:0;display:flex;flex-direction:column;gap:0}.qscmf li{position:relative;padding-inline-start:0}.qscmf li+li::before{content:'';display:block;width:2px;height:14px;margin-inline-start:17px;background:var(--gold);opacity:.6}.qscmf button{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:1px solid var(--line);background:transparent;color:inherit;border-radius:12px;padding:8px 10px;font:inherit;cursor:pointer}.qscmf button:hover{border-color:var(--gold)}.qscmf i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--gold);color:#fff}
 .qssub{margin:0 0 6px;opacity:.85;line-height:1.8}.qsch{margin-bottom:8px}.qsch+.qsch h3{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
@@ -7203,17 +7205,17 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
   // ---------- مكافآت سِدرة: المواظبة والأثر (أوسمة ودعاء وهدايا حقيقية) ----------
   { const MED = '<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/><path d="m12 6 1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 8.3l2-.3z"/></svg>';
     const ST_T = [
-      [10, 'وسام المواظب', 'عشرة أيام متتالية وأنت محافظ على وردك', 'اللهم أعنه على ذكرك وشكرك وحسن عبادتك.', '#e39b5b', ['rw-fajr', 'لون «الفجر»']],
-      [20, 'وسام الثابت', 'عشرون يوماً متتالية من المواظبة', 'يا مقلّب القلوب ثبّت قلبه على دينك، واجعل عمله خالصاً لوجهك.', '#8fb3e0', ['rw-qamar', 'لون «القمر»']],
-      [30, 'وسام الشهر', 'ثلاثون يوماً متتالية، شهر كامل من الخير', 'اللهم إنا نسألك له الهدى والتقى والعفاف والغنى، وتقبّل منه إنك أنت السميع العليم.', '#e8c14f', ['rw-noor', 'لون «النور»']],
-      [60, 'وسام الصابر', 'ستون يوماً متتالية', 'ربنا آتِه في الدنيا حسنة وفي الآخرة حسنة وقِه عذاب النار.', '#5fbf8f', ['rw-rawda', 'لون «الروضة»']],
-      [100, 'وسام المئة', 'مئة يوم متتالية بفضل الله', 'اللهم اجعل القرآن ربيع قلبه، ونور صدره، وجلاء حزنه، وذهاب همه.', '#c98be0', ['rw-kawthar', 'لون «الكوثر»']]];
+      [10, 'وسام المواظب', 'عشرة أيام متتالية وأنت محافظ على وردك', 'اللهم أعنه على ذكرك وشكرك وحسن عبادتك، واجعل ما بدأه خيراً دائماً لا ينقطع، وبارك له في وقته وقلبه.', '#e39b5b', ['rw-fajr', 'لون «الفجر»'], 'عشرة أيام وقلبك يعود إلى ربه كل يوم. ثباتٌ صغير يصنع أثراً كبيراً، وأحب الأعمال إلى الله أدومها وإن قلّ.'],
+      [20, 'وسام الثابت', 'عشرون يوماً متتالية من المواظبة', 'يا مقلّب القلوب ثبّت قلبه على دينك، وارزقه لذة القرب منك، واجعل القرآن أنيسه في كل حين.', '#8fb3e0', ['rw-qamar', 'لون «القمر»'], 'عشرون يوماً من الثبات. لم تكن أياماً عادية، كانت لحظات اخترت فيها ربك على انشغالك.'],
+      [30, 'وسام الشهر', 'ثلاثون يوماً متتالية، شهر كامل من الخير', 'اللهم إنا نسألك له الهدى والتقى والعفاف والغنى، واجعله من أهل القرآن، وتقبّل منه إنك أنت السميع العليم.', '#e8c14f', ['rw-noor', 'لون «النور»'], 'شهرٌ كامل وأنت تختار القرب من الله. هنيئاً لقلبٍ صار الذكر عادته، والقرآن أنسه.'],
+      [60, 'وسام الصابر', 'ستون يوماً متتالية', 'ربنا آتِه في الدنيا حسنة وفي الآخرة حسنة وقِه عذاب النار، واكتب له الثبات حتى يلقاك وأنت راضٍ عنه.', '#5fbf8f', ['rw-rawda', 'لون «الروضة»'], 'ستون يوماً من الصبر والمداومة. الطريق إلى الله لا يُقطع بالخطوات الكبيرة، بل بالخطوات الصادقة المتتابعة.'],
+      [100, 'وسام المئة', 'مئة يوم متتالية بفضل الله', 'اللهم اجعل القرآن ربيع قلبه، ونور صدره، وجلاء حزنه، وذهاب همه، واختم له بخير، واجعل خير أيامه يوم يلقاك.', '#c98be0', ['rw-kawthar', 'لون «الكوثر»'], 'مئة يوم لم تكن رقماً، كانت رحلة قلب. نسأل الله أن يجعل ما بعدها خيراً مما قبلها.']];
     const RF_T = [
-      [5, 'وسام الدالّ على الخير', 'دخل ٥ أشخاص من رابطك', 'جزاك الله خيراً، وجعل ما دللت عليه في ميزان حسناتك.', '#6fc7d6', ['rw-sahar', 'لون «السَّحَر»']],
-      [10, 'وسام الناشر', 'دخل ١٠ أشخاص من رابطك', 'بارك الله فيك وفي أهلك ومالك، ونفع بك.', '#7fd1c1', ['rw-athar', 'لون «الأثر»']],
-      [15, 'وسام الصدقة الجارية', 'دخل ١٥ شخصاً من رابطك', 'اللهم اجعل هذا الأثر صدقة جارية له، واكتب له أجر كل من انتفع.', '#9ad36a', ['rw-jannah', 'لون «الجنّة»']],
-      [25, 'وسام السفير', 'دخل ٢٥ شخصاً من رابطك', 'اللهم اغفر له ولوالديه، وارفع درجته في المهديين.', '#e07a7a', ['rw-safir', 'لون «السفير»']],
-      [50, 'وسام الأثر الكبير', 'دخل ٥٠ شخصاً من رابطك', 'اللهم اجعله مباركاً أينما كان، واجعله مفتاحاً للخير مغلاقاً للشر.', '#f0d78c', ['rw-kanz', 'لون «الكنز»']]];
+      [5, 'وسام الدالّ على الخير', 'دخل ٥ أشخاص من رابطك', 'جزاك الله خيراً، وجعل ما دللت عليه في ميزان حسناتك، وكتب لك أجر كل من انتفع بسببك.', '#6fc7d6', ['rw-sahar', 'لون «السَّحَر»'], 'خمسة قلوب وصلت إلى الخير بسببك. ربّ دعوة منك تكون نوراً في صحيفتك لا تعلم قدره.'],
+      [10, 'وسام الناشر', 'دخل ١٠ أشخاص من رابطك', 'بارك الله فيك وفي أهلك ومالك، ونفع بك، وجعلك مفتاحاً للخير أينما حللت.', '#7fd1c1', ['rw-athar', 'لون «الأثر»'], 'عشرة أشخاص فتحوا باب الخير من رابطك. أنت لم تنشر رابطاً، بل نشرت ذكراً وقرآناً.'],
+      [15, 'وسام نشر الخير', 'دخل ١٥ شخصاً من رابطك', 'اللهم اجعل هذا الأثر نوراً له في قبره، وخيراً جارياً لا ينقطع، واجمعه بمن يحب في جنات النعيم.', '#9ad36a', ['rw-jannah', 'لون «الجنّة»'], 'خمسة عشر أثراً طيباً يمشي في الأرض بسببك. هذا هو العمل الذي يبقى بعد أن يمضي صاحبه.'],
+      [25, 'وسام السفير', 'دخل ٢٥ شخصاً من رابطك', 'اللهم اغفر له ولوالديه، وارفع درجته في المهديين، واجعله سفيراً للخير ما حيي.', '#e07a7a', ['rw-safir', 'لون «السفير»'], 'خمسة وعشرون شخصاً كنت لهم دليلاً إلى الخير، فجزاك الله عنهم خير الجزاء.'],
+      [50, 'وسام الأثر الكبير', 'دخل ٥٠ شخصاً من رابطك', 'اللهم اجعله مباركاً أينما كان، واجعله مفتاحاً للخير مغلاقاً للشر، واكتب له القبول في الأرض والسماء.', '#f0d78c', ['rw-kanz', 'لون «الكنز»'], 'خمسون أثراً من قلبٍ صادق. نسأل الله أن يجعلك مباركاً أينما كنت، وأن يتقبّل منك.']];
     const dk = (o = 0) => dkR(o);
     const RW = () => store.get('sk-rwu', {}) || {};
     const RWs = o => store.set('sk-rwu', o);
@@ -7264,34 +7266,39 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
     // زيارات الرابط تنسجل من نظام الدعوة الموجود (?ref=) في الموقع
     const RQ = []; const pop = (kind, T) => { if (document.querySelector('.rwpop')) { RQ.push([kind, T]); return; } const [n, name, desc, dua, col, gift] = T; const ft = FEAT[kind + n]; const w = document.createElement('div'); w.className = 'rwpop'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
       w.innerHTML = `<div class="rwpi" style="--bc:${col}"><div class="rwmd">${MED}</div><small>${kind === 's' ? 'مكافأة المواظبة' : 'مكافأة الأثر'}</small><h3>${name}</h3><p>${desc}</p><div class="rwdua">${dua}</div>${gift ? `<p><b>هديتك:</b> ${gift[1]} انفتح لك في الإعدادات ← المظهر.</p>` : ''}${ft ? `<p><b>ميزة جديدة:</b> ${ft[1]}، ${ft[2]}.</p>` : ''}${(() => { const m = Object.keys(FEAT).filter(has).length - 1; return m > 0 ? `<small>ومعها مزاياك السابقة (${ar(m)}) باقية لك.</small>` : ''; })()}<div class="row">${gift ? `<button type="button" class="dl" data-rwskin="${gift[0]}">جرّب اللون الحين</button>` : ''}<button type="button" class="dl ${gift ? 'ghost' : ''}" data-rwcert="${kind}:${n}">شهادة الشكر</button><button type="button" class="dl ghost" data-rwall>مزاياي</button><button type="button" class="dl ghost" data-rwx>الحمد لله</button></div></div>`;
-      document.body.appendChild(w); try { navigator.vibrate && navigator.vibrate([30, 60, 30]); } catch {} };
+      document.body.appendChild(w); if (store.get('sk-fxoff', 0) !== 1) try { navigator.vibrate && navigator.vibrate([30, 60, 30]); } catch {} };
     const check = () => { const U = RW(); const s0 = streak(); const Q = []; ST_T.forEach(T => { const k = 's' + T[0]; if (s0 >= T[0] && !U[k]) { U[k] = Date.now(); Q.push(['s', T]); } }); RF_T.forEach(T => { const k = 'r' + T[0]; if (REFN >= T[0] && !U[k]) { U[k] = Date.now(); Q.push(['r', T]); } }); if (Q.length) { RWs(U); skLockRw(); const [k, T] = Q[Q.length - 1]; setTimeout(() => pop(k, T), 900); } };
     const skLockRw = () => { const U = RW(); const map = {}; ST_T.concat(RF_T).forEach(T => { if (T[5]) map[T[5][0]] = (ST_T.includes(T) ? 's' : 'r') + T[0]; }); document.querySelectorAll('#skins button[data-rw]').forEach(b => b.classList.toggle('lock', !U[map[b.dataset.skin]])); return map; };
-    const cert = async (kind, n) => { const T = (kind === 's' ? ST_T : RF_T).find(x => x[0] === n); if (!T) return; const nm = myName(); const W = 1240, H = 1754; const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); const ff = getComputedStyle(document.body).fontFamily || 'serif'; try { await document.fonts.ready; } catch {}
-      const gold = '#b8995a', ink = '#13261f', col = T[4];
-      const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#fdfaf2'); bg.addColorStop(1, '#f4ecd9'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
-      x.strokeStyle = gold; x.lineWidth = 10; x.strokeRect(40, 40, W - 80, H - 80); x.lineWidth = 2; x.strokeRect(66, 66, W - 132, H - 132); x.strokeStyle = col; x.lineWidth = 4; x.strokeRect(80, 80, W - 160, H - 160);
-      const corner = (cx, cy, sx, sy) => { x.save(); x.translate(cx, cy); x.scale(sx, sy); x.strokeStyle = gold; x.lineWidth = 3; for (let r = 20; r <= 60; r += 20) { x.beginPath(); x.arc(0, 0, r, 0, Math.PI / 2); x.stroke(); } x.fillStyle = col; x.beginPath(); x.arc(0, 0, 10, 0, 7); x.fill(); x.restore(); };
-      corner(80, 80, 1, 1); corner(W - 80, 80, -1, 1); corner(80, H - 80, 1, -1); corner(W - 80, H - 80, -1, -1);
-      const lg = await logo('logo-full-dark.png'); if (lg) x.drawImage(lg, W / 2 - 130, 120, 260, 333);
+    const cert = async (kind, n) => { const L0 = kind === 's' ? ST_T : RF_T, T = L0.find(x => x[0] === n); if (!T) return; const lvl = L0.indexOf(T) + 1; const nm = myName(); const W = 1240, H = 1754; const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); const ff = getComputedStyle(document.body).fontFamily || 'serif'; try { await document.fonts.ready; } catch {}
+      const col = T[4]; const hx = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)); const mix = (h, t, a) => { const A = hx(h), B = hx(t); return `rgb(${A.map((v, k) => Math.round(v * (1 - a) + B[k] * a)).join(',')})`; }; const dark = mix(col, '#000000', .55), deep = mix(col, '#0d1a14', .7), soft = mix(col, '#fffdf7', .9), gold = '#b8995a';
+      const bg = x.createRadialGradient(W / 2, 520, 80, W / 2, 820, 1100); bg.addColorStop(0, '#fffdf8'); bg.addColorStop(.6, soft); bg.addColorStop(1, mix(col, '#f3ead6', .75)); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+      // نقش هندسي خفيف (نجمة ثمانية) بلون الوسام
+      const star8 = (cx, cy, r) => { x.beginPath(); for (let k = 0; k < 16; k++) { const ang = k * Math.PI / 8, rr = k % 2 ? r * .45 : r; x.lineTo(cx + rr * Math.cos(ang), cy + rr * Math.sin(ang)); } x.closePath(); };
+      x.save(); x.globalAlpha = .07; x.strokeStyle = col; x.lineWidth = 2; for (let yy = 60; yy < H; yy += 140) for (let xx = (yy / 140 % 2) * 70; xx < W + 70; xx += 140) { star8(xx, yy, 34); x.stroke(); } x.restore();
+      // الإطار
+      x.strokeStyle = deep; x.lineWidth = 14; x.strokeRect(34, 34, W - 68, H - 68); x.strokeStyle = gold; x.lineWidth = 3; x.strokeRect(58, 58, W - 116, H - 116); x.strokeStyle = col; x.lineWidth = 2; x.setLineDash([2, 8]); x.strokeRect(74, 74, W - 148, H - 148); x.setLineDash([]);
+      [[90, 90], [W - 90, 90], [90, H - 90], [W - 90, H - 90]].forEach(([cx, cy]) => { x.fillStyle = col; star8(cx, cy, 30); x.fill(); x.fillStyle = '#fffdf8'; star8(cx, cy, 13); x.fill(); });
+      const lg = await logo('logo-full-dark.png'); if (lg) x.drawImage(lg, W / 2 - 70, 100, 140, 179);
       x.direction = 'rtl'; x.textAlign = 'center';
-      x.fillStyle = gold; x.font = `500 34px ${ff}`; x.fillText('بسم الله الرحمن الرحيم', W / 2, 520);
-      x.fillStyle = ink; x.font = `800 96px ${ff}`; x.fillText('شهادة شكر وتقدير', W / 2, 650);
-      x.strokeStyle = gold; x.lineWidth = 2; x.beginPath(); x.moveTo(340, 690); x.lineTo(900, 690); x.stroke(); x.fillStyle = gold; x.beginPath(); x.arc(W / 2, 690, 7, 0, 7); x.fill();
-      x.fillStyle = '#333'; x.font = `500 40px ${ff}`; x.fillText('تتقدّم أسرة سِدرة بخالص الشكر والتقدير إلى', W / 2, 790);
-      x.fillStyle = ink; x.font = `800 78px ${ff}`; x.fillText(nm || 'صاحب هذه الشهادة', W / 2, 900);
-      const body = kind === 's' ? `تقديراً لمواظبته على ذكر الله وتلاوة كتابه ${ar(n)} ${n <= 10 ? 'أيام متتالية' : 'يوماً متتالياً'}، وحرصه على الخير يوماً بعد يوم.` : `تقديراً لنشره الخير ودلالته عليه، فقد دخل من رابطه ${ar(n)} ${n <= 10 ? 'أشخاص' : 'شخصاً'} إلى سِدرة، والدالّ على الخير كفاعله.`;
-      x.fillStyle = '#333'; x.font = `500 40px ${ff}`; wrapT(x, body, 960).forEach((l, k) => x.fillText(l, W / 2, 990 + k * 64));
-      // شريط الوسام
-      x.fillStyle = col; const rw = 640; x.beginPath(); x.roundRect ? x.roundRect(W / 2 - rw / 2, 1120, rw, 90, 45) : x.rect(W / 2 - rw / 2, 1120, rw, 90); x.fill(); x.fillStyle = '#111'; x.font = `800 46px ${ff}`; x.fillText(T[1], W / 2, 1180);
+      x.fillStyle = gold; x.font = `500 32px ${ff}`; x.fillText('بسم الله الرحمن الرحيم', W / 2, 330);
+      x.fillStyle = deep; x.font = `800 92px ${ff}`; x.fillText('شهادة شكر وتقدير', W / 2, 440);
+      const orn = y => { x.strokeStyle = gold; x.lineWidth = 2; x.beginPath(); x.moveTo(330, y); x.lineTo(560, y); x.moveTo(680, y); x.lineTo(910, y); x.stroke(); x.fillStyle = col; star8(W / 2, y, 16); x.fill(); };
+      orn(485);
+      x.fillStyle = '#4a4a4a'; x.font = `500 38px ${ff}`; x.fillText('تُهدى بكل حبٍّ وتقدير إلى', W / 2, 560);
+      x.fillStyle = dark; x.font = `800 84px ${ff}`; x.fillText(nm || 'صاحب هذه الشهادة', W / 2, 660);
+      x.fillStyle = '#3a3a3a'; x.font = `500 38px ${ff}`; const ML = wrapT(x, T[6] || T[2], 900); ML.forEach((l, k) => x.fillText(l, W / 2, 745 + k * 60)); let y = 745 + ML.length * 60;
+      // الميدالية والشريط
+      const my = y + 70; x.fillStyle = mix(col, '#000000', .25); x.beginPath(); x.moveTo(W / 2 - 60, my + 40); x.lineTo(W / 2 - 90, my + 150); x.lineTo(W / 2 - 55, my + 130); x.lineTo(W / 2 - 30, my + 165); x.lineTo(W / 2, my + 60); x.closePath(); x.fill(); x.beginPath(); x.moveTo(W / 2 + 60, my + 40); x.lineTo(W / 2 + 90, my + 150); x.lineTo(W / 2 + 55, my + 130); x.lineTo(W / 2 + 30, my + 165); x.lineTo(W / 2, my + 60); x.closePath(); x.fill();
+      const mg = x.createRadialGradient(W / 2 - 20, my - 20, 10, W / 2, my, 90); mg.addColorStop(0, mix(col, '#ffffff', .45)); mg.addColorStop(1, col); x.fillStyle = mg; x.beginPath(); x.arc(W / 2, my, 72, 0, 7); x.fill(); x.strokeStyle = gold; x.lineWidth = 5; x.stroke(); x.fillStyle = '#fffdf8'; star8(W / 2, my, 40); x.fill(); x.fillStyle = dark; x.font = `800 40px ${ff}`; x.fillText(ar(n), W / 2, my + 14);
+      y = my + 205; x.fillStyle = dark; x.font = `800 50px ${ff}`; x.fillText(T[1], W / 2, y); x.fillStyle = '#666'; x.font = `500 28px ${ff}`; x.fillText(`${kind === 's' ? 'مسار المواظبة' : 'مسار نشر الخير'} · المستوى ${ar(lvl)} من ${ar(L0.length)}`, W / 2, y + 48);
       // الدعاء
-      x.fillStyle = 'rgba(184,153,90,.10)'; x.fillRect(150, 1250, W - 300, 210); x.strokeStyle = gold; x.lineWidth = 2; x.strokeRect(150, 1250, W - 300, 210); x.fillStyle = gold; x.font = `600 32px ${ff}`; x.fillText('دعاء لك', W / 2, 1300);
-      x.fillStyle = ink; let fs = 42, L; do { x.font = `600 ${fs}px ${ff}`; L = wrapT(x, T[3], 860); fs -= 2; } while (L.length * fs * 1.6 > 140 && fs > 26); { const lh = fs * 1.6, y0 = 1385 - (L.length - 1) * lh / 2; L.forEach((l, k) => x.fillText(l, W / 2, y0 + k * lh)); }
-      // التاريخ والتوقيع
-      const hij = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()), gre = new Intl.DateTimeFormat('ar-SA-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
-      x.font = `500 30px ${ff}`; x.fillStyle = '#555'; x.textAlign = 'right'; x.fillText('التاريخ', W - 200, 1550); x.fillStyle = ink; x.font = `600 30px ${ff}`; x.fillText(hij, W - 200, 1595); x.font = `400 26px ${ff}`; x.fillStyle = '#666'; x.fillText(gre, W - 200, 1635);
-      x.textAlign = 'left'; x.font = `500 30px ${ff}`; x.fillStyle = '#555'; x.fillText('فريق سِدرة', 200, 1550); x.strokeStyle = '#999'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(200, 1600); x.lineTo(470, 1600); x.stroke(); x.fillStyle = gold; x.font = `600 28px ${ff}`; x.fillText('sidraapp.com', 200, 1640);
-      x.textAlign = 'center'; x.strokeStyle = col; x.lineWidth = 3; x.beginPath(); x.arc(W / 2, 1600, 62, 0, 7); x.stroke(); x.strokeStyle = gold; x.beginPath(); x.arc(W / 2, 1600, 52, 0, 7); x.stroke(); x.fillStyle = col; x.font = `800 26px ${ff}`; x.fillText('سِدرة', W / 2, 1592); x.fillStyle = gold; x.font = `600 20px ${ff}`; x.fillText(kind === 's' ? 'مواظبة' : 'أثر', W / 2, 1622);
+      const dy = y + 90; const fy = H - 215; let dfs = 40, DL; do { x.font = `600 ${dfs}px ${ff}`; DL = wrapT(x, T[3], 880); dfs -= 2; } while (dy + 70 + DL.length * dfs * 1.5 > fy - 40 && dfs > 24); dfs += 2; const dlh = dfs * 1.5, dh = 60 + DL.length * dlh; x.fillStyle = mix(col, '#ffffff', .85); x.beginPath(); x.roundRect ? x.roundRect(140, dy, W - 280, dh, 30) : x.rect(140, dy, W - 280, dh); x.fill(); x.strokeStyle = col; x.lineWidth = 2.5; x.stroke();
+      x.fillStyle = '#fffdf8'; x.fillRect(W / 2 - 110, dy - 22, 220, 44); x.fillStyle = col; x.font = `700 32px ${ff}`; x.fillText('دعاءٌ لك', W / 2, dy + 11); x.fillStyle = deep; x.font = `600 ${dfs}px ${ff}`; DL.forEach((l, k) => x.fillText(l, W / 2, dy + 48 + dfs * .9 + k * dlh));
+      // التاريخ والتوقيع والختم
+      const hij = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+      x.textAlign = 'right'; x.fillStyle = '#777'; x.font = `500 26px ${ff}`; x.fillText('التاريخ', W - 170, fy); x.fillStyle = deep; x.font = `700 30px ${ff}`; x.fillText(hij, W - 170, fy + 44);
+      x.textAlign = 'left'; x.fillStyle = '#777'; x.font = `500 26px ${ff}`; x.fillText('مع خالص الدعاء', 170, fy); x.fillStyle = deep; x.font = `700 32px ${ff}`; x.fillText('أسرة سِدرة', 170, fy + 46);
+      x.textAlign = 'center'; x.strokeStyle = col; x.lineWidth = 4; x.beginPath(); x.arc(W / 2, fy + 20, 66, 0, 7); x.stroke(); x.strokeStyle = gold; x.lineWidth = 2; x.beginPath(); x.arc(W / 2, fy + 20, 54, 0, 7); x.stroke(); x.fillStyle = col; star8(W / 2, fy + 20, 22); x.fill(); x.fillStyle = gold; x.font = `600 22px ${ff}`; x.fillText('sidraapp.com', W / 2, H - 92);
       canvasShare(c, 'shahadat-shukr.png'); };
     const nextT = (L, v) => L.find(T => v < T[0]);
     const render = () => { const el = $('rwhome'); if (!el) return; const s0 = streak(), tk = todayTasks(), nd = tk.filter(x => x[1]).length, ns = nextT(ST_T, s0), nr = nextT(RF_T, REFN), U = RW();
@@ -7321,7 +7328,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
     document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#skins button[data-rw]'); if (!b) return; const map = skLockRw(); if (!RW()[map[b.dataset.skin]]) { e.preventDefault(); e.stopImmediatePropagation(); toast('هذا اللون هدية تنفتح مع وسامه في «مكافآت سِدرة»'); } }, true);
     document.addEventListener('change', e => { const t = e.target; if (t.matches && t.matches('[data-rwpin]')) { store.set('sk-rwpin', t.value); render(); toast('تم'); } if (t.matches && t.matches('[data-rwtg]')) { store.set(t.dataset.rwtg, t.checked ? 1 : 0); applyFx(); } if (t.matches && t.matches('[data-rwacc]')) { store.set('sk-rwacc', t.value); applyFx(); } });
     document.addEventListener('input', e => { const t = e.target; if (t.matches && t.matches('[data-rwacc]')) { document.documentElement.style.setProperty('--gold', t.value); } });
-    const celeb = () => { if (!has('r15') || store.get('sk-rwcel', 1) !== 1) return; const d = document.createElement('div'); d.className = 'rwglow'; d.innerHTML = '<b>يومك انحسب، تقبّل الله منك</b>' + Array.from({ length: 28 }, (_, k) => `<i style="--x:${Math.round(Math.random() * 100)}vw;--d:${(Math.random() * .8).toFixed(2)}s;--s:${4 + Math.round(Math.random() * 6)}px"></i>`).join(''); document.body.appendChild(d); setTimeout(() => d.remove(), 2600); };
+    const celeb = () => { if (!has('r15') || store.get('sk-rwcel', 1) !== 1 || store.get('sk-fxoff', 0) === 1) return; const d = document.createElement('div'); d.className = 'rwglow'; d.innerHTML = '<b>يومك انحسب، تقبّل الله منك</b>' + Array.from({ length: 28 }, (_, k) => `<i style="--x:${Math.round(Math.random() * 100)}vw;--d:${(Math.random() * .8).toFixed(2)}s;--s:${4 + Math.round(Math.random() * 6)}px"></i>`).join(''); document.body.appendChild(d); setTimeout(() => d.remove(), 2600); };
     const tick = () => { if (markDay()) celeb(); check(); render(); applyFx(); };
     setTimeout(() => { tick(); skLockRw(); refFetch(); }, 1500); setInterval(tick, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { tick(); refFetch(); } });
     addEventListener('storage', tick); window.skRwTick = tick; }
@@ -7347,6 +7354,35 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
       if (t.closest('#nwhome [data-nwx]')) { store.set('sk-nwx', NV); render(); return; }
       const g = t.closest('.nwpop [data-nwg], #nwhome [data-nwg]'); if (g) goTo(g.dataset.nwg); });
     render(); setTimeout(popup, 4500); }
+
+  // ---------- تخصيص الصفحة الرئيسية: ترتيب البطاقات وإخفاؤها (بدون حذف أي ميزة) ----------
+  { const FIX = ['.hgrid.r1', 'header[data-page="home"]', '#rmc', '#jmc']; const SEL = { r2: '.hgrid.r2', dua: 'section.dua[data-page="home"]' };
+    const MOV = [['r2', 'أكمل من حيث توقفت وخطتي اليومية'], ['plhome', 'بطاقة سِدرة بلس'], ['jur', 'جرعة اليوم'], ['qsday', 'قصة اليوم'], ['disc', 'اكتشف في سِدرة'], ['hmcase', 'الصدقة الجارية'], ['clipofday', 'مقطع اليوم'], ['dua', 'دعاء اليوم'], ['nwhome', 'الجديد في سِدرة'], ['rwhome', 'مكافآت سِدرة وإنجازاتي'], ['hmmore', 'المزيد من خدمات سِدرة']];
+    const LAY = () => { const L = store.get('sk-hlay', null) || {}; const o = (L.o || []).filter(k => MOV.some(m => m[0] === k)); MOV.forEach(([k]) => { if (!o.includes(k)) o.push(k); }); return { o, h: (L.h || []).filter(k => MOV.some(m => m[0] === k)) }; };
+    const elOf = k => SEL[k] ? document.querySelector(SEL[k]) : /^[.#a-z]/.test(k) && /[.#\[]/.test(k) ? document.querySelector(k) : $(k);
+    let busy = false;
+    const apply = () => { const r1 = document.querySelector('.hgrid.r1'); if (!r1) return; const par = r1.parentElement; const L = LAY(); const seq = FIX.map(elOf).concat(L.o.map(elOf)).filter(e => e && e.parentElement === par);
+      MOV.forEach(([k]) => { const e = elOf(k); if (e) e.classList.toggle('hlhide', L.h.includes(k)); });
+      const cur = [...par.children].filter(e => seq.includes(e)); if (cur.length === seq.length && cur.every((e, i) => e === seq[i])) return; busy = true; for (let i = 1; i < seq.length; i++) if (seq[i - 1].nextElementSibling !== seq[i]) seq[i - 1].after(seq[i]); setTimeout(() => { busy = false; }, 0); };
+    let tm = 0; const sched = () => { if (busy) return; clearTimeout(tm); tm = setTimeout(apply, 250); };
+    const start = () => { const r1 = document.querySelector('.hgrid.r1'); if (!r1) return setTimeout(start, 500); new MutationObserver(sched).observe(r1.parentElement, { childList: true }); apply(); [1500, 4000, 8000].forEach(t => setTimeout(apply, t)); };
+    start();
+    // زر التخصيص في آخر الرئيسية
+    const btn = document.createElement('section'); btn.className = 'band hlcust'; btn.id = 'hlcust'; btn.dataset.page = 'home'; btn.innerHTML = '<button type="button" class="dl ghost" data-hlopen><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> خصّص الصفحة الرئيسية</button>';
+    const placeBtn = () => { const r1 = document.querySelector('.hgrid.r1'); if (!r1) return setTimeout(placeBtn, 500); r1.parentElement.appendChild(btn); }; placeBtn();
+    const sheet = () => { const L = LAY(); let w = document.querySelector('.hlpop'); if (!w) { w = document.createElement('div'); w.className = 'rwpop hlpop'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); document.body.appendChild(w); }
+      const nm = k => (MOV.find(m => m[0] === k) || [, k])[1];
+      w.innerHTML = `<div class="rwpi hlpi"><h3>خصّص الصفحة الرئيسية</h3><p class="snote">رتّب البطاقات بالأسهم، وأخفِ اللي ما تحتاجه. الصلاة والترحيب ثابتة فوق. ما ينحذف شي، وتقدر ترجعه متى ما بغيت.</p><ol class="hll">${L.o.map((k, i) => `<li class="${L.h.includes(k) ? 'off' : ''}"><label class="hlv"><input type="checkbox" data-hlv="${k}"${L.h.includes(k) ? '' : ' checked'}><span>${nm(k)}</span></label><span class="hlbt"><button type="button" data-hlup="${k}" aria-label="لفوق"${i ? '' : ' disabled'}>▲</button><button type="button" data-hldn="${k}" aria-label="لتحت"${i < L.o.length - 1 ? '' : ' disabled'}>▼</button></span></li>`).join('')}</ol>
+        <h4>الخصوصية والمؤثرات</h4><label class="plinl"><span>أوقف المؤثرات الاحتفالية والاهتزاز</span><input type="checkbox" data-fxoff${store.get('sk-fxoff', 0) === 1 ? ' checked' : ''}></label><label class="plinl"><span>أخفِ إنجازاتي وإحصائياتي من الرئيسية</span><input type="checkbox" data-hlv-priv${L.h.includes('rwhome') ? ' checked' : ''}></label>
+        <div class="row"><button type="button" class="dl ghost" data-hlreset>الترتيب الافتراضي</button><button type="button" class="dl" data-rwx>تم</button></div></div>`; };
+    const save = L => { store.set('sk-hlay', L); apply(); sheet(); };
+    document.addEventListener('click', e => { const t = e.target; if (!t.closest) return; if (t.closest('[data-hlopen]')) { sheet(); return; }
+      const up = t.closest('[data-hlup]'), dn = t.closest('[data-hldn]'); if (up || dn) { const L = LAY(), k = (up || dn).dataset[up ? 'hlup' : 'hldn'], i = L.o.indexOf(k), j = up ? i - 1 : i + 1; if (j < 0 || j >= L.o.length) return; [L.o[i], L.o[j]] = [L.o[j], L.o[i]]; save(L); return; }
+      if (t.closest('[data-hlreset]')) { store.set('sk-hlay', null); localStorage.removeItem('sk-hlay'); apply(); sheet(); return; } });
+    document.addEventListener('change', e => { const t = e.target; if (!t.matches) return; if (t.matches('[data-hlv]')) { const L = LAY(), k = t.dataset.hlv; L.h = L.h.filter(x => x !== k); if (!t.checked) L.h.push(k); save(L); }
+      if (t.matches('[data-hlv-priv]')) { const L = LAY(); L.h = L.h.filter(x => x !== 'rwhome'); if (t.checked) L.h.push('rwhome'); save(L); }
+      if (t.matches('[data-fxoff]')) { store.set('sk-fxoff', t.checked ? 1 : 0); document.documentElement.classList.toggle('fxoff', t.checked); } });
+    document.documentElement.classList.toggle('fxoff', store.get('sk-fxoff', 0) === 1); }
   // ---------- إصلاح ذاتي: أي شي يعلق في الموقع يتصلح من نفسه ----------
   { const T0 = Date.now(); let errN = 0; const stuck = new Map();
     // ١) لو صار خطأ قاتل أول التشغيل والصفحة فاضية، نعيد التحميل مرة وحدة (ونحدّث الملفات المحفوظة)
@@ -8551,7 +8587,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797792223'; let pend = false;
+  const BUILD = '1797793071'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
