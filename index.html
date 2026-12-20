@@ -3697,9 +3697,6 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
 
 
   <section class="band skblocks" id="skbbot" data-page="home" hidden></section>
-  <section class="dua" data-page="home">
-    <p>اللهم اجعل هذا العمل خالصاً لوجهك الكريم، واجعله صدقةً جاريةً لكل من ساهم في نشره</p>
-  </section>
 
   <section class="jad" id="jad" data-page="sadaqa">
     <div class="jcard">
@@ -7735,7 +7732,7 @@ html.still .plftt{animation:none;flex-wrap:wrap;width:auto}@media (prefers-reduc
     render(); setTimeout(popup, 4500); }
 
   // ---------- تخصيص الصفحة الرئيسية: ترتيب البطاقات وإخفاؤها (بدون حذف أي ميزة) ----------
-  { const FIX = ['.hgrid.r1', 'header[data-page="home"]', '#rmc', '#jmc']; const SEL = { r2: '.hgrid.r2', dua: 'section.dua[data-page="home"]' };
+  { const FIX = ['.hgrid.r1', 'header[data-page="home"]', '#rmc', '#jmc']; const SEL = { r2: '.hgrid.r2' };
     const MOV = [['r2', 'أكمل من حيث توقفت وخطتي اليومية'], ['plhome', 'بطاقة سِدرة بلس'], ['jur', 'جرعة اليوم'], ['qsday', 'قصة اليوم'], ['disc', 'اكتشف في سِدرة'], ['hmcase', 'الصدقة الجارية'], ['clipofday', 'مقطع اليوم'], ['dua', 'دعاء اليوم'], ['nwhome', 'الجديد في سِدرة'], ['rwhome', 'مكافآت سِدرة وإنجازاتي'], ['hmmore', 'المزيد من خدمات سِدرة']];
     const LAY = () => { const L = store.get('sk-hlay', null) || {}; const o = (L.o || []).filter(k => MOV.some(m => m[0] === k)); MOV.forEach(([k]) => { if (!o.includes(k)) o.push(k); }); return { o, h: (L.h || []).filter(k => MOV.some(m => m[0] === k)) }; };
     const elOf = k => SEL[k] ? document.querySelector(SEL[k]) : /^[.#a-z]/.test(k) && /[.#\[]/.test(k) ? document.querySelector(k) : $(k);
@@ -8985,7 +8982,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797799469'; let pend = false;
+  const BUILD = '1797799752'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
