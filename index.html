@@ -5463,7 +5463,7 @@ html.kidmode{color-scheme:light;--bg:#fff6e6;--bg2:#ffe9c7;--card:#ffffff;--ink:
   let SU = Object.assign({}, SDEF, store.get('sk-stu', {}));
   const suSave = () => store.set('sk-stu', SU);
   window.skStu = { get: () => JSON.parse(JSON.stringify(SU)), set: o => { Object.assign(SU, o); suSave(); try { stuUI(); } catch {} } };
-  let DKL = null; const dkLoad = () => DKL ? Promise.resolve(DKL) : fetch('lib.json').then(r => r.json()).then(L => { DKL = []; (L || []).filter(c => ['sabah', 'nawm', 'istiqaz', 'salah', 'salawat', 'istg', 'karb', 'jamia'].includes(c.id)).forEach(c => (c.items || []).forEach(it => { if (it && it.t && it.t.length < 420) DKL.push({ t: it.t, src: it.src || c.name, q: it.q }); })); return DKL; }).catch(() => (DKL = []));
+  let DKL = null; const dkLoad = () => DKL ? Promise.resolve(DKL) : fetch('lib.json').then(r => r.json()).then(L => { DKL = []; (L || []).filter(c => ['sabah', 'yawmi', 'nawm', 'istiqaz', 'salah', 'salawat', 'istg', 'karb', 'jamia'].includes(c.id)).forEach(c => (c.items || []).forEach(it => { if (it && it.t && it.t.length < 420) DKL.push({ t: it.t, src: it.src || c.name, q: it.q }); })); return DKL; }).catch(() => (DKL = []));
   const suContent = () => {
     if (SU.t === 'ayah') { if (!Q) return null; if (SU.s < 0) { const [s, a] = D && D.ayat ? D.ayat[dayNo() % D.ayat.length] : [2, 255]; SU.s = s - 1; SU.a1 = SU.a2 = a; }
       const v = Q[SU.s][2], a1 = Math.max(1, Math.min(v.length, SU.a1)), a2 = Math.max(a1, Math.min(v.length, a1 + 9, SU.a2));
@@ -9093,7 +9093,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797885649'; let pend = false;
+  const BUILD = '1797885803'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -11746,7 +11746,7 @@ self.onmessage = async e => { const m = e.data;
       MDK.forEach(([t, s]) => P.dhikr.push({ k: 'ذكر', t, s, c: 1 }));
       ad('riyadh_adhkar').concat(ad('istighfar')).forEach(x => x && x.t && P.dhikr.push({ k: 'ذكر وفضله', t: x.t, s: x.src || '' }));
       lb('salah').forEach(x => x && x.t && P.dhikr.push({ k: 'من أذكار ما بعد الصلاة', t: x.t, s: x.src || '', n: x.n || 0 }));
-      ['nafs', 'ahl', 'muslimin', 'tawfiq', 'huzn', 'karb', 'jawami', 'rizq', 'riyadh_dua', 'walidayn'].forEach(id => ad(id).forEach(x => x && x.t && P.dua.push({ k: 'دعاء · ' + ((A || []).find(c => c.id === id) || {}).name, t: x.t, s: x.src || '' })));
+      ['nafs', 'ahl', 'muslimin', 'tawfiq', 'huzn', 'karb', 'jawami', 'salatdua', 'rizq', 'riyadh_dua', 'walidayn'].forEach(id => ad(id).forEach(x => x && x.t && P.dua.push({ k: 'دعاء · ' + ((A || []).find(c => c.id === id) || {}).name, t: x.t, s: x.src || '' })));
       lb('muslimin').forEach(x => x && x.t && P.dua.push({ k: 'دعاء جامع', t: x.t, s: x.src || '' }));
       ((D && D.daily) || []).concat(lb('quranic')).forEach(x => x && x.t && P.dua.push({ k: 'دعاء من القرآن', t: x.t, s: x.src || '', q: x.q || /﴿/.test(x.t) ? 1 : 0 }));
       lb('ahadith').concat((D && D.hadith) || []).forEach(x => x && x.t && P.hadith.push({ k: 'حديث نبوي', t: x.t, s: x.src || '' }));
