@@ -6,6 +6,7 @@ CH = [  # (channel_id, اسم القناة, قاعدة: all = كل المقاط�
     ('UC5vfWTTPnKdFp-8s0KbqJhw', 'One 4 Kids - زكي', 'all'),
 ]
 BAD = re.compile(r'(موسيق|music|إيقاع|ايقاع|beat|remix|ريمكس|dj\b|عزف|piano|guitar|رقص|dance|كريسماس|christmas|xmas|الميلاد المجيد|عيد الميلاد|halloween|هالوين|valentine|فالنتاين|santa|بابا نويل)', re.I)
+SONG = re.compile(r'(song|songs|أنشود|انشود|نشيد|اغني|أغني|funny|chase|scenes|movie|trailer|shorts)', re.I)
 OKNEG = re.compile(r'(بدون\s*(موسيق|إيقاع|ايقاع)|no\s*music|music[\s-]*free|vocals?\s*only)', re.I)
 TOP = [('quran', r'(سورة|سوره|القرآن|القران|قرآن|جزء عم|quran|qur\'an|surah|surat)'),
        ('prophets', r'(نبي|النبي|الأنبياء|الانبياء|رسول الله|صحاب|قصة|قصص|prophet|story|stories|sahab)'),
@@ -41,6 +42,7 @@ for cid, cname, rule in CH:
             vid = e.find('yt:videoId', ns).text; t = (e.find('a:title', ns).text or '').strip(); pub = e.find('a:published', ns).text
             if vid in block or vid in have: continue
             if BAD.search(t) and not OKNEG.search(t): continue
+            if SONG.search(t): continue
             tp = topic(t)
             if rule == 'kw' and tp == 'learn': continue
             if rule == 'quran' and tp != 'quran': continue
@@ -49,7 +51,7 @@ for cid, cname, rule in CH:
         st[cname] = f'ok +{n}'
     except Exception as ex:
         st[cname] = 'fail: ' + str(ex)[:80]
-items = sorted((x for x in have.values() if x['id'] not in block), key=lambda x: x['p'], reverse=True)[:600]
+items = sorted((x for x in have.values() if x['id'] not in block and not SONG.search(x['t'])), key=lambda x: x['p'], reverse=True)[:600]
 out = {'u': time.strftime('%Y-%m-%d'), 'st': st, 'items': items}
 if json.dumps(out.get('items')) != json.dumps(old.get('items')) or old.get('st') != st:
     json.dump(out, open('kids-clips.json', 'w'), ensure_ascii=False, separators=(',', ':'))
