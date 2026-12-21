@@ -2,11 +2,10 @@
 import json, re, time, urllib.request, xml.etree.ElementTree as ET
 CH = [  # (channel_id, اسم القناة, قاعدة: all = كل المقاطع، kw = فقط اللي عنوانها إسلامي)
     ('UCGAWwx_VrdiBawxxaQMBPug', 'أناشيد الروضة', 'all'),
-    ('UC9ya8rlHpqsS3yIAqs55PeA', 'قناة القوافي - بدون موسيقى', 'kw'),
     ('UClzEuix0DYhYTAgb1_kONpQ', 'قناة داوود للأطفال', 'quran'),
     ('UC5vfWTTPnKdFp-8s0KbqJhw', 'One 4 Kids - زكي', 'all'),
 ]
-BAD = re.compile(r'(موسيق|music|إيقاع|ايقاع|beat|remix|ريمكس|dj\b|عزف|piano|guitar)', re.I)
+BAD = re.compile(r'(موسيق|music|إيقاع|ايقاع|beat|remix|ريمكس|dj\b|عزف|piano|guitar|رقص|dance|كريسماس|christmas|xmas|الميلاد المجيد|عيد الميلاد|halloween|هالوين|valentine|فالنتاين|santa|بابا نويل)', re.I)
 OKNEG = re.compile(r'(بدون\s*(موسيق|إيقاع|ايقاع)|no\s*music|music[\s-]*free|vocals?\s*only)', re.I)
 TOP = [('quran', r'(سورة|سوره|القرآن|القران|قرآن|جزء عم|quran|qur\'an|surah|surat)'),
        ('prophets', r'(نبي|النبي|الأنبياء|الانبياء|رسول الله|صحاب|قصة|قصص|prophet|story|stories|sahab)'),
