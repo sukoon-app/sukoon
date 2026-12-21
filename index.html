@@ -2460,6 +2460,7 @@ html.skedit [data-ek]{outline:2px dashed #c9a14a;outline-offset:4px;border-radiu
 .atctl{display:flex;align-items:center;gap:10px;margin:10px 0}.atctl input{flex:1;accent-color:var(--gold)}.atctl b{min-width:120px;text-align:center;font-size:14px}.atz{margin:6px 0}.atinfo{margin-top:10px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--gold) 8%,transparent)}.atinfo h4{margin:0 0 6px}.athjl{margin:0;padding-inline-start:20px;display:grid;gap:6px}.athjl small{display:block;color:var(--mute)}
 .atdyn{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-bottom:16px}.atdc{padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--card)}.atdc>small{display:block;color:var(--gold);margin:2px 0 6px}.atdc p{margin:0 0 8px;font-size:14px;color:var(--mute)}.atdc .chips button small{opacity:.75}.aty small{display:block;font-weight:500;color:var(--mute);font-size:12px}.atsrc{margin:14px 0}.atsrc ul{margin:6px 0;padding-inline-start:20px;color:var(--mute);font-size:14px}
 .atz button,.atdc .chips button,.atinfo .chips button{font:inherit;font-size:14px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;margin:3px}.atz button[aria-pressed=true]{background:var(--gold);color:#1b1405;border-color:transparent}.atz,.atdc .chips,.atinfo .chips{display:flex;flex-wrap:wrap;gap:2px}
+body:has(.qpick,.pdfv,#kvmod:not([hidden]),.kidpop) .kidtop,body:has(.qpick,.pdfv,#kvmod:not([hidden])) .kidbar{display:none!important}html.kidmode .anr .in,html.kidmode .anr .anrh{background:var(--kcard)}
 /* دليل: أدوات جديدة */
 .atools .arate{opacity:.85}.atools .arate[aria-pressed="true"]{background:linear-gradient(135deg,#f6e3a1,#c9a14a);color:#2a1d05;border-color:transparent}
 .msg .aisrc{display:block;margin-top:10px;padding:8px 11px;border-radius:12px;border:1px solid rgba(212,173,85,.45);background:rgba(212,173,85,.08);color:var(--gold);font-size:12.5px;line-height:1.8;white-space:pre-line}.msg .aisrc::before{content:'المصدر الموثّق';display:block;font-weight:700;font-size:11.5px;color:var(--ink);opacity:.8;margin-bottom:2px}
@@ -9223,7 +9224,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797889001'; let pend = false;
+  const BUILD = '1797889196'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
