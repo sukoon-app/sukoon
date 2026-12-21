@@ -3,10 +3,12 @@ import json, re, time, urllib.request, xml.etree.ElementTree as ET
 CH = [  # (channel_id, اسم القناة, قاعدة: all = كل المقاطع، kw = فقط اللي عنوانها إسلامي)
     ('UCGAWwx_VrdiBawxxaQMBPug', 'أناشيد الروضة', 'all'),
     ('UClzEuix0DYhYTAgb1_kONpQ', 'قناة داوود للأطفال', 'quran'),
-    ('UC5vfWTTPnKdFp-8s0KbqJhw', 'One 4 Kids - زكي', 'all'),
 ]
 BAD = re.compile(r'(موسيق|music|إيقاع|ايقاع|beat|remix|ريمكس|dj\b|عزف|piano|guitar|رقص|dance|كريسماس|christmas|xmas|الميلاد المجيد|عيد الميلاد|halloween|هالوين|valentine|فالنتاين|santa|بابا نويل)', re.I)
-SONG = re.compile(r'(song|songs|أنشود|انشود|نشيد|اغني|أغني|funny|chase|scenes|movie|trailer|shorts)', re.I)
+SONG = re.compile(r'(song|songs|اغني|أغني|اغاني|أغاني|funny|chase|scenes|movie|trailer|shorts|انجليز|إنجليز|english|colou?rs|الألوان|الالوان|لعبة|العاب|ألعاب الذكاء|بازل|puzzle)', re.I)
+ARW = re.compile(r'[\u0600-\u06FF]'); LAW = re.compile(r'[A-Za-z]')
+REL = re.compile(r'(أنشود|انشود|نشيد|إسلام|اسلام|الله|النبي|قرآن|القران|سور|دعاء|ذكر|صلا|وضوء|أخلاق|اخلاق|آداب|اداب)')
+def ok(t, tp): return (len(ARW.findall(t)) >= 12 or len(ARW.findall(t)) > len(LAW.findall(t))) and (tp != 'learn' or bool(REL.search(t))) and not SONG.search(t)
 OKNEG = re.compile(r'(بدون\s*(موسيق|إيقاع|ايقاع)|no\s*music|music[\s-]*free|vocals?\s*only)', re.I)
 TOP = [('quran', r'(سورة|سوره|القرآن|القران|قرآن|جزء عم|quran|qur\'an|surah|surat)'),
        ('prophets', r'(نبي|النبي|الأنبياء|الانبياء|رسول الله|صحاب|قصة|قصص|prophet|story|stories|sahab)'),
@@ -42,7 +44,7 @@ for cid, cname, rule in CH:
             vid = e.find('yt:videoId', ns).text; t = (e.find('a:title', ns).text or '').strip(); pub = e.find('a:published', ns).text
             if vid in block or vid in have: continue
             if BAD.search(t) and not OKNEG.search(t): continue
-            if SONG.search(t): continue
+            if not ok(t, topic(t)): continue
             tp = topic(t)
             if rule == 'kw' and tp == 'learn': continue
             if rule == 'quran' and tp != 'quran': continue
@@ -51,7 +53,7 @@ for cid, cname, rule in CH:
         st[cname] = f'ok +{n}'
     except Exception as ex:
         st[cname] = 'fail: ' + str(ex)[:80]
-items = sorted((x for x in have.values() if x['id'] not in block and not SONG.search(x['t'])), key=lambda x: x['p'], reverse=True)[:600]
+items = sorted((x for x in have.values() if x['id'] not in block and ok(x['t'], x['tp'])), key=lambda x: x['p'], reverse=True)[:600]
 out = {'u': time.strftime('%Y-%m-%d'), 'st': st, 'items': items}
 if json.dumps(out.get('items')) != json.dumps(old.get('items')) or old.get('st') != st:
     json.dump(out, open('kids-clips.json', 'w'), ensure_ascii=False, separators=(',', ':'))
