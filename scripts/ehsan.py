@@ -57,6 +57,77 @@ for no, url in CASES.items():
         print(no, "FAILED:", e)
         if no in old.get("cases", {}):
             out["cases"][no] = old["cases"][no]
+# ---- حالات تلقائية: نختار ٣ حالات مفتوحة من إحسان، نحدّث أرقامها كل ساعة، وإذا اكتملت نجيب بدالها ----
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36", "Accept-Language": "ar"}
+def fetch(u):
+    return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read().decode("utf-8", "ignore")
+def meta(h, prop):
+    for pat in (r'<meta[^>]+(?:property|name)=["\']%s["\'][^>]+content=["\']([^"\']*)["\']' % prop, r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:property|name)=["\']%s["\']' % prop):
+        m = re.search(pat, h, re.I)
+        if m: return html.unescape(m.group(1)).strip()
+    return ""
+def project(pid):
+    url = "https://ehsan.sa/projects/0/%s" % pid
+    h = fetch(url)
+    got = re.search(r"تم جمع\s*</span>\s*<label[^>]*>\s*([\d][\d,]*)", h)
+    left = re.search(r"المبلغ المتبقي\s*</span>\s*<label[^>]*>\s*([\d][\d,]*)", h)
+    if not (got and left): raise ValueError("numbers not found")
+    title = re.sub(r"\s*[-|]\s*منصة إحسان.*$", "", meta(h, "og:title") or meta(h, "title")).strip()
+    if not title:
+        m = re.search(r"<title>([^<]+)</title>", h); title = re.sub(r"\s*[-|]\s*منصة إحسان.*$", "", html.unescape(m.group(1))).strip() if m else ""
+    desc = meta(h, "og:description") or meta(h, "description")
+    img = meta(h, "og:image")
+    cno = re.search(r"\b(P\d{4,7})\b", h)
+    return {"pid": str(pid), "no": cno.group(1) if cno else "E" + str(pid), "url": url, "title": title[:90], "desc": re.sub(r"\s+", " ", desc)[:260],
+            "img": img if img.startswith("https://") else "", "got": num(got.group(1)), "left": num(left.group(1))}
+import html
+now = out["updated"]; today = now[:10]
+auto = old.get("auto", []) or []; gone = list(old.get("gone", []) or [])
+keep = []
+for a in auto:
+    try:
+        x = project(a["pid"])
+        a.update({k: x[k] for k in ("got", "left") }); a["asof"] = now
+        for k in ("title", "desc", "img", "no"):
+            if x.get(k): a[k] = x[k]
+    except urllib.error.HTTPError as e:
+        if e.code in (404, 410): a["left"] = 0; a["ended"] = True
+    except Exception as e:
+        print("auto", a.get("pid"), "FAILED:", e)
+    h = a.setdefault("hist", [])
+    if not h or h[-1][0] != today: h.append([today, a.get("got", 0)])
+    else: h[-1][1] = a.get("got", 0)
+    a["hist"] = h[-30:]
+    if a.get("left", 1) <= 0 or a.get("ended"):
+        gone.append(a["pid"]); print("auto done:", a["pid"], a.get("title"))
+        out["cases"][a["no"]] = {"got": a.get("got", 0), "left": 0, "asof": now, "done": True}
+    else:
+        keep.append(a)
+if len(keep) < 3:
+    seen = set(a["pid"] for a in keep) | set(gone)
+    ids = []
+    for pg in range(0, 4):
+        try:
+            for pid in re.findall(r"/projects/0/(\d{4,7})", fetch("https://ehsan.sa/projects?p=%d" % pg)):
+                if pid not in ids: ids.append(pid)
+        except Exception as e:
+            print("list p", pg, e)
+    for pid in ids:
+        if len(keep) >= 3: break
+        if pid in seen: continue
+        seen.add(pid)
+        try:
+            x = project(pid)
+        except Exception as e:
+            print("cand", pid, e); continue
+        tot = x["got"] + x["left"]
+        if not x["title"] or x["left"] <= 0 or tot < 20000 or x["got"] / tot > 0.85: continue
+        x.update({"asof": now, "added": today, "hist": [[today, x["got"]]]})
+        keep.append(x); print("auto new:", pid, x["title"], x["got"], x["left"])
+for a in keep:
+    out["cases"][a["no"]] = {"got": a["got"], "left": a["left"], "asof": a.get("asof", now)}
+out["auto"] = keep
+out["gone"] = gone[-200:]
 if not out["cases"]:
     raise SystemExit(1)
 json.dump(out, open("ehsan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
