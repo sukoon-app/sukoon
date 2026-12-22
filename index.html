@@ -4344,6 +4344,14 @@ html.kidmode.kidmode.kidmode{color-scheme:light;--ka:#ff8a3d;--ka2:#ffb347;--kad
     if (root.nodeType !== 1 || root.closest(SKIP)) return;
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: x => (x.parentElement && x.parentElement.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
     let x; while ((x = w.nextNode())) trNode(x);
+    trAttr(root);
+  };
+  const TA = ['placeholder', 'aria-label', 'title'];
+  const trAttr = root => {
+    const els = root.querySelectorAll ? [root, ...root.querySelectorAll('[placeholder],[aria-label],[title]')] : [];
+    for (const e of els) { if (!e.getAttribute || e.closest(SKIP)) continue;
+      for (const a of TA) { if (!e.hasAttribute(a)) continue; const ok = 'data-o-' + a; let o = e.getAttribute(ok); if (o === null) { o = e.getAttribute(a); if (!o) continue; }
+        const v = isAr() ? o : ((I18 && I18.ui[LANG] && I18.ui[LANG][o.trim()]) || o); if (v !== o || e.hasAttribute(ok)) { e.setAttribute(ok, o); if (e.getAttribute(a) !== v) e.setAttribute(a, v); } } }
   };
   const MO = new MutationObserver(recs => {
     MO.disconnect();
@@ -9299,7 +9307,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797948554'; let pend = false;
+  const BUILD = '1797949263'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
