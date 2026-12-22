@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.skHon=function(n){n=String(n||'').trim();if(/محمد/.test(n))return /(ﷺ|صلى الله عليه)/.test(n)?n.replace(/صلى الله عليه وسلم/,'ﷺ'):n+' ﷺ';return /عليه(ا)? السلام/.test(n)?n:n+' عليه السلام'};try{window.__skC=new URLSearchParams(location.search).get('c')}catch(e){}try{var q0=new URLSearchParams(location.search);window.__skDh=q0.get('dh');window.__skMsg=q0.get('msg');window.__skAdh=q0.get('adh');window.__skN=q0.get('n');if(window.__skDh||window.__skMsg||window.__skAdh||window.__skN){q0.delete('dh');q0.delete('msg');q0.delete('adh');q0.delete('n');var qs=q0.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash)}}catch(e){}try{if(/(^|[#&])(access_token|error_description)=/.test(location.hash)){window.__skOA=new URLSearchParams(location.hash.slice(1));history.replaceState(null,'',location.pathname+'#/home')}}catch(e){}</script>
+<script>(function(){var f=window.fetch.bind(window);window.fetch=function(u,o){var m=((o&&o.method)||(u&&u.method)||'GET').toUpperCase();if(m!=='GET')return f(u,o);var n=0,go=function(){return f(u,o).then(function(r){if((r.status===502||r.status===503||r.status===504)&&n<2){n++;return wait()}return r},function(e){if(n<2&&!(e&&e.name==='AbortError')){n++;return wait()}throw e})},wait=function(){return new Promise(function(res){setTimeout(res,900*n*n)}).then(go)};return go()}})();window.skHon=function(n){n=String(n||'').trim();if(/محمد/.test(n))return /(ﷺ|صلى الله عليه)/.test(n)?n.replace(/صلى الله عليه وسلم/,'ﷺ'):n+' ﷺ';return /عليه(ا)? السلام/.test(n)?n:n+' عليه السلام'};try{window.__skC=new URLSearchParams(location.search).get('c')}catch(e){}try{var q0=new URLSearchParams(location.search);window.__skDh=q0.get('dh');window.__skMsg=q0.get('msg');window.__skAdh=q0.get('adh');window.__skN=q0.get('n');if(window.__skDh||window.__skMsg||window.__skAdh||window.__skN){q0.delete('dh');q0.delete('msg');q0.delete('adh');q0.delete('n');var qs=q0.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash)}}catch(e){}try{if(/(^|[#&])(access_token|error_description)=/.test(location.hash)){window.__skOA=new URLSearchParams(location.hash.slice(1));history.replaceState(null,'',location.pathname+'#/home')}}catch(e){}</script>
 <script>(()=>{const of=window.fetch.bind(window),M=new Map();window.fetch=(u,o)=>{try{if(typeof u==='string'&&(!o||((!o.method||o.method==='GET')&&!o.cache&&!o.signal))&&/^[a-z0-9_\/-]+\.json$/i.test(u)){let p=M.get(u);if(!p){p=of(u,o);M.set(u,p);p.then(r=>{if(!r.ok)M.delete(u)},()=>M.delete(u))}return p.then(r=>r.clone())}}catch(e){}return of(u,o)}})();</script>
 <script>try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}</script>
 <meta charset="utf-8">
@@ -1175,6 +1175,7 @@ body[data-pg="plus"] [data-page]:not([data-page="plus"]){display:none!important}
 .rtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0;padding:5px;border-radius:16px;border:1px solid var(--line);background:var(--card);position:sticky;top:calc(env(safe-area-inset-top) + 64px);z-index:5}.rtabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;border-radius:12px;background:none;color:var(--mute);font:inherit;font-weight:700;font-size:15px;cursor:pointer}.rtabs button[aria-selected=true]{background:var(--gold,#c9a55c);color:#10261e}
 .pushmini{display:grid;gap:8px;padding:14px 16px}.pushmini b{font-size:16px}.pushmini p{margin:2px 0 0;font-size:13.5px;color:var(--mute)}.pushmini .row{margin:0}
 .rsub{color:var(--mute);font-size:14px;margin:0 0 6px}
+.pgsh{display:inline-block;margin:0 0 10px;font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
 input[type=time]{direction:ltr}#remind input[type=time].tpsrc{display:none!important}.tpk{display:inline-flex;gap:4px;justify-self:end;align-items:center}.tpk select{font:inherit;font-size:14px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);padding:0 6px;cursor:pointer}@media(max-width:520px){#remind .rrow>.tpk{grid-column:2/-1}}
 .kids h2.khd small .plg{vertical-align:middle}
 .rdtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0;padding:5px;border-radius:16px;border:1px solid var(--line);background:var(--card)}.rdtabs button{font:inherit;font-size:14px;min-height:42px;border:0;border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}.rdtabs button[aria-selected=true]{background:var(--gold);color:var(--bg);font-weight:700}
@@ -3674,6 +3675,7 @@ html.kidmode.kidmode.kidmode{color-scheme:light;--ka:#ff8a3d;--ka2:#ffb347;--kad
     </ul>
     <h3 class="srch">خدمات خارجية</h3>
     <ul class="srclist">
+      <li>إذا كنت مسجّلاً ونسخت رابط الموقع أو شاركته، يقدر مشرف الموقع يشوف اسمك وبريدك عشان يشكرك.</li>
       <li>تلاوات القرآن من cdn.islamic.network وmp3quran.net، والطقس من open-meteo.com، وبث الحرمين من يوتيوب. هذي الخدمات تستقبل طلب التشغيل من جهازك مثل أي موقع.</li>
     </ul>
     <h3 class="srch">حذف بياناتك</h3>
@@ -4565,7 +4567,7 @@ html.kidmode.kidmode.kidmode{color-scheme:light;--ka:#ff8a3d;--ka2:#ffb347;--kad
   fetch('duas.json').then(r => r.json()).then(d => { D = d; dIdx = dayNo() % D.daily.length; showD(); showW(); if (D.hadith) { hIdx = dayNo() % D.hadith.length; showH(); } renderJad(); if (D.ayat) { ayIdx = dayNo() % D.ayat.length; showAy(); } }).catch(() => { $('dtext').textContent = 'ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار'; });
   $('dnext').addEventListener('click', () => { if (!D) return; dIdx++; showD(); });
   $('dcopy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(`${$('dtext').textContent}\n(${$('dsrc').textContent})\n\nمن موقع سدرة: ${SITE}`); $('dstatus').textContent = 'تم نسخ الدعاء'; }
+    try { await navigator.clipboard.writeText(`${$('dtext').textContent}\n(${$('dsrc').textContent})\n\nمن موقع سدرة: ${window.skHere()}`); $('dstatus').textContent = 'تم نسخ الدعاء'; }
     catch { $('dstatus').textContent = 'ما قدرت أنسخ، جرّب من متصفح ثاني'; }
   });
   $('ddl').addEventListener('click', async () => {
@@ -4602,7 +4604,7 @@ html.kidmode.kidmode.kidmode{color-scheme:light;--ka:#ff8a3d;--ka2:#ffb347;--kad
   $('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; acat = +b.dataset.c; renderAd(); });
   $('alist').addEventListener('click', async e => {
     const b = e.target.closest('button[data-i]'); if (!b) return; const d = AD[acat].items[+b.dataset.i];
-    try { await navigator.clipboard.writeText(`${d.t}\n(${d.src})\n\nمن موقع سدرة: ${SITE}`); b.textContent = 'تم النسخ'; } catch { b.textContent = 'ما نسخ'; }
+    try { await navigator.clipboard.writeText(`${d.t}\n(${d.src})\n\nمن موقع سدرة: ${window.skHere()}`); b.textContent = 'تم النسخ'; } catch { b.textContent = 'ما نسخ'; }
     setTimeout(() => { b.textContent = 'نسخ'; }, 1800);
   });
 
@@ -4627,7 +4629,7 @@ html.kidmode.kidmode.kidmode{color-scheme:light;--ka:#ff8a3d;--ka2:#ffb347;--kad
   };
   $('hnext').addEventListener('click', () => { if (!D) return; hIdx++; showH(); });
   $('hcopy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(`قال رسول الله صلى الله عليه وسلم: ${$('htext').textContent}\n(${$('hsrc').textContent})\n\nمن موقع سدرة: ${SITE}`); $('hstatus').textContent = 'تم نسخ الحديث'; }
+    try { await navigator.clipboard.writeText(`قال رسول الله صلى الله عليه وسلم: ${$('htext').textContent}\n(${$('hsrc').textContent})\n\nمن موقع سدرة: ${window.skHere()}`); $('hstatus').textContent = 'تم نسخ الحديث'; }
     catch { $('hstatus').textContent = 'ما قدرت أنسخ، جرّب من متصفح ثاني'; }
   });
   $('hdl').addEventListener('click', async () => {
@@ -5028,7 +5030,7 @@ html.kidmode.kidmode.kidmode{color-scheme:light;--ka:#ff8a3d;--ka2:#ffb347;--kad
   $('mbody').addEventListener('click', async e => {
     const c = e.target.closest('[data-m]'); if (c) { mcur = +c.dataset.m; renderMore(); return; }
     const cp = e.target.closest('[data-cp]');
-    if (cp) { const d = MORE[mcur].i[+cp.dataset.cp]; try { await navigator.clipboard.writeText(`${d.t}\n(${d.s})\n\nمن موقع سدرة: ${SITE}`); cp.textContent = 'تم'; } catch { cp.textContent = 'ما نسخ'; } setTimeout(() => { cp.textContent = 'نسخ'; }, 1600); return; }
+    if (cp) { const d = MORE[mcur].i[+cp.dataset.cp]; try { await navigator.clipboard.writeText(`${d.t}\n(${d.s})\n\nمن موقع سدرة: ${window.skHere()}`); cp.textContent = 'تم'; } catch { cp.textContent = 'ما نسخ'; } setTimeout(() => { cp.textContent = 'نسخ'; }, 1600); return; }
     const mc = e.target.closest('[data-mc]');
     if (mc) { const d = MORE[mcur].i[+mc.dataset.mc]; if (!downloads) { mc.textContent = 'غير متاح'; return; } mc.textContent = '…';
       try { const blob = await cardBlob(MORE[mcur].n, d.t, d.s, !!d.q); await downloads.save({ filename: `سدرة - ${MORE[mcur].n.replace(/[\\/:*?"<>|]/g, '')}.png`, data: blob }); mc.textContent = 'تم'; } catch (err) { mc.textContent = err && err.code === 'declined' ? 'أُلغي' : 'خطأ'; }
@@ -5087,7 +5089,7 @@ html.kidmode.kidmode.kidmode{color-scheme:light;--ka:#ff8a3d;--ka2:#ffb347;--kad
     $('tsmark').textContent = on ? 'تم الحفظ ✓' : 'تمت الإزالة'; renderS(); setTimeout(closeT, 700);
   });
   $('tscopy').addEventListener('click', async () => {
-    if (!tsel) return; try { await navigator.clipboard.writeText(`﴿${Q[tsel.s][2][tsel.a - 1]}﴾ [${Q[tsel.s][0]}: ${tsel.a}]\n\nالتفسير الميسر: ${$('tst').textContent}\n\nمن موقع سدرة: ${SITE}`); $('tscopy').textContent = 'تم النسخ'; } catch { $('tscopy').textContent = 'ما نسخ'; }
+    if (!tsel) return; try { await navigator.clipboard.writeText(`﴿${Q[tsel.s][2][tsel.a - 1]}﴾ [${Q[tsel.s][0]}: ${tsel.a}]\n\nالتفسير الميسر: ${$('tst').textContent}\n\nمن موقع سدرة: ${window.skHere()}`); $('tscopy').textContent = 'تم النسخ'; } catch { $('tscopy').textContent = 'ما نسخ'; }
     setTimeout(() => { $('tscopy').textContent = 'نسخ الآية والتفسير'; }, 1500);
   });
   let posT = 0;
@@ -5112,7 +5114,7 @@ html.kidmode.kidmode.kidmode{color-scheme:light;--ka:#ff8a3d;--ka2:#ffb347;--kad
   $('aynext').addEventListener('click', () => { ayIdx++; showAy(); });
   $('ayopen').addEventListener('click', () => { if (ayCur) openS(ayCur.s, ayCur.a); });
   $('aycopy').addEventListener('click', async () => {
-    if (!ayCur) return; try { await navigator.clipboard.writeText(`${$('aytext').textContent}\n[${$('aysrc').textContent}]\n\nالتفسير الميسر: ${$('aytafs').textContent}\n\nمن موقع سدرة: ${SITE}`); $('aystatus').textContent = 'تم النسخ'; } catch { $('aystatus').textContent = 'ما قدرت أنسخ'; }
+    if (!ayCur) return; try { await navigator.clipboard.writeText(`${$('aytext').textContent}\n[${$('aysrc').textContent}]\n\nالتفسير الميسر: ${$('aytafs').textContent}\n\nمن موقع سدرة: ${window.skHere()}`); $('aystatus').textContent = 'تم النسخ'; } catch { $('aystatus').textContent = 'ما قدرت أنسخ'; }
   });
   $('aydl').addEventListener('click', async () => {
     const st = $('aystatus'); if (!downloads) { st.textContent = 'التحميل غير متاح هنا، افتح الصفحة من المتصفح.'; return; } st.textContent = 'جاري التجهيز…';
@@ -5148,6 +5150,12 @@ html.kidmode.kidmode.kidmode{color-scheme:light;--ka:#ff8a3d;--ka2:#ffb347;--kad
     else if (changed) window.scrollTo(0, 0);
   };
   window.skGo = (pg, t) => go(pg, t);
+  window.skHere = () => { const g = document.body.dataset.pg || 'home'; return 'https://sidraapp.com/' + (g === 'home' ? '' : '#/' + g); };
+  // رجع النت؟ نعيد تحميل الصفحة اللي أنت فيها من نفسها
+  window.addEventListener('online', () => { try { onPage(page); } catch {} });
+  // زر رابط الصفحة: اللي يفتحه يوصل لنفس القسم
+  const pgShare = pg => { if (pg === 'home' || pg === 'admin' || pg === 'reels') return; const h = document.querySelector(`section[data-page="${pg}"] h2`); if (!h || document.querySelector(`.pgsh[data-pgsh="${pg}"]`)) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'pgsh'; b.dataset.pgsh = pg; b.textContent = 'شارك رابط هذا القسم'; h.after(b); };
+  document.addEventListener('click', async e => { const b = e.target.closest && e.target.closest('[data-pgsh]'); if (!b) return; const u = window.skHere(); try { window.skLogShare && window.skLogShare(); } catch {} try { if (navigator.share) { await navigator.share({ title: 'سدرة', url: u }); return; } } catch (er) { if (er && er.name === 'AbortError') return; } try { await navigator.clipboard.writeText(u); toast('نسخت رابط القسم'); } catch { toast(u); } });
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     const h = a.getAttribute('href');
@@ -5156,7 +5164,7 @@ html.kidmode.kidmode.kidmode{color-scheme:light;--ka:#ff8a3d;--ka2:#ffb347;--kad
     if (pg) { e.preventDefault(); go(pg, a.hasAttribute('data-open') ? null : el); }
   });
   window.addEventListener('popstate', () => { const h = location.hash; if (h.startsWith('#/')) go(h.slice(2), null, 'none'); else { const el = h && document.getElementById(h.slice(1)); go(pageOf(el) || 'home', el, 'none'); } });
-  const onPage = pg => { try { const f = window.skPageInit && window.skPageInit[pg]; if (f) setTimeout(f, 0); } catch {}
+  const onPage = pg => { try { pgShare(pg); } catch {} try { const f = window.skPageInit && window.skPageInit[pg]; if (f) setTimeout(f, 0); } catch {}
     if (pg === 'home') { renderHome(); renderMW(); renderQW(); renderLQ(); if (window.rlHome) window.rlHome(); }
     if (pg === 'quran') { renderK(); renderQM(); fillDl(); loadQ().then(renderS); }
     if (pg === 'adhkar') renderAz();
@@ -6704,10 +6712,10 @@ html.kidmode.kidmode.kidmode{color-scheme:light;--ka:#ff8a3d;--ka2:#ffb347;--kad
   const shLinks = () => { const u = shURL(), m = shMsg(), e = encodeURIComponent, full = m + '\n' + u; $('slink').value = u; const L = { wa: 'https://wa.me/?text=' + e(full), x: 'https://x.com/intent/post?text=' + e(m) + '&url=' + e(u), tg: 'https://t.me/share/url?url=' + e(u) + '&text=' + e(m), snap: 'https://www.snapchat.com/scan?attachmentUrl=' + e(u), fb: 'https://www.facebook.com/sharer/sharer.php?u=' + e(u), th: 'https://www.threads.net/intent/post?text=' + e(full), li: 'https://www.linkedin.com/sharing/share-offsite/?url=' + e(u), sms: 'sms:?&body=' + e(full), mail: 'mailto:?subject=' + e('سدرة') + '&body=' + e(full) }; document.querySelectorAll('#shgrid [data-sn]').forEach(a => { const k = a.dataset.sn; if (L[k]) { a.href = L[k]; if (k === 'sms' || k === 'mail') a.removeAttribute('target'); } else a.href = '#'; }); };
   if ($('shmsg')) { const st = store.get('sk-shm', null); $('shmsg').value = st || SHT[0]; $('shmsg').addEventListener('input', () => { store.set('sk-shm', $('shmsg').value); shLinks(); }); $('shrefck').addEventListener('change', shLinks); $('shtpl').addEventListener('click', e => { const b = e.target.closest('[data-tpl]'); if (!b) return; $('shtpl').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('shmsg').value = SHT[+b.dataset.tpl]; store.set('sk-shm', $('shmsg').value); shLinks(); }); shLinks(); }
   const shNote = t => { $('sshst').textContent = t; };
-  const shNative = async () => { const u = shURL(), m = shMsg(); try { if (navigator.share) { await navigator.share({ title: 'سدرة', text: m, url: u }); return; } await navigator.clipboard.writeText(m + '\n' + u); shNote('تم نسخ الرسالة والرابط، الصقها وين ما تبي ولك الأجر بإذن الله'); } catch (err) { if (err && err.name === 'AbortError') return; shNote('انسخ الرابط من الخانة'); } };
-  const shCopy = async () => { try { await navigator.clipboard.writeText(shURL()); shNote('تم نسخ الرابط'); } catch { $('slink').select(); shNote('حدد الرابط وانسخه'); } };
+  const shNative = async () => { try { window.skLogShare && window.skLogShare(); } catch {} const u = shURL(), m = shMsg(); try { if (navigator.share) { await navigator.share({ title: 'سدرة', text: m, url: u }); return; } await navigator.clipboard.writeText(m + '\n' + u); shNote('تم نسخ الرسالة والرابط، الصقها وين ما تبي ولك الأجر بإذن الله'); } catch (err) { if (err && err.name === 'AbortError') return; shNote('انسخ الرابط من الخانة'); } };
+  const shCopy = async () => { try { window.skLogShare && window.skLogShare(); } catch {} try { await navigator.clipboard.writeText(shURL()); shNote('تم نسخ الرابط'); } catch { $('slink').select(); shNote('حدد الرابط وانسخه'); } };
   const shImg = async () => { shNote('نجهّز الصورة…'); try { const r = await fetch('og.jpg'); const b = await r.blob(); const f = new File([b], 'sidra.jpg', { type: 'image/jpeg' }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: shMsg() + '\n' + shURL() }); shNote(''); return; } const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = 'sidra.jpg'; a.click(); shNote('حمّلنا الصورة، انشرها في الستوري وحط الرابط كملصق'); } catch (err) { if (err && err.name === 'AbortError') { shNote(''); return; } shNote('ما قدرت أجهّز الصورة'); } };
-  if ($('shgrid')) $('shgrid').addEventListener('click', e => { const a = e.target.closest('[data-sn]'); if (!a) return; const k = a.dataset.sn; shLinks(); if (k === 'copy') { e.preventDefault(); shCopy(); } else if (k === 'more') { e.preventDefault(); shNative(); } else if (k === 'img') { e.preventDefault(); shImg(); } else if (k === 'snap' || k === 'fb' || k === 'li') { navigator.clipboard && navigator.clipboard.writeText(shMsg() + '\n' + shURL()).then(() => shNote('نسخنا لك الرسالة، الصقها مع الرابط')).catch(() => {}); } });
+  if ($('shgrid')) $('shgrid').addEventListener('click', e => { const a = e.target.closest('[data-sn]'); if (!a) return; const k = a.dataset.sn; shLinks(); if (k !== 'copy' && k !== 'more') { try { window.skLogShare && window.skLogShare(); } catch {} } if (k === 'copy') { e.preventDefault(); shCopy(); } else if (k === 'more') { e.preventDefault(); shNative(); } else if (k === 'img') { e.preventDefault(); shImg(); } else if (k === 'snap' || k === 'fb' || k === 'li') { navigator.clipboard && navigator.clipboard.writeText(shMsg() + '\n' + shURL()).then(() => shNote('نسخنا لك الرسالة، الصقها مع الرابط')).catch(() => {}); } });
   $('sshare').addEventListener('click', shNative);
   $('scopyl').addEventListener('click', shCopy);
   const rateUI = () => { const r = store.get('sk-rate', 0); document.querySelectorAll('#stars button').forEach(b => { const on = +b.dataset.r <= r; b.classList.toggle('on', on); b.setAttribute('aria-checked', +b.dataset.r === r); });
@@ -7859,6 +7867,7 @@ html.kidmode.kidmode.kidmode{color-scheme:light;--ka:#ff8a3d;--ka2:#ffb347;--kad
   window.skHardRefresh = async () => { try { toast('نحدّث الموقع لآخر نسخة…'); } catch {} try { if ('caches' in window) { const ks = await caches.keys(); await Promise.all(ks.filter(k => /^sukoon-v/.test(k)).map(k => caches.delete(k))); } } catch {} try { const r = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (r) await r.update(); } catch {} const u = new URL(location.href); u.searchParams.set('r', Date.now().toString(36)); location.replace(u.href); };
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-hardref]'); if (!b) return; e.preventDefault(); window.skHardRefresh(); });
 
+  window.skLogShare = () => { const S = window.skSB; if (!S || !S.SBON || !S.AU) return; S.fresh().then(() => S.sbf('/rest/v1/rpc/log_share', { method: 'POST', body: {} })).catch(() => {}); };
   // ميزة المؤسس: خطاب شكر لمن ساعد في نشر سِدرة (اسم وتاريخ وكلمة خاصة)
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-fdthx]'); if (!b) return; e.preventDefault(); if (!window.skFounder && !(window.skIsAdm && window.skIsAdm())) { toast('هذي الميزة للمؤسس'); return; }
     document.querySelectorAll('.fdpop').forEach(x => x.remove()); const w = document.createElement('div'); w.className = 'crpop fdpop'; w.setAttribute('role', 'dialog');
@@ -9025,7 +9034,7 @@ self.onmessage = async e => { const m = e.data;
       if ($('tmrebad')) $('tmrebad').addEventListener('click', () => start(bads.map(A => A.abs), 'إعادة الأخطاء'));
       $('tmagain').addEventListener('click', () => start(L0, lab)); $('tmnew').addEventListener('click', backToSetup);
       $('tmnext').addEventListener('click', () => { if (/^صفحة/.test(lab) && SET.pg && SET.pg < 604) { SET.pg++; saveSet(); start(pgList(SET.pg), `صفحة ${ar(SET.pg)}`); return; } const end = L0[L0.length - 1]; if (end >= 6236) return backToSetup(); const [s, a] = absSA(end + 1); const n = Math.min(L0.length, 15); const L = []; for (let k = 0; k < n && a + k <= VC[s]; k++) L.push(absOf(s, a + k)); start(L); });
-      $('tmshr').addEventListener('click', () => { const t = `سمّعت ${lab} في «سدرة» ودقتي ${acc}٪\nجرّب «ترتيل» في سدرة: ${SITE}`; if (navigator.share) navigator.share({ text: t }).catch(() => {}); else navigator.clipboard.writeText(t).then(() => toast('تم النسخ')).catch(() => {}); }); };
+      $('tmshr').addEventListener('click', () => { const t = `سمّعت ${lab} في «سدرة» ودقتي ${acc}٪\nجرّب «ترتيل» في سدرة: ${window.skHere()}`; if (navigator.share) navigator.share({ text: t }).catch(() => {}); else navigator.clipboard.writeText(t).then(() => toast('تم النسخ')).catch(() => {}); }); };
     const play = abs => { const wasOn = S && S.on; if (wasOn) stopAll(); if (au) au.pause(); const rep = Math.max(1, +SET.rep || 1); let k = 0; au = new Audio(ayUrl(abs)); const a0 = au; au.playbackRate = +SET.sp || 1; au.play().catch(() => toast('ما قدرت أشغّل الآية')); status(rep > 1 ? `▶ نشغّل الآية ${ar(rep)} مرات للحفظ… المايك موقف وقت التشغيل` : '▶ نشغّل الآية… المايك موقف وقت التشغيل'); au.onended = () => { k++; if (au === a0 && k < rep) { status(`▶ التكرار ${ar(k + 1)} من ${ar(rep)}`); setTimeout(() => { if (au === a0) a0.play().catch(() => {}); }, 600); return; } status(wasOn ? 'كمّل، اضغط المايك' : ''); }; };
     // ---------- القارئ يقرأ اللي حددته: ضغطة مطوّلة على أي كلمة، أو حدّد نص بإصبعك ----------
     let lpT = 0, lpXY = null, lpSeq = null;
@@ -9105,7 +9114,7 @@ self.onmessage = async e => { const m = e.data;
     const render = () => { const w = $('tdblist'); if (!w) return; const L = G(); if (!Q && L.length) { loadQ().then(render); return; }
       w.innerHTML = L.length ? L.map(x => `<div class="tdbi" data-id="${x.id}"><p class="q">﴿${esc(Q[x.s][2][x.a - 1])}﴾</p><small class="t">${esc(Q[x.s][0])} ${ar(x.a)} · ${esc(x.u || x.d)}</small><p class="n">${esc(x.t)}</p><div class="acts"><button type="button" data-o="open">المصحف</button><button type="button" data-o="edit">تعديل</button><button type="button" data-o="share">مشاركة</button><button type="button" data-o="del">حذف</button></div></div>`).join('') : '<p class="fvempty">ما كتبت تدبّرات للحين. افتح أي آية في المصحف واضغط «تدبّر».</p>'; };
     $('tdblist').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (!b) return; const id = b.closest('[data-id]').dataset.id, L = G(), x = L.find(y => y.id === id); if (!x) return; const o = b.dataset.o;
-      if (o === 'open') openS(x.s, x.a); else if (o === 'edit') window.tdbOpen(x.s, x.a, x.id); else if (o === 'del') { if (!confirm('تحذف هذا التدبّر؟')) return; P(L.filter(y => y.id !== id)); render(); } else if (o === 'share') { const t = `﴿${Q[x.s][2][x.a - 1]}﴾ [${Q[x.s][0]}: ${x.a}]\n\nتدبّري (خاطرة شخصية): ${x.t}\n\nمن سدرة: ${SITE}`; if (navigator.share) navigator.share({ text: t }).catch(() => {}); else navigator.clipboard.writeText(t).then(() => toast('تم النسخ')).catch(() => {}); } });
+      if (o === 'open') openS(x.s, x.a); else if (o === 'edit') window.tdbOpen(x.s, x.a, x.id); else if (o === 'del') { if (!confirm('تحذف هذا التدبّر؟')) return; P(L.filter(y => y.id !== id)); render(); } else if (o === 'share') { const t = `﴿${Q[x.s][2][x.a - 1]}﴾ [${Q[x.s][0]}: ${x.a}]\n\nتدبّري (خاطرة شخصية): ${x.t}\n\nمن سدرة: ${window.skHere()}`; if (navigator.share) navigator.share({ text: t }).catch(() => {}); else navigator.clipboard.writeText(t).then(() => toast('تم النسخ')).catch(() => {}); } });
     $('tsnote').addEventListener('click', () => { if (tsel) { window.tdbOpen(tsel.s, tsel.a); closeT(); } });
     window.tdbRender = render; window.tdbCount = () => G().length; render(); }
   // ===================== reciters library =====================
@@ -9309,7 +9318,7 @@ self.onmessage = async e => { const m = e.data;
     x.fillStyle = '#c9b27c'; x.font = '700 32px "IBM Plex Sans Arabic", sans-serif'; x.fillText('سدرة · ' + SITE.replace(/^https?:\/\//, '').replace(/\/$/, ''), W / 2, 1290);
     return await new Promise(r => c.toBlob(r, 'image/png')); };
   $('ptshare').addEventListener('click', async () => { if (!ptT) return; const btn = $('ptshare'), t0 = btn.innerHTML; btn.disabled = true;
-    const txt = `مواقيت الصلاة في ${CITY[0]}\n${PN6.map(([k, nm]) => `${nm}: ${hm(ptT[k])}`).join('\n')}\n\nمن موقع سدرة: ${SITE}`;
+    const txt = `مواقيت الصلاة في ${CITY[0]}\n${PN6.map(([k, nm]) => `${nm}: ${hm(ptT[k])}`).join('\n')}\n\nمن موقع سدرة: ${window.skHere()}`;
     try { const blob = await ptCard(), f = new File([blob], 'mawaqit-sukoon.png', { type: 'image/png' });
       if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: txt }); }
       else if (navigator.share) { await navigator.share({ title: 'مواقيت الصلاة', text: txt }); }
@@ -9392,7 +9401,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1797967519'; let pend = false;
+  const BUILD = '1797967652'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   setInterval(check, 5 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (pend && !busy()) location.reload(); else check(); } }); setTimeout(check, 8000);
@@ -9994,6 +10003,7 @@ self.onmessage = async e => { const m = e.data;
         <div class="admsec"><h3>أقسام الموقع</h3>${need}<p class="mnote">شِل علامة أي قسم عشان يختفي من القوائم عند الزوار. أنت تشوفه دايم.</p><div id="apgl" class="admpgs"></div><button type="button" class="dl" id="apgsv">حفظ الأقسام</button><p class="status" id="apgst"></p></div>
         <div class="admsec"><h3>التحكم بالموقع</h3>${need}<div class="aform"><p class="mnote">النوافذ اللي تطلع للزوار:</p><label class="adck"><input type="checkbox" id="acpplus"> نوافذ سِدرة بلس (التعريف والترحيب)</label><label class="adck"><input type="checkbox" id="acpsad"> نافذة الصدقة الجارية</label><button type="button" class="dl" id="acpsv">حفظ</button><p class="status" id="acpst"></p><p class="mnote">تحديث إجباري: إذا عدّلت شي ومو طالع عند الناس، اضغط هنا ويتحدث الموقع عند كل زائر أول ما يفتحه (مرة وحدة).</p><button type="button" class="dl ghost" id="acfu">حدّث الموقع عند كل الزوار</button><p class="status" id="acfust"></p></div></div>
         <div class="admsec"><h3>الإعلانات</h3>${need}<div id="adsl"></div><div class="aform"><input id="adt" maxlength="80" placeholder="عنوان الإعلان"><textarea id="adx2" rows="4" maxlength="1500" placeholder="نص الإعلان"></textarea><label>صورة (اختياري)<input type="file" id="adimg" accept="image/*"></label><input id="adln" dir="ltr" maxlength="300" placeholder="رابط (اختياري) https://..."><input id="adbt" maxlength="30" placeholder="اسم زر الرابط"><label>يبدأ من<input type="date" id="adfrom"></label><label>مدته بالأيام<input type="number" id="addays" min="1" max="365" value="7"></label><label>كم مرة يطلع للشخص باليوم<input type="number" id="adper" min="1" max="20" value="1"></label><label>أقصى مرات للشخص طول المدة (0 = بدون حد)<input type="number" id="adtot" min="0" max="500" value="0"></label><label>مكانه<select id="adwh"><option value="popup">نافذة أول الدخول</option><option value="home">بطاقة في الرئيسية</option></select></label><button type="button" class="dl ghost" id="adpv">معاينة</button> <button type="button" class="dl" id="adsv">نشر الإعلان</button> <button type="button" class="alink" id="adnew" hidden>إلغاء التعديل</button></div><p class="status" id="adst"></p></div>
+        <div class="admsec"><h3>من نشر سِدرة</h3><p class="mnote">المسجّلين اللي نسخوا رابط الموقع أو شاركوه. «إيميل شكر» يفتح برنامج البريد عندك برسالة جاهزة، و«شهادة» تفتح خطاب الشكر باسمه.</p><div id="shwho"><button type="button" class="dl ghost" id="shload">اعرض الأسماء</button></div></div>
         <div class="admsec"><h3>المكتبة (الكتب)</h3>${need}<div id="abkl"></div><button type="button" class="dl ghost" id="abkadd">+ أضف كتاب</button> <button type="button" class="dl" id="abksv">حفظ الكتب</button><p class="status" id="abkst"></p></div>
         <div id="admmore"></div>
         <div class="admsec"><h3>إشعار لكل المشتركين</h3>${need}<div class="aform"><input id="apt" maxlength="60" placeholder="العنوان" value="سدرة"><textarea id="apb" rows="2" maxlength="200" placeholder="نص الإشعار (يظهر في الإشعار نفسه)"></textarea><textarea id="apfull" rows="4" maxlength="3000" placeholder="الرسالة كاملة (اختياري): تطلع لهم لما يضغطون الإشعار. إذا تركتها فاضية يطلع نص الإشعار"></textarea><input id="aplink" dir="ltr" maxlength="300" placeholder="رابط زر «افتح» (اختياري): #/posts أو https://..."><button type="button" class="dl" id="apsend">أرسل للكل</button><p class="status" id="apst"></p></div></div>
@@ -10044,6 +10054,10 @@ self.onmessage = async e => { const m = e.data;
           const b = $('adsv'); b.disabled = true; try { const id = ed ? ed.id : 'ad' + Date.now().toString(36); let img = (ed && ed.img) || ''; if (f) { st.textContent = 'نرفع الصورة…'; await S3.fresh(); img = await upX(`${id}-${Date.now().toString(36)}.jpg`, await shrink(f), 'image/jpeg'); }
             const item = { id, ...v, img, on: ed ? ed.on : true }; if (await save(ed ? AL.map(x => x.id === id ? item : x) : [item, ...AL].slice(0, 30), 'نزل الإعلان')) clear(); }
           catch { st.textContent = 'ما انرفعت الصورة، جرّب صورة ثانية'; } finally { b.disabled = false; } }; }
+      $('shload').onclick = async () => { const box = $('shwho'); box.innerHTML = '<p class="mnote">يحمّل…</p>'; try { await S3.fresh(); const L = (await S3.sbf('/rest/v1/rpc/share_list', { method: 'POST', body: {} })) || [];
+          box.innerHTML = L.length ? L.map(x => { const mail = x.email && !/@phone\./.test(x.email) ? x.email : ''; const body = `السلام عليكم ورحمة الله وبركاته ${x.name || ''}،\n\nشكراً لك على نشر سِدرة، جعلها الله في ميزان حسناتك. «الدال على الخير كفاعله».\n\nأسرة سِدرة\nhttps://sidraapp.com`; return `<div class="adck"><span><b>${esc(x.name || 'بدون اسم')}</b> <small dir="ltr">${esc(mail || 'بدون بريد')}</small> <small>${ar(x.n)} مرة</small></span> ${mail ? `<a class="alink" href="mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent('شكر من سِدرة')}&body=${encodeURIComponent(body)}">إيميل شكر</a>` : ''} <button type="button" class="alink" data-shcert="${esc(x.name || '')}">شهادة</button></div>`; }).join('') : '<p class="mnote">ما فيه أحد للحين.</p>';
+        } catch (e) { box.innerHTML = `<p class="mnote">${/share_list|function|schema/i.test(String(e.message)) ? 'يحتاج تفعيل قاعدة البيانات أول.' : 'ما قدرنا نحمّل، جرّب مرة ثانية.'}</p>`; } };
+      $('shwho').addEventListener('click', e => { const b = e.target.closest('[data-shcert]'); if (!b) return; const a = $('fdthx'); if (a) a.click(); setTimeout(() => { const i = $('fdnm'); if (i) i.value = b.dataset.shcert; }, 100); });
       { const po = cfg.popups || {}; $('acpplus').checked = !po.plus; $('acpsad').checked = !po.sadaqa;
         $('acpsv').onclick = async () => { const st = $('acpst'); st.textContent = 'نحفظ…'; try { await cfgSave('popups', { plus: !$('acpplus').checked, sadaqa: !$('acpsad').checked }); st.textContent = 'انحفظ'; } catch { st.textContent = CFG.ok ? 'ما انحفظ' : 'يحتاج تفعيل قاعدة البيانات أول'; } };
         $('acfu').onclick = async () => { const st = $('acfust'); if ($('acfu').dataset.c !== '1') { $('acfu').dataset.c = '1'; $('acfu').textContent = 'متأكد؟ اضغط مرة ثانية'; return; } $('acfu').dataset.c = ''; $('acfu').textContent = 'حدّث الموقع عند كل الزوار'; st.textContent = 'نرسل…'; try { const v = Date.now(); await cfgSave('minver', { v }); store.set('sk-minver', v); st.textContent = 'تم. كل زائر يفتح الموقع يتحدث عنده مرة وحدة'; } catch { st.textContent = 'ما انحفظ'; } }; }
@@ -10932,8 +10946,8 @@ self.onmessage = async e => { const m = e.data;
       el.querySelectorAll('[data-rdtab]').forEach(x => x.onclick = () => { R.tab = x.dataset.rdtab; render(); });
       $('rdtm').onchange = e => { const v = +e.target.value; if (v === -1) { R.end = 0; toast('ألغيت المؤقت'); } else if (v > 0) { R.end = Date.now() + v * 6e4; toast('بيوقف بعد ' + ar(v) + ' دقيقة'); } render(); };
       const qi = $('rdq'); if (qi) qi.oninput = () => { R.q = qi.value; const pos = qi.selectionStart; render(); const q2 = $('rdq'); q2.focus(); q2.setSelectionRange(pos, pos); }; };
-    const play = x => { stop(true); R.cur = x; R.au = new Audio(x.u); R.au.preload = 'none'; R.on = true; const h = hist(); h[x.id] = Date.now(); store.set('sk-radhist', h);
-      R.au.play().then(() => { if ('mediaSession' in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: x.n, artist: 'إذاعة سدرة', album: x.sub, artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] }); navigator.mediaSession.setActionHandler('pause', () => stop()); navigator.mediaSession.setActionHandler('play', () => play(x)); } }).catch(() => { toast('ما قدرت أشغّل القناة، جرّب قناة ثانية'); R.on = false; render(); });
+    const play = x => { stop(true); R.cur = x; R.au = new Audio(x.u); R.au.preload = 'none'; R.on = true; R.au.addEventListener('playing', () => { x.tries = 0; }); const h = hist(); h[x.id] = Date.now(); store.set('sk-radhist', h);
+      R.au.play().then(() => { if ('mediaSession' in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: x.n, artist: 'إذاعة سدرة', album: x.sub, artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] }); navigator.mediaSession.setActionHandler('pause', () => stop()); navigator.mediaSession.setActionHandler('play', () => play(x)); } }).catch(() => { x.tries = (x.tries || 0) + 1; if (x.tries <= 2) { setTimeout(() => { if (R.cur === x && R.on) play(x); }, 1500 * x.tries); return; } x.tries = 0; toast('القناة ما ترد الحين، جرّب قناة ثانية'); R.on = false; render(); });
       R.au.onerror = () => { if (R.cur === x) { toast('القناة ما تشتغل الحين، جرّب ثانية'); R.on = false; render(); } };
       clearInterval(R.t); R.t = setInterval(() => { if (R.end && Date.now() >= R.end) { R.end = 0; stop(); toast('خلص مؤقت الإيقاف'); } else if (document.body.dataset.pg === 'radio' && !(document.activeElement && document.activeElement.id === 'rdq')) render(); }, 30e3); render(); };
     const stop = keep => { if (R.au) { R.au.pause(); R.au.src = ''; R.au = null; } R.on = false; if (!keep) { clearInterval(R.t); render(); } };
