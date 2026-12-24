@@ -9702,12 +9702,12 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1798126894'; let pend = false;
+  const BUILD = '1798127005'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   // زر التحديث آخر كل صفحة: يقارن نسختك بالمنشورة ثم ينزّل الأحدث
   { const F = document.getElementById("stupd"), B = F && F.querySelector('button'), T = F && F.querySelector('small'); if (F) {
-    const latest = async () => { const c = new AbortController(), t = setTimeout(() => c.abort(), 8000); try { return (await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store', signal: c.signal })).json()).v; } finally { clearTimeout(t); } };
+    const latest = async () => { if (navigator.onLine === false) throw 0; const j = await Promise.race([fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()), new Promise((_, no) => setTimeout(() => no(0), 6000))]); if (!j || !j.v) throw 0; return j.v; };
     const show = v => { const nw = v && v !== BUILD && !BUILD.startsWith('__'); F.classList.toggle('new', !!nw); T.textContent = nw ? 'نزلت نسخة جديدة، اضغط وتوصلك' : 'عندك آخر نسخة'; };
     if (window.IntersectionObserver) { let at = 0; new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && Date.now() - at > 60000 && !B.disabled) { at = Date.now(); latest().then(show).catch(() => {}); } }).observe(F); }
     B.addEventListener('click', async () => { if (B.disabled) return; B.disabled = true; T.textContent = 'نحدّث الموقع…'; try { await latest(); } catch { B.disabled = false; T.textContent = 'ما فيه اتصال بالنت، تأكد وجرّب مرة ثانية'; return; } try { sessionStorage.setItem('sk-upd', '1'); } catch {} setTimeout(() => { const u = new URL(location.href); u.searchParams.set('r', Date.now().toString(36)); location.replace(u.href); }, 6000); window.skHardRefresh ? window.skHardRefresh() : location.reload(); });
