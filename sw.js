@@ -1,5 +1,5 @@
 // سدرة: service worker (offline basics, share-to-Wamda, push notifications)
-const V = 'sukoon-v7';
+const V = 'sukoon-v8';
 const STATIC = /\/(fonts|images|tafsir|frames|adhan|js)\/|\.(png|jpg|jpeg|svg|webp|woff2?|ttf|mp3)$/;
 const PRE = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'quran.json', 'fonts/kfgqpc-hafs.ttf', 'duas.json', 'adiya.json', 'witr.json', 'fadail.json', 'ibadat.json', 'more.json', 'lib.json', 'quiz.json', 'stories.json', 'topics.json', 'dawah.json', 'clips.json', 'i18n.json', 'fonts/amiri-quran.woff2', 'fonts/scheherazade.woff2'];
 const SKIP = /(version|ehsan|gold)\.json$|\/videos\//;
@@ -34,7 +34,17 @@ self.addEventListener('push', e => {
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close(); const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
-  e.waitUntil((async () => { const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true }); for (const c of cs) { if (c.url.startsWith(self.registration.scope)) { await c.focus(); c.navigate(url).catch(() => {}); return; } } await self.clients.openWindow(url); })());
+  e.waitUntil((async () => {
+    const t = Date.now(), own = url.startsWith(self.registration.scope);
+    // نحفظ المكان المطلوب: الآيفون أحياناً يفتح الموقع على الرئيسية، فالموقع يقرأه ويروح له
+    if (own) try { const c = await caches.open('sukoon-share'); await c.put('./__ntf', new Response(JSON.stringify({ url, t }), { headers: { 'Content-Type': 'application/json' } })); } catch (err) {}
+    if (!own) { await self.clients.openWindow(url); return; }
+    const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of cs) { if (!c.url.startsWith(self.registration.scope)) continue; try { await c.focus(); } catch (err) {}
+      // الموقع مفتوح: نفتح المكان بدون إعادة تحميل عشان الصوت ما ينقطع
+      const ok = await new Promise(res => { const ch = new MessageChannel(); ch.port1.onmessage = () => res(true); setTimeout(() => res(false), 1500); try { c.postMessage({ ntf: url, t }, [ch.port2]); } catch (err) { res(false); } });
+      if (!ok) await c.navigate(url).catch(() => {}); return; }
+    await self.clients.openWindow(url); })());
 });
 // إذا ألغى المتصفح الاشتراك أو غيّره، نجدّده فوراً بنفس المفتاح، والموقع يرسل الجدول للاشتراك الجديد أول ما ينفتح
 self.addEventListener('pushsubscriptionchange', e => {
