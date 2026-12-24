@@ -18,13 +18,13 @@ def topic(t):
     for k, rx in TOP:
         if re.search(rx, t, re.I): return k
     return 'learn'
-def get(url, n=3):
+def get(url, n=5):
     for i in range(n):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (sidraapp.com kids clips)'})
             return urllib.request.urlopen(req, timeout=25).read()
         except Exception as e:
-            last = e; time.sleep(2 + i * 3)
+            last = e; time.sleep(5 + i * i * 9 if i < n - 1 else 0)
     raise last
 def embeddable(vid):
     try: get(f'https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={vid}&format=json', 1); return True
