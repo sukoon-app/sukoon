@@ -5262,7 +5262,7 @@ body:has(.pnfix) .dlfab{visibility:hidden}
     else if (changed) window.scrollTo(0, 0);
   };
   window.skGo = (pg, t) => go(pg, t);
-  window.skHere = () => { const g = document.body.dataset.pg || 'home'; if (g === 'home' || g === 'admin') return 'https://sidraapp.com/?s=2'; const kt = g === 'kids' && window.skKidCur ? window.skKidCur() : ''; return 'https://sidraapp.com/' + ({ qisas: 'stories', tajweed: 'tajwid' }[g] || g) + (kt && kt !== 'par' && kt !== 'day' && window.skPlusOk && window.skPlusOk() ? '-' + kt : ''); };
+  window.skHere = () => { const g = document.body.dataset.pg || 'home'; if (g === 'home' || g === 'admin') return 'https://sidraapp.com/?s=2'; const kt = g === 'kids' && window.skKidCur ? window.skKidCur() : ''; return 'https://sidraapp.com/' + ({ qisas: 'stories', tajweed: 'tajwid' }[g] || g) + (kt && kt !== 'clips' && kt !== 'par' && kt !== 'day' && window.skPlusOk && window.skPlusOk() ? '-' + kt : ''); };
   // رجع النت؟ نعيد تحميل الصفحة اللي أنت فيها من نفسها
   window.addEventListener('online', () => { try { onPage(page); } catch {} });
   // زر رابط الصفحة: اللي يفتحه يوصل لنفس القسم
@@ -9721,7 +9721,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1798128761'; let pend = false;
+  const BUILD = '1798128994'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   // زر التحديث آخر كل صفحة: يقارن نسختك بالمنشورة ثم ينزّل الأحدث
