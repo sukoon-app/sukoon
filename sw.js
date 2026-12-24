@@ -1,5 +1,5 @@
 // سدرة: service worker (offline basics, share-to-Wamda, push notifications)
-const V = 'sukoon-v6';
+const V = 'sukoon-v7';
 const STATIC = /\/(fonts|images|tafsir|frames|adhan|js)\/|\.(png|jpg|jpeg|svg|webp|woff2?|ttf|mp3)$/;
 const PRE = ['./', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'quran.json', 'fonts/kfgqpc-hafs.ttf', 'duas.json', 'adiya.json', 'witr.json', 'fadail.json', 'ibadat.json', 'more.json', 'lib.json', 'quiz.json', 'stories.json', 'topics.json', 'dawah.json', 'clips.json', 'i18n.json', 'fonts/amiri-quran.woff2', 'fonts/scheherazade.woff2'];
 const SKIP = /(version|ehsan|gold)\.json$|\/videos\//;
@@ -23,7 +23,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (e.request.method !== 'GET' || u.origin !== location.origin || e.request.headers.has('range')) return;
-  if (e.request.mode === 'navigate') { e.respondWith(netFirst(e.request, keyOf(new URL('./', self.registration.scope).href), 4000)); return; }
+  if (e.request.mode === 'navigate') { const home = keyOf(new URL('./', self.registration.scope).href), root = /^\/(index\.html)?$/.test(u.pathname); e.respondWith(root ? netFirst(e.request, home, 4000) : netFirst(e.request, keyOf(e.request.url), 4000).catch(() => caches.match(home))); return; }
   if (SKIP.test(u.pathname)) return;
   if (STATIC.test(u.pathname)) { e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(r => { if (r.ok) { const cp = r.clone(); caches.open(V).then(c => c.put(keyOf(e.request.url), cp)); } return r; }))); return; }
   if (/\.json$/.test(u.pathname)) e.respondWith(netFirst(e.request, keyOf(e.request.url), 3500));
