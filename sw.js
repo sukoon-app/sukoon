@@ -30,7 +30,9 @@ self.addEventListener('fetch', e => {
 });
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { title: 'سدرة', body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'سدرة', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || undefined, renotify: !!d.tag, dir: 'rtl', lang: 'ar', data: { url: d.url || './#/home' } }));
+  // نفس التنبيه إذا وصل مرتين خلال ربع ساعة ما يرن مرة ثانية
+  e.waitUntil((async () => { let dup = false; try { const c = await caches.open('sukoon-share'), k = (d.tag || '') + '|' + (d.title || ''), r = await c.match('./__lastpush'), L = (r ? await r.json() : []).filter(x => Date.now() - x.t < 9e5); dup = L.some(x => x.k === k) && !/^test/.test(d.tag || ''); L.push({ k, t: Date.now() }); await c.put('./__lastpush', new Response(JSON.stringify(L.slice(-20)))); } catch (err) {}
+  await self.registration.showNotification(d.title || 'سدرة', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || undefined, renotify: !!d.tag && !dup, silent: dup || undefined, dir: 'rtl', lang: 'ar', data: { url: d.url || './#/home' } }); })());
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close(); const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
