@@ -3092,7 +3092,7 @@ html:not(.still) body.mo .band[data-page] h2::before{transform-origin:right;anim
   <div class="pchips" id="pchips" data-page="home"></div>
   <section class="jmc" id="jmc" data-page="home" hidden aria-label="يوم الجمعة">
     <svg class="jmca" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M150 240V150a50 50 0 0 1 100 0v90" stroke-width="1.4"/><path d="M168 240v-86a32 32 0 0 1 64 0v86" stroke-width=".9"/><path d="M200 70v-22M193 48a9 9 0 1 0 12-9 7 7 0 1 1-12 9z" stroke-width="1.2"/><path d="M60 240v-70a24 24 0 0 1 48 0v70M292 240v-70a24 24 0 0 1 48 0v70" stroke-width=".9"/><path d="M84 146v-16M316 146v-16" stroke-width=".9"/></g></svg>
-    <div class="jmch"><div><small id="jmchd"></small><h3>جمعة مباركة</h3></div><button type="button" class="jmcx" id="jmcx" aria-label="إخفاء البطاقة لهذه الجمعة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="jmch"><div><small id="jmchd"></small><h3>جمعة طيبة</h3></div><button type="button" class="jmcx" id="jmcx" aria-label="إخفاء البطاقة لهذه الجمعة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="jmcs" id="jmcst"><span id="jmcl"></span><b id="jmct"></b><em id="jmcn"></em></div>
     <div class="jmcg">
       <button type="button" data-j="kahf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C6 4.5 9 4.5 12 6v13c-3-1.5-6-1.5-8-.5zM12 6c3-1.5 6-1.5 8-.5v13c-2-1-5-1-8 .5z"/></svg><b>سورة الكهف</b><small id="jmck">افتحها في المصحف</small></button>
@@ -4517,7 +4517,7 @@ html:not(.still) body.mo .band[data-page] h2::before{transform-origin:right;anim
   const pad = n => String(n).padStart(2, '0');
   const tick = () => {
     const r = riyadhNow();
-    if (r.getDay() === 5) { $('jtitle').textContent = 'جمعة مباركة، اليوم يوم الجمعة'; $('cd').innerHTML = '<div><strong>✦</strong><small>اغتنمها</small></div>'; return; }
+    if (r.getDay() === 5) { $('jtitle').textContent = 'جمعة طيبة، اليوم يوم الجمعة'; $('cd').innerHTML = '<div><strong>✦</strong><small>اغتنمها</small></div>'; return; }
     const t = new Date(r); t.setDate(r.getDate() + ((5 - r.getDay() + 7) % 7)); t.setHours(0, 0, 0, 0);
     let ms = t - r; const d = Math.floor(ms / 864e5); ms -= d * 864e5; const h = Math.floor(ms / 36e5); ms -= h * 36e5; const m = Math.floor(ms / 6e4); const sec = Math.floor((ms - m * 6e4) / 1000);
     $('jtitle').textContent = 'باقي على الجمعة';
@@ -5799,7 +5799,7 @@ html:not(.still) body.mo .band[data-page] h2::before{transform-origin:right;anim
         else if (D.sun != null) { const o = wget('sk-jsun'); o[D.sun] = !o[D.sun]; store.set('sk-jsun', o); const td = store.get('sk-todo', {}); if (td.wk === wk() || !td.wk) { const m = { 5: 'kahf', 6: 'salawat', 8: 'saah' }[D.sun]; if (m) { td.wk = wk(); td[m] = !!o[D.sun]; store.set('sk-todo', td); const cb = document.querySelector(`#todo input[data-k="${m}"]`); if (cb) cb.checked = td[m]; } } refresh(); }
         else if (D.dn) { h._di = (h._di + +D.dn + DUA.length) % DUA.length; render(h, 'dua', true); }
         else if (D.cp) { const d = DUA[h._di]; navigator.clipboard.writeText(`${d[0]}\n${d[1]}`).then(() => toast('نسخت الدعاء'), () => toast('ما قدرت أنسخ')); }
-        else if (D.sh) { const d = DUA[h._di]; share(`جمعة مباركة\n\n${d[0]}\n${d[1]}`); }
+        else if (D.sh) { const d = DUA[h._di]; share(`جمعة طيبة\n\n${d[0]}\n${d[1]}`); }
         else if (D.all) { h._all = !h._all; render(h, 'dua', true); }
         else if (D.dk) { const o = wget('sk-jdk'); o[D.dk] = (o[D.dk] || 0) + 1; store.set('sk-jdk', o); if (D.dk === 'sal') { const n = (+store.get('sk-salawat', 0) || 0) + 1; store.set('sk-salawat', n); const t = $('tcount'); if (t) t.textContent = n; } const it = DHK.find(z => z[3] === D.dk); if (it && it[2] && o[D.dk] === it[2]) toast('أكملت العدد، تقبّل الله'); if (navigator.vibrate) try { navigator.vibrate(8); } catch {} refresh(); }
         else if (D.dz) { const o = { wk: wk() }; store.set('sk-jdk', o); refresh(); } });
@@ -5828,7 +5828,7 @@ html:not(.still) body.mo .band[data-page] h2::before{transform-origin:right;anim
       else if (j === 'sunan') openTab('sun');
       else if (j === 'dua') openTab('dhk');
       else if (j === 'sal') { const o = wget('sk-jdk'); o.sal = (o.sal || 0) + 1; store.set('sk-jdk', o); const n = (+store.get('sk-salawat', 0) || 0) + 1; store.set('sk-salawat', n); const t = $('tcount'); if (t) t.textContent = n; if (o.sal === 100) toast('أكملت ١٠٠ صلاة على النبي ﷺ، تقبّل الله'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if (navigator.vibrate) try { navigator.vibrate(8); } catch {} refresh(); }
-      else if (j === 'share') share('جمعة مباركة\n\n«إن من أفضل أيامكم يوم الجمعة، فأكثروا عليّ من الصلاة فيه، فإن صلاتكم معروضة عليّ» سنن أبي داود (1047)\n\nاللهم صلّ وسلّم على نبينا محمد');
+      else if (j === 'share') share('جمعة طيبة\n\n«إن من أفضل أيامكم يوم الجمعة، فأكثروا عليّ من الصلاة فيه، فإن صلاتكم معروضة عليّ» سنن أبي داود (1047)\n\nاللهم صلّ وسلّم على نبينا محمد');
       else if (j === 'page') go('jumuah'); });
     $('jmcx').addEventListener('click', () => { store.set('sk-jmhide', wk()); C.hidden = true; toast('أخفيت بطاقة الجمعة لهذا الأسبوع، وتلقاها في صفحة «يوم الجمعة»'); });
     $('jmcrm').addEventListener('change', e => { store.set('sk-jlast', e.target.checked ? 1 : 0); store.set('sk-jlastn', ''); try { window.skPushSync && window.skPushSync(); } catch {} toast(e.target.checked ? 'بنذكّرك كل جمعة قبل المغرب بساعة' : 'وقّفت تذكير آخر ساعة'); });
@@ -13683,7 +13683,7 @@ self.onmessage = async e => { const m = e.data;
       fitr: ['عيدكم مبارك', 'تقبّل الله منا ومنكم صالح الأعمال، وجعل عيدكم فرحةً تملأ القلوب، وأعاده علينا وعليكم بالخير والمسرّات، وكتب لنا ولكم القبول والمغفرة، وجمعنا بمن نحب على طاعته دائماً.', 'عيد الفطر'],
       arafa: ['يوم عرفة', 'خير الدعاء دعاء يوم عرفة، فأكثر فيه من قول: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير. أسأل الله أن يعتق رقابنا ورقابكم من النار، وأن يتقبّل منا ومنكم.', 'يوم عرفة'],
       adha: ['عيد أضحى مبارك', 'تقبّل الله منا ومنكم، وأعاد علينا وعليكم هذه الأيام المباركة بالخير واليُمن، وكتب للحجاج حجاً مبروراً وسعياً مشكوراً وذنباً مغفوراً، وجعل أيامكم عامرةً بذكر الله وشكره.', 'عيد الأضحى'],
-      jum: ['جمعة مباركة', 'في خير يوم طلعت عليه الشمس، لا تنسَ قراءة سورة الكهف، والإكثار من الصلاة على النبي ﷺ، وتحرَّ ساعة الإجابة في آخر ساعة بعد العصر، ولا تنسَنا من صالح دعائك.', 'الجمعة'] };
+      jum: ['جمعة طيبة', 'في خير يوم طلعت عليه الشمس، لا تنسَ قراءة سورة الكهف، والإكثار من الصلاة على النبي ﷺ، وتحرَّ ساعة الإجابة في آخر ساعة بعد العصر، ولا تنسَنا من صالح دعائك.', 'الجمعة'] };
     const OCT = [['ذهبي', '#02221f', '#0b4a46', '#f6e3a1', '#d4ad55', '#eeede6'], ['ليلي', '#0b1430', '#1d2c5e', '#f3e6b8', '#c9a962', '#e9ecf5'], ['عنّابي', '#2a0b14', '#5a1a2c', '#f6dcc0', '#d1a067', '#f5e9e6'], ['رملي', '#f7efdd', '#e5d2ab', '#7a5a1e', '#8d6a2b', '#3a2f1c'], ['أبيض', '#ffffff', '#f1ede4', '#1f5a4c', '#2f7d5b', '#263330']];
     const OCX = () => Object.assign({}, (window.skCfgAll && window.skCfgAll.occ) || {}); // نصوص المؤسس الافتراضية
     const ocTxt = k => { const U = store.get('sk-occtx', {}) || {}, X = OCX(); return { t: (U[k] && U[k].t) || (X[k] && X[k].t) || OCD[k][0], b: (U[k] && U[k].b) || (X[k] && X[k].b) || OCD[k][1] }; };
