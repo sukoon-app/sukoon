@@ -18,12 +18,13 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sidraapp"><meta name="twitter:title" content="سِدرة Sidra | رفيق عبادتك"><meta name="twitter:description" content="كل ما يعينك على ذكر الله والقرب منه، في مكان واحد."><meta name="twitter:image" content="https://sidraapp.com/og2.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sidraapp.com/#site","name":"سِدرة","alternateName":["سدرة","Sidra","sidraapp"],"url":"https://sidraapp.com/","inLanguage":"ar","sameAs":["https://x.com/sidraapp","https://www.instagram.com/6amx9","https://www.tiktok.com/@9zxn"],"description":"كل ما يعينك على ذكر الله والقرب منه، في مكان واحد."},{"@type":"WebApplication","name":"سدرة","url":"https://sidraapp.com/","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":["ar","en","ur"],"offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"},"image":"https://sidraapp.com/logo.jpg"}]}</script>
 <link rel="icon" href="icon.png">
-<script src="js/ui-pack.js" async></script>
+<script src="js/ui-pack4.js" async></script>
+<script src="js/ui-pack5.js" async></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <script>try{const S=JSON.parse(localStorage.getItem("sk-set")||"{}");if(S.skin){const q=String(S.skin).split(":");document.documentElement.dataset.skin=q[0];if(q[1])document.documentElement.dataset.tone=q[1];}if(S.zoom)document.documentElement.style.setProperty("--zoom",S.zoom);if(S.motion===0)document.documentElement.classList.add("still");if(S.lang&&S.lang!=="ar"){document.documentElement.lang=S.lang;document.documentElement.dir=["ur","fa"].includes(S.lang)?"rtl":"ltr"}}catch(e){}</script>
-<style>:root{--ui:"thmanyah Sans","IBM Plex Sans Arabic",system-ui,sans-serif;--uh:"thmanyah Sans","IBM Plex Sans Arabic",serif}[data-page=tasmee],.trv,.trsheet,#trsheet{--ui:"IBM Plex Sans Arabic",system-ui,sans-serif;--uh:Amiri,serif;font-family:var(--ui)}.qfx{font-family:"Sukoon Quran",Amiri,serif!important}
+<style>:root{--ui:"thmanyah Text","IBM Plex Sans Arabic",system-ui,sans-serif;--uh:"thmanyah Display",Amiri,serif}h1,h2,h3{font-family:var(--uh)}[data-page=tasmee],.trv,.trsheet,#trsheet{--ui:"IBM Plex Sans Arabic",system-ui,sans-serif;--uh:Amiri,serif;font-family:var(--ui)}.qfx{font-family:"Sukoon Quran",Amiri,serif!important}
 @font-face{font-family:"Sukoon Sch";src:url(fonts/scheherazade.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Sukoon Quran";src:url(fonts/kfgqpc-hafs.ttf) format("truetype");font-display:swap}@font-face{font-family:"Sukoon Quran Amiri";src:url(fonts/amiri-quran.woff2) format("woff2");font-display:swap}
 /* VOICE: quiet, reverent, unhurried — like the hush before recitation.
@@ -4587,8 +4588,8 @@ html:not(.still) body.mo .band[data-page] h2::before{transform-origin:right;anim
     const words = duaFor().split(' '); let line = '', y = 820; const lines = [];
     words.forEach(w => { const t = line ? line + ' ' + w : w; if (cx.measureText(t).width > 820) { lines.push(line); line = w; } else line = t; }); lines.push(line);
     lines.forEach(l => { cx.fillText(l, W / 2, y); y += 78; });
-    cx.fillStyle = MUTE; cx.font = '400 30px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; cx.fillText('نسأل الله أن يجعل هذا العمل سبباً في نشر القرآن،', W / 2, 1110); cx.fillText('وأن يكتب الأجر لكل من ساهم في نشره', W / 2, 1156);
-    cx.direction = 'ltr'; cx.fillStyle = GOLD; cx.font = '500 32px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; cx.fillText('Instagram @6amx9  ·  TikTok @9zxn  ·  X @sidraapp', W / 2, 1210);
+    cx.fillStyle = MUTE; cx.font = '400 30px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; cx.fillText('نسأل الله أن يجعل هذا العمل سبباً في نشر القرآن،', W / 2, 1110); cx.fillText('وأن يكتب الأجر لكل من ساهم في نشره', W / 2, 1156);
+    cx.direction = 'ltr'; cx.fillStyle = GOLD; cx.font = '500 32px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; cx.fillText('Instagram @6amx9  ·  TikTok @9zxn  ·  X @sidraapp', W / 2, 1210);
   };
   new MutationObserver(() => setTimeout(draw, 30)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-skin'] });;
   logo.onload = draw; (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => Promise.all([document.fonts && document.fonts.load('700 40px Amiri'), document.fonts && document.fonts.load('400 40px Amiri')])).then(draw, draw);
@@ -4635,7 +4636,7 @@ html:not(.still) body.mo .band[data-page] h2::before{transform-origin:right;anim
     x.direction = 'rtl'; x.textAlign = 'center'; x.fillStyle = '#c9b27c'; x.font = '700 58px Amiri, serif'; x.fillText('دعاء للوطن', W / 2, 360);
     x.fillStyle = '#eeede6'; x.font = '400 36px Amiri, serif'; let y = 450;
     watan.forEach(t => { let line = ''; const ls = []; t.split(' ').forEach(w => { const tt = line ? line + ' ' + w : w; if (x.measureText(tt).width > 860) { ls.push(line); line = w; } else line = tt; }); ls.push(line); ls.forEach(l => { x.fillText(l, W / 2, y); y += 56; }); y += 30; });
-    x.direction = 'ltr'; x.fillStyle = '#c9b27c'; x.font = '500 30px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText('Instagram @6amx9  ·  TikTok @9zxn  ·  X @sidraapp', W / 2, H - 100);
+    x.direction = 'ltr'; x.fillStyle = '#c9b27c'; x.font = '500 30px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText('Instagram @6amx9  ·  TikTok @9zxn  ·  X @sidraapp', W / 2, H - 100);
     st.textContent = 'جاري التجهيز…';
     try { const blob = await new Promise(r => c.toBlob(r, 'image/png')); await downloads.save({ filename: 'سدرة - دعاء للوطن.png', data: blob }); st.textContent = 'تم، الله يحفظ بلادنا'; }
     catch (err) { st.textContent = err && err.code === 'declined' ? 'تم الإلغاء' : 'صار خطأ، جرب مرة ثانية'; }
@@ -4854,8 +4855,8 @@ html:not(.still) body.mo .band[data-page] h2::before{transform-origin:right;anim
     const wrap = () => { x.font = `${isQ ? 400 : 700} ${fs}px ${fam}`; ls = []; let line = ''; txt.split(' ').forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > 860) { ls.push(line); line = w; } else line = t; }); ls.push(line); };
     wrap(); while (ls.length * fs * 1.9 > 680 && fs > 28) { fs -= 2; wrap(); }
     x.fillStyle = '#eeede6'; let y = 470 + (680 - ls.length * fs * 1.9) / 2; ls.forEach(l => { x.fillText(l, W / 2, y); y += fs * 1.9; });
-    x.fillStyle = '#a9bcb7'; x.font = '400 32px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText($('dsrc').textContent, W / 2, 1180);
-    x.direction = 'ltr'; x.fillStyle = '#c9b27c'; x.font = '500 30px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText('Instagram @6amx9  ·  TikTok @9zxn  ·  X @sidraapp', W / 2, H - 100);
+    x.fillStyle = '#a9bcb7'; x.font = '400 32px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText($('dsrc').textContent, W / 2, 1180);
+    x.direction = 'ltr'; x.fillStyle = '#c9b27c'; x.font = '500 30px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText('Instagram @6amx9  ·  TikTok @9zxn  ·  X @sidraapp', W / 2, H - 100);
     st.textContent = 'جاري التجهيز…';
     try { const blob = await new Promise(r => c.toBlob(r, 'image/png')); await downloads.save({ filename: 'سدرة - دعاء اليوم.png', data: blob }); st.textContent = 'تم، الله يكتب أجرك'; }
     catch (err) { st.textContent = err && err.code === 'declined' ? 'تم الإلغاء' : 'صار خطأ، جرب مرة ثانية'; }
@@ -4893,8 +4894,8 @@ html:not(.still) body.mo .band[data-page] h2::before{transform-origin:right;anim
     const wrap = () => { x.font = `${isQ ? 400 : 700} ${fs}px ${fam}`; ls = []; let line = ''; txt.split(' ').forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > 860) { ls.push(line); line = w; } else line = t; }); ls.push(line); };
     wrap(); while (ls.length * fs * 1.9 > 680 && fs > 28) { fs -= 2; wrap(); }
     x.fillStyle = '#eeede6'; let y = 470 + (680 - ls.length * fs * 1.9) / 2; ls.forEach(l => { x.fillText(l, W / 2, y); y += fs * 1.9; });
-    x.fillStyle = '#a9bcb7'; x.font = '400 32px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText(src, W / 2, 1180);
-    x.direction = 'ltr'; x.fillStyle = '#c9b27c'; x.font = '500 30px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText('Instagram @6amx9  ·  TikTok @9zxn  ·  X @sidraapp', W / 2, H - 100);
+    x.fillStyle = '#a9bcb7'; x.font = '400 32px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText(src, W / 2, 1180);
+    x.direction = 'ltr'; x.fillStyle = '#c9b27c'; x.font = '500 30px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText('Instagram @6amx9  ·  TikTok @9zxn  ·  X @sidraapp', W / 2, H - 100);
     return new Promise(r => c.toBlob(r, 'image/png'));
   };
   $('hnext').addEventListener('click', () => { if (!D) return; hIdx++; showH(); });
@@ -5951,22 +5952,22 @@ html:not(.still) body.mo .band[data-page] h2::before{transform-origin:right;anim
     if (lay === 'arch') { const aw = W - 2 * m * 1.6, ax = (W - aw) / 2, at = m * 2.2, ab = H - m * 1.6, r = aw / 2; x.strokeStyle = th.gold + 'cc'; x.lineWidth = 3; const pth = ins => { x.beginPath(); x.moveTo(ax + ins, ab - ins); x.lineTo(ax + ins, at + r * .9); x.quadraticCurveTo(ax + ins, at + ins, W / 2, at + ins - r * .1); x.quadraticCurveTo(ax + aw - ins, at + ins, ax + aw - ins, at + r * .9); x.lineTo(ax + aw - ins, ab - ins); x.closePath(); }; pth(0); x.stroke(); x.lineWidth = 1.2; x.strokeStyle = th.gold + '77'; pth(16); x.stroke(); star(x, W / 2, at - r * .1 - 4, 20, th.gold); T0 = at + r * .35; L0 = ax + 30; R0 = ax + aw - 30; B0 = ab - 20; }
     const top = T0 + (wide ? H * .04 : H * .03); x.direction = 'rtl'; const AL = SU.al === 'right' ? 'right' : 'center', CX = AL === 'right' ? R0 - 40 : W / 2;
     x.textAlign = 'center';
-    if (SU.xlogo) { x.fillStyle = th.gold; x.font = `700 ${wide ? 54 : 60}px Amiri, serif`; x.fillText('سِدرة', W / 2, top + 50); x.font = '600 18px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.direction = 'ltr'; x.fillStyle = th.mute; x.fillText('S I D R A', W / 2, top + 80); x.direction = 'rtl'; }
+    if (SU.xlogo) { x.fillStyle = th.gold; x.font = `700 ${wide ? 54 : 60}px Amiri, serif`; x.fillText('سِدرة', W / 2, top + 50); x.font = '600 18px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.direction = 'ltr'; x.fillStyle = th.mute; x.fillText('S I D R A', W / 2, top + 80); x.direction = 'rtl'; }
     if (!c) { x.fillStyle = th.mute; x.font = '400 40px Amiri, serif'; x.fillText('جاري التحميل…', W / 2, H / 2); return; }
     const nm = SU.name.trim(), nameLine = nm ? `${PRE[SU.pre] ? PRE[SU.pre] + ' ' : ''}${nm}` : '';
     const hY = B0 - 34, nY = (SU.xh ? hY : B0 - 10) - (wide ? 62 : 80), sY = (nameLine ? nY : (SU.xh ? hY : B0 - 10)) - (wide ? 70 : 86), bottom = sY - ((SU.xsrc && c.src) ? 40 : -40);
     let y0 = top + (SU.xlogo ? (wide ? 120 : 140) : 30);
     if (c.title && SU.xttl) { x.textAlign = AL; x.fillStyle = th.gold; x.font = `700 ${wide ? 44 : 50}px Amiri, serif`; x.fillText(c.title, CX, y0 + 20); y0 += wide ? 70 : 90; }
     const boxH = bottom - y0, maxW = (R0 - L0) - (wide ? 200 : 100);
-    const fq = SU.font === 'quran' || (SU.font === 'auto' && c.q), fam = SU.font === 'plex' ? '"thmanyah Sans", "IBM Plex Sans Arabic", sans-serif' : fq ? '"Sukoon Quran", Amiri, serif' : 'Amiri, serif', wt = SU.font === 'plex' ? 500 : fq ? 400 : 700, LH = (fq ? 2.0 : 1.8) * (SU.lh || 100) / 100;
+    const fq = SU.font === 'quran' || (SU.font === 'auto' && c.q), fam = SU.font === 'plex' ? '"thmanyah Text", "IBM Plex Sans Arabic", sans-serif' : fq ? '"Sukoon Quran", Amiri, serif' : 'Amiri, serif', wt = SU.font === 'plex' ? 500 : fq ? 400 : 700, LH = (fq ? 2.0 : 1.8) * (SU.lh || 100) / 100;
     let fs = Math.round((wide ? 84 : H > 1500 ? 100 : H > 1200 ? 88 : 80) * SU.fs / 100), ls = [];
     const wrap = () => { x.font = `${wt} ${fs}px ${fam}`; ls = []; c.txt.split('\n').forEach(par => { let line = ''; par.split(' ').forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { ls.push(line); line = w; } else line = t; }); ls.push(line); }); };
     wrap(); while (ls.length * fs * LH > boxH && fs > 22) { fs -= 2; wrap(); }
     x.textAlign = AL; x.fillStyle = th.ink; let y = y0 + (boxH - ls.length * fs * LH) / 2 + fs * 1.1; ls.forEach(l => { x.fillText(l, CX, y); y += fs * LH; });
     x.textAlign = 'center';
-    if (SU.xsrc && c.src) { x.fillStyle = th.mute; x.font = '400 32px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText(c.src, W / 2, sY); }
+    if (SU.xsrc && c.src) { x.fillStyle = th.mute; x.font = '400 32px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText(c.src, W / 2, sY); }
     if (nameLine) { x.fillStyle = th.gold; x.font = `700 ${wide ? 44 : 50}px Amiri, serif`; x.fillText(nameLine, W / 2, nY); }
-    if (SU.xh) { x.direction = 'ltr'; x.fillStyle = (lay === 'band' ? th.a : th.gold) + 'cc'; x.font = '500 26px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText('sidraapp.com  ·  @6amx9  ·  @9zxn', W / 2, lay === 'band' ? H - Math.min(W, H) * .045 + 9 : hY); }
+    if (SU.xh) { x.direction = 'ltr'; x.fillStyle = (lay === 'band' ? th.a : th.gold) + 'cc'; x.font = '500 26px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText('sidraapp.com  ·  @6amx9  ·  @9zxn', W / 2, lay === 'band' ? H - Math.min(W, H) * .045 + 9 : hY); }
   };
   let suFonts = null;
   const suFontsReady = () => suFonts || (suFonts = document.fonts ? Promise.all(['700 40px Amiri', '400 40px Amiri', '40px "Sukoon Quran"', '500 20px "IBM Plex Sans Arabic"'].map(f => document.fonts.load(f).catch(() => {}))) : Promise.resolve());
@@ -7389,11 +7390,13 @@ html:not(.still) body.mo .band[data-page] h2::before{transform-origin:right;anim
     document.body.appendChild(w); requestAnimationFrame(() => w.classList.add('on')); window.__lgShown = 1;
     const close = () => { w.classList.remove('on'); setTimeout(() => w.remove(), 300); };
     w.addEventListener('click', e => { const b = e.target.closest('[data-plb]'); if (b) { close(); onBtn && onBtn(b.dataset.plb); return; } if (e.target === w || e.target.closest('[data-plx]')) close(); }); return true; };
+  // بطاقة بلس للزائر: مرتين في اليوم بالكثير، وبينهم ٣ ساعات
+  const plSeen = () => { const o = ls.get('sukoon-plday'); return !!(o && o.d === today() && (o.n >= 2 || Date.now() - o.t < 108e5)); };
   const launch = () => { if (document.querySelector('#spl,.nwpop') || (window.__nwShown !== 1 && window.skNwBusy && window.skNwBusy()) || document.hidden || document.body.style.overflow === 'hidden' || document.querySelector('.bxp,.mbs,.gfv,.crpop,.stkpop,.annpop,.sheet.open') || document.documentElement.classList.contains('kidmode')) return; if (location.hash && !/^#\/?(home)?$/.test(location.hash)) return; if (window.skPopOff && window.skPopOff.plus) return; const st = state();
     if (st === 'member') { const W = ls.get(WLK) || []; if (W.includes(U().id)) return; if (pop(`<small class="plk">أهلاً فيك</small><h3>صرت عضو في سِدرة بلس</h3><p>عضويتك تفعّلت مجاناً. تقدّمك صار محفوظ ومتزامن بين أجهزتك، وكل مزايا بلس الجديدة بتوصلك أول بأول.</p><ul class="plfl"><li>مزامنة ونسخة احتياطية تلقائية</li><li>لوحة شخصية تجمع ختمتك وتسميعك ومفضلتك</li><li>تكمّل من أي جهاز</li></ul><div class="row"><button type="button" class="dl" data-plb="dash">افتح لوحتي</button><button type="button" class="dl ghost" data-plb="x">تمام</button></div>`, k => { if (k === 'dash') location.hash = '#/plus'; })) { W.push(U().id); ls.set(WLK, W.slice(-10)); } return; }
-    if (st !== 'guest' || +ls.get(ANK) > Date.now() - 20 * 36e5 && +ls.get(ANK) > Date.parse('2026-12-29T09:00:00Z')) return;
+    if (st !== 'guest' || plSeen()) return;
     const pI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`, pF = [...FEATT, ...FEATM.slice(0, 2), ['محفوظ معك', 'تقدّمك في كل أجهزتك', '<path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.3A4.5 4.5 0 0 1 17 18z"/><path d="M9.5 13.5l2 2 3.500-3.500"/>']];
-    if (pop(`<div class="pjt"><small>${PLOGO(26)}سِدرة بلس</small><h3>اثبت على وردك، وكل خطوة لك محفوظة</h3><p>أكثر من ٢٠ ميزة تنفتح لك أول ما تسجّل.</p></div><div class="pjc"><i>${pI('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>')}</i><div><b>اسمك هنا${pI(FEATT[0][2]).replace('<svg', '<svg width="20" height="20"')}</b><span>عضو موثّق في سِدرة</span></div><em><b>١</b>يوم متواصل</em></div><ul class="pjg">${pF.map(x => `<li>${pI(x[2])}<b>${x[0]}</b><small>${x[1]}</small></li>`).join('')}</ul><div class="pjf"><button type="button" class="dl" data-plb="join">انضم مجاناً</button><div><button type="button" class="alink" data-plb="in">عندي حساب</button><button type="button" class="alink" data-plb="more">كل المزايا</button></div><p>مجانية بالكامل، بدون بطاقة دفع</p></div>`, k => { if (k === 'join') openAcct(true); else if (k === 'in') openAcct(false); else if (k === 'more') location.hash = '#/plus'; })) { const w = document.querySelector('.plpop'); w && w.classList.add('pljn'); ls.set(ANK, Date.now()); } };
+    if (pop(`<div class="pjt"><small>${PLOGO(26)}سِدرة بلس</small><h3>اثبت على وردك، وكل خطوة لك محفوظة</h3><p>أكثر من ٢٠ ميزة تنفتح لك أول ما تسجّل.</p></div><div class="pjc"><i>${pI('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>')}</i><div><b>اسمك هنا${pI(FEATT[0][2]).replace('<svg', '<svg width="20" height="20"')}</b><span>عضو موثّق في سِدرة</span></div><em><b>١</b>يوم متواصل</em></div><ul class="pjg">${pF.map(x => `<li>${pI(x[2])}<b>${x[0]}</b><small>${x[1]}</small></li>`).join('')}</ul><div class="pjf"><button type="button" class="dl" data-plb="join">انضم مجاناً</button><div><button type="button" class="alink" data-plb="in">عندي حساب</button><button type="button" class="alink" data-plb="more">كل المزايا</button></div><p>مجانية بالكامل، بدون بطاقة دفع</p></div>`, k => { if (k === 'join') openAcct(true); else if (k === 'in') openAcct(false); else if (k === 'more') location.hash = '#/plus'; })) { const w = document.querySelector('.plpop'); w && w.classList.add('pljn'); ls.set(ANK, Date.now()); { const o = ls.get('sukoon-plday'), d = today(); ls.set('sukoon-plday', { d, n: o && o.d === d ? o.n + 1 : 1, t: Date.now() }); } } };
   document.addEventListener('click', async e => { const t = e.target; if (!(t.closest && t.closest('#plhome,#plpage'))) return; const stEl = (t.closest('.plcard,.plbox') || document).querySelector('[data-plst]'); const say = m => { if (stEl) stEl.textContent = m; };
     if (t.closest('[data-pljoin]')) return openAcct(true); if (t.closest('[data-pllogin]')) return openAcct(false); if (t.closest('[data-placct]')) return openAcct(false);
     if (t.closest('[data-plcheck]')) { say('لحظة…'); await refresh(); upd(); if (!member()) say('للحين ما تأكد البريد. افتح الرابط اللي في رسالتك وجرّب مرة ثانية.'); return; }
@@ -9138,14 +9141,14 @@ html:not(.still) body.mo .band[data-page] h2::before{transform-origin:right;anim
       const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
       x.fillStyle = bg; x.fillRect(0, 0, W, H); const gl = x.createRadialGradient(W / 2, 520, 60, W / 2, 520, 760); gl.addColorStop(0, mix(bg, gold, .22)); gl.addColorStop(1, bg); x.fillStyle = gl; x.fillRect(0, 0, W, H);
       try { await document.fonts.ready; } catch {}
-      x.textAlign = 'center'; x.direction = 'rtl'; x.fillStyle = gold; x.font = '700 104px Amiri, serif'; x.fillText('سدرة', W / 2, 170); x.fillStyle = ink; x.globalAlpha = .82; x.font = '500 36px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText('امسح الباركود وادخل الموقع', W / 2, 232); x.globalAlpha = 1;
+      x.textAlign = 'center'; x.direction = 'rtl'; x.fillStyle = gold; x.font = '700 104px Amiri, serif'; x.fillText('سدرة', W / 2, 170); x.fillStyle = ink; x.globalAlpha = .82; x.font = '500 36px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText('امسح الباركود وادخل الموقع', W / 2, 232); x.globalAlpha = 1;
       const P = 780, px = (W - P) / 2, py = 290; x.save(); x.shadowColor = 'rgba(0,0,0,.28)'; x.shadowBlur = 40; x.shadowOffsetY = 14; x.fillStyle = plate; rr(x, px, py, P, P, 56); x.fill(); x.restore(); x.strokeStyle = gold; x.lineWidth = 4; rr(x, px - 14, py - 14, P + 28, P + 28, 66); x.stroke();
       const pad = 54, cs = (P - pad * 2) / n, ox = px + pad, oy = py + pad; const lg = Math.ceil(n * .22) | 1, l0 = (n - lg) / 2, l1 = l0 + lg;
       const eye = (r, cc) => r < 7 && cc < 7 || r < 7 && cc >= n - 7 || r >= n - 7 && cc < 7; x.fillStyle = dark;
       for (let r = 0; r < n; r++) for (let cc = 0; cc < n; cc++) { if (!q.isDark(r, cc) || eye(r, cc)) continue; if (r >= l0 - .5 && r < l1 + .5 && cc >= l0 - .5 && cc < l1 + .5) continue; rr(x, ox + cc * cs + cs * .08, oy + r * cs + cs * .08, cs * .84, cs * .84, cs * .34); x.fill(); }
       [[0, 0], [0, n - 7], [n - 7, 0]].forEach(([r, cc]) => { const X = ox + cc * cs, Y = oy + r * cs; x.fillStyle = dark; rr(x, X, Y, cs * 7, cs * 7, cs * 2); x.fill(); x.fillStyle = plate; rr(x, X + cs, Y + cs, cs * 5, cs * 5, cs * 1.5); x.fill(); x.fillStyle = dark; rr(x, X + cs * 2, Y + cs * 2, cs * 3, cs * 3, cs * 1); x.fill(); });
       const im = await getLogo(); const L = lg * cs, lx = ox + l0 * cs, ly = oy + l0 * cs; x.fillStyle = plate; rr(x, lx - cs * .4, ly - cs * .4, L + cs * .8, L + cs * .8, L * .3); x.fill(); if (im) { x.save(); rr(x, lx + cs * .3, ly + cs * .3, L - cs * .6, L - cs * .6, L * .26); x.clip(); x.drawImage(im, lx + cs * .3, ly + cs * .3, L - cs * .6, L - cs * .6); x.restore(); }
-      x.fillStyle = gold; x.font = '600 46px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.direction = 'ltr'; x.fillText('sidraapp.com', W / 2, py + P + 118); x.direction = 'rtl'; x.fillStyle = ink; x.globalAlpha = .7; x.font = '400 30px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText('القرآن · الأذكار · مواقيت الصلاة · ترتيل', W / 2, py + P + 176); x.globalAlpha = 1;
+      x.fillStyle = gold; x.font = '600 46px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.direction = 'ltr'; x.fillText('sidraapp.com', W / 2, py + P + 118); x.direction = 'rtl'; x.fillStyle = ink; x.globalAlpha = .7; x.font = '400 30px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText('القرآن · الأذكار · مواقيت الصلاة · ترتيل', W / 2, py + P + 176); x.globalAlpha = 1;
       return c; };
     const show = async () => { const img = $('qrimg'); if (!img) return; const url = ($('slink') && $('slink').value) || SITE; const key = url + '|' + css('--bg') + css('--gold') + css('--ink'); if (key === QU && QC) return; QU = key; try { QC = await draw(url); img.src = QC.toDataURL('image/png'); } catch { img.alt = 'ما قدرنا نجهّز الباركود، تأكد من الاتصال'; } };
     const blob = () => new Promise(res => QC.toBlob(res, 'image/png'));
@@ -9312,7 +9315,7 @@ html:not(.still) body.mo .band[data-page] h2::before{transform-origin:right;anim
       catch { toast('ما انحفظ، جرّب مرة ثانية'); } b.disabled = false; });
     // ---------- share a post as an image (theme colours) ----------
     const shareImg = async p => { toast('نجهّز الصورة…'); try { const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim(); const bg = css('--bg') || '#022b2a', ink = css('--ink') || '#f3eee3', gold = css('--gold') || '#c9b27c';
-        const W = 1080, c = document.createElement('canvas'), x = c.getContext('2d'); try { await document.fonts.ready; } catch {} const F = (w, z) => `${w} ${z}px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif`;
+        const W = 1080, c = document.createElement('canvas'), x = c.getContext('2d'); try { await document.fonts.ready; } catch {} const F = (w, z) => `${w} ${z}px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif`;
         x.font = F(500, 46); const lines = []; String(p.body || '').split(/\n+/).forEach(par => { const words = par.replace(/\s+/g, ' ').trim().split(' ').filter(Boolean); let ln = ''; for (const w of words) { const t = ln ? ln + ' ' + w : w; if (x.measureText(t).width > W - 200 && ln) { lines.push(ln); ln = w; } else ln = t; } if (ln) lines.push(ln); }); const L = lines.slice(0, 16); if (lines.length > 16) L[15] += ' …';
         const H = Math.max(900, 430 + L.length * 74); c.width = W; c.height = H; x.fillStyle = bg; x.fillRect(0, 0, W, H); const g = x.createRadialGradient(W / 2, 0, 50, W / 2, 0, H); g.addColorStop(0, 'rgba(201,178,124,.18)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
         x.strokeStyle = gold; x.globalAlpha = .55; x.lineWidth = 3; x.strokeRect(40, 40, W - 80, H - 80); x.globalAlpha = 1; x.direction = 'rtl'; x.textAlign = 'right';
@@ -9917,12 +9920,12 @@ self.onmessage = async e => { const m = e.data;
     x.direction = 'rtl'; x.textAlign = 'center'; x.fillStyle = '#e6cf98'; x.font = '700 64px Amiri, serif'; x.fillText('خَتمة', W / 2, 350);
     x.fillStyle = '#eeede6'; x.font = '700 70px Amiri, serif'; x.fillText('أتممتُ ختمة القرآن الكريم', W / 2, 590);
     if (name) { x.fillStyle = '#e6cf98'; x.font = '700 52px Amiri, serif'; x.fillText(name, W / 2, 680); }
-    x.fillStyle = '#a9bcb7'; x.font = '400 34px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText(st && st !== en ? `من ${hijri(st)} إلى ${hijri(en)}` : hijri(en), W / 2, name ? 750 : 690);
+    x.fillStyle = '#a9bcb7'; x.font = '400 34px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText(st && st !== en ? `من ${hijri(st)} إلى ${hijri(en)}` : hijri(en), W / 2, name ? 750 : 690);
     x.fillStyle = 'rgba(201,178,124,.7)'; x.fillRect(W / 2 - 60, 820, 120, 3);
     x.fillStyle = '#fffaf0'; x.font = '400 50px "Sukoon Quran", Amiri, serif'; x.fillText('رَبَّنَا تَقَبَّلۡ مِنَّآۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلۡعَلِيمُ', W / 2, 935);
-    x.fillStyle = '#a9bcb7'; x.font = '400 28px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText('سورة البقرة · الآية ١٢٧', W / 2, 995);
+    x.fillStyle = '#a9bcb7'; x.font = '400 28px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText('سورة البقرة · الآية ١٢٧', W / 2, 995);
     x.fillStyle = '#eeede6'; x.font = '400 38px Amiri, serif'; x.fillText('اللهم اجعل القرآن العظيم ربيع قلوبنا ونور صدورنا', W / 2, 1100);
-    x.direction = 'ltr'; x.fillStyle = '#c9b27c'; x.font = '500 28px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText('سدرة · sidraapp.com', W / 2, H - 110);
+    x.direction = 'ltr'; x.fillStyle = '#c9b27c'; x.font = '500 28px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText('سدرة · sidraapp.com', W / 2, H - 110);
     return c; };
   window.kCardUI = (box, st) => { box.insertAdjacentHTML('beforeend', `<div class="kshare"><input type="text" id="kcname" maxlength="30" placeholder="اسمك على البطاقة (اختياري)"><div id="kcprev"></div><div class="row"><button type="button" class="dl" id="kcshare">مشاركة بطاقة الختمة</button><button type="button" class="dl ghost" id="kcsave">حفظ الصورة</button></div><p class="status" id="kcst" aria-live="polite"></p><small style="color:var(--mute)">بطاقة شخصية للفرح بإتمام الختمة، بدون أرقام ولا مقارنات.</small></div>`);
     const en = today(); const draw = async () => { const c = await kCard($('kcname').value.trim(), st, en); c.style.cssText = ''; $('kcprev').innerHTML = ''; $('kcprev').appendChild(c); return c; };
@@ -9951,17 +9954,17 @@ self.onmessage = async e => { const m = e.data;
     x.strokeStyle = 'rgba(201,178,124,.55)'; x.lineWidth = 3; x.strokeRect(40, 40, W - 80, H - 80); x.strokeStyle = 'rgba(201,178,124,.25)'; x.strokeRect(54, 54, W - 108, H - 108);
     // arc ornament
     x.direction = 'rtl'; x.textAlign = 'center'; x.fillStyle = '#c9b27c'; x.font = '700 92px Amiri, serif'; x.fillText('مواقيت الصلاة', W / 2, 250);
-    x.fillStyle = '#eeede6'; x.font = '600 44px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText(CITY[0], W / 2, 330);
+    x.fillStyle = '#eeede6'; x.font = '600 44px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText(CITY[0], W / 2, 330);
     const hd = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: ZONE }).format(new Date());
-    x.fillStyle = 'rgba(238,237,230,.7)'; x.font = '500 34px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText(hd, W / 2, 392);
+    x.fillStyle = 'rgba(238,237,230,.7)'; x.font = '500 34px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText(hd, W / 2, 392);
     x.strokeStyle = 'rgba(201,178,124,.5)'; x.lineWidth = 2; x.beginPath(); x.moveTo(W / 2 - 160, 432); x.lineTo(W / 2 + 160, 432); x.stroke(); x.fillStyle = '#c9b27c'; x.beginPath(); x.arc(W / 2, 432, 6, 0, 7); x.fill();
     const IQm = { fajr: 25, dhuhr: 20, asr: 20, maghrib: 10, isha: 20 };
     PN6.forEach(([k, nm], i) => { const y = 520 + i * 118; x.fillStyle = 'rgba(255,255,255,.05)'; x.beginPath(); x.roundRect(110, y - 70, W - 220, 98, 26); x.fill(); x.strokeStyle = 'rgba(201,178,124,.25)'; x.lineWidth = 2; x.stroke();
       x.textAlign = 'right'; x.fillStyle = '#eeede6'; x.font = '700 50px Amiri, serif'; x.fillText(nm, W - 150, y);
-      x.textAlign = 'left'; x.fillStyle = '#c9b27c'; x.font = '700 48px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText(hm(T[k]), 150, y);
-      if (IQm[k]) { x.textAlign = 'center'; x.fillStyle = 'rgba(238,237,230,.55)'; x.font = '500 28px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText(`الإقامة ${hm(T[k] + IQm[k] / 60)}`, W / 2, y - 6); } });
+      x.textAlign = 'left'; x.fillStyle = '#c9b27c'; x.font = '700 48px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText(hm(T[k]), 150, y);
+      if (IQm[k]) { x.textAlign = 'center'; x.fillStyle = 'rgba(238,237,230,.55)'; x.font = '500 28px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText(`الإقامة ${hm(T[k] + IQm[k] / 60)}`, W / 2, y - 6); } });
     x.textAlign = 'center'; x.fillStyle = 'rgba(238,237,230,.8)'; x.font = '400 36px Amiri, serif'; x.fillText('«إن الصلاة كانت على المؤمنين كتاباً موقوتاً»', W / 2, 1230);
-    x.fillStyle = '#c9b27c'; x.font = '700 32px "thmanyah Sans", "IBM Plex Sans Arabic", sans-serif'; x.fillText('سدرة · ' + SITE.replace(/^https?:\/\//, '').replace(/\/$/, ''), W / 2, 1290);
+    x.fillStyle = '#c9b27c'; x.font = '700 32px "thmanyah Text", "IBM Plex Sans Arabic", sans-serif'; x.fillText('سدرة · ' + SITE.replace(/^https?:\/\//, '').replace(/\/$/, ''), W / 2, 1290);
     return await new Promise(r => c.toBlob(r, 'image/png')); };
   $('ptshare').addEventListener('click', async () => { if (!ptT) return; const btn = $('ptshare'), t0 = btn.innerHTML; btn.disabled = true;
     const txt = `مواقيت الصلاة في ${CITY[0]}\n${PN6.map(([k, nm]) => `${nm}: ${hm(ptT[k])}`).join('\n')}\n\nمن موقع سدرة: ${window.skHere()}`;
@@ -10058,7 +10061,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1798532411'; let pend = false;
+  const BUILD = '1798532922'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   // زر التحديث آخر كل صفحة: يقارن نسختك بالمنشورة ثم ينزّل الأحدث
@@ -13750,11 +13753,11 @@ self.onmessage = async e => { const m = e.data;
       // قوس علوي
       g.beginPath(); g.moveTo(240, 330); g.quadraticCurveTo(W / 2, 120, W - 240, 330); g.lineWidth = 3; g.stroke(); g.fillStyle = th[4]; g.beginPath(); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 - Math.PI / 2, r = i % 2 ? 9 : 22; g.lineTo(W / 2 + r * Math.cos(a), 205 + r * Math.sin(a)); } g.closePath(); g.fill();
       g.textAlign = 'center'; g.direction = 'rtl'; g.fillStyle = gg; let tfs = 112; g.font = `700 ${tfs}px Amiri, serif`; while (g.measureText(ttl).width > W - 260 && tfs > 60) { tfs -= 4; g.font = `700 ${tfs}px Amiri, serif`; } g.fillText(ttl, W / 2, 440);
-      let fs = 46, L; const wrap = () => { g.font = `500 ${fs}px "thmanyah Sans", "IBM Plex Sans Arabic", system-ui, sans-serif`; L = []; body.split('\n').forEach(p => { let line = ''; p.split(/\s+/).forEach(w => { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > W - 280 && line) { L.push(line); line = w; } else line = t; }); if (line) L.push(line); }); };
+      let fs = 46, L; const wrap = () => { g.font = `500 ${fs}px "thmanyah Text", "IBM Plex Sans Arabic", system-ui, sans-serif`; L = []; body.split('\n').forEach(p => { let line = ''; p.split(/\s+/).forEach(w => { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > W - 280 && line) { L.push(line); line = w; } else line = t; }); if (line) L.push(line); }); };
       const maxH = nm ? 560 : 660; wrap(); while (L.length * fs * 1.7 > maxH && fs > 26) { fs -= 2; wrap(); }
       g.fillStyle = th[5]; let y = 540 + fs; L.forEach(l => { g.fillText(l, W / 2, y); y += fs * 1.7; });
       if (nm) { g.fillStyle = th[4]; g.font = '700 50px Amiri, serif'; g.fillText(nm, W / 2, Math.max(y + 60, H - 240)); }
-      g.fillStyle = th[5] + 'aa'; g.font = '500 28px "thmanyah Sans", "IBM Plex Sans Arabic", system-ui, sans-serif'; g.fillText('sidraapp.com · سِدرة', W / 2, H - 118); };
+      g.fillStyle = th[5] + 'aa'; g.font = '500 28px "thmanyah Text", "IBM Plex Sans Arabic", system-ui, sans-serif'; g.fillText('sidraapp.com · سِدرة', W / 2, H - 118); };
     const saveU = () => { const U = store.get('sk-occtx', {}) || {}; U[ok] = { t: $('occt').value.trim(), b: $('occb').value.trim() }; store.set('sk-occtx', U); };
     document.addEventListener('click', async e => { const b = e.target.closest('[data-occ]'); if (b) { ok = b.dataset.occ; document.querySelectorAll('[data-occ]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); fillOC(); drawOC(); return; }
       const tb = e.target.closest('[data-octh]'); if (tb) { oth = +tb.dataset.octh; store.set('sk-octh', oth); fillOC(); drawOC(); return; }
