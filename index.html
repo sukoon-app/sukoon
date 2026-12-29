@@ -3086,6 +3086,8 @@ body[data-pg="home"] .socc.top .hhtop{position:static;margin:0 0 10px}.socc.top{
 @media(min-width:800px){.socc.top>.sq{margin-inline:0}}
 body[data-pg="home"] .socc.top>.hhtop{display:flex;background:none;padding:0;border-radius:0;margin:0 0 10px}.socc.top .sq nav{display:flex}.socc.top .sq nav a{flex:1 1 auto;padding:0 7px}
 .lvs.sh,.lvb:not(.lvpen){background:var(--bg2);color:var(--ink);border-color:var(--gold)}.lvs label{color:var(--mute)}.lvs :is(textarea,select,input:not([type=checkbox])){background:var(--bg);color:var(--ink);border-color:var(--line)}.lvs button:not(.p):not(.d){border-color:var(--line)}
+.socc.top .sq nav{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.socc.top .sq nav a{flex-direction:column;gap:3px;padding:7px 2px 6px;min-width:0}.socc.top .sq nav bdi{white-space:nowrap;flex:none;line-height:1.3;font-size:min(12.5px,3.1vw)}
+.hmgl{width:calc(100vw / var(--zoom,1))!important}.wst{margin-inline:calc(50% - var(--cw,100vw)/var(--zoom,1)/2)!important}
 /* ===== سِدرة المتحركة: الواجهة السينمائية ===== */
 body[data-pg="home"] .hmhero{max-width:none;width:100%;margin:0!important;min-height:min(640px,calc(100svh - 236px));padding:56px 0 26px;justify-content:flex-end;align-items:flex-start;text-align:start;position:relative;isolation:isolate}
 body[data-pg="home"] .hmhero>*{animation:none;position:relative;z-index:2;max-width:100%}
@@ -10095,7 +10097,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1798535883'; let pend = false;
+  const BUILD = '1798536306'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   // زر التحديث آخر كل صفحة: يقارن نسختك بالمنشورة ثم ينزّل الأحدث
