@@ -26,7 +26,7 @@
 <script>try{const S=JSON.parse(localStorage.getItem("sk-set")||"{}");if(S.skin){const q=String(S.skin).split(":");document.documentElement.dataset.skin=q[0];if(q[1])document.documentElement.dataset.tone=q[1];}if(S.zoom)document.documentElement.style.setProperty("--zoom",S.zoom);if(S.motion===0)document.documentElement.classList.add("still");if(S.lang&&S.lang!=="ar"){document.documentElement.lang=S.lang;document.documentElement.dir=["ur","fa"].includes(S.lang)?"rtl":"ltr"}}catch(e){}</script>
 <style>:root{--ui:"thmanyah Text","IBM Plex Sans Arabic",system-ui,sans-serif;--uh:"thmanyah Display",Amiri,serif}h1,h2,h3{font-family:var(--uh)}[data-page=tasmee],.trv,.trsheet,#trsheet{--ui:"IBM Plex Sans Arabic",system-ui,sans-serif;--uh:Amiri,serif;font-family:var(--ui)}.qfx{font-family:"Sukoon Quran",Amiri,serif!important}
 @font-face{font-family:"Sukoon Sch";src:url(fonts/scheherazade.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Sukoon Quran";src:url(fonts/kfgqpc-hafs.ttf) format("truetype");font-display:swap}@font-face{font-family:"Sukoon Quran Amiri";src:url(fonts/amiri-quran.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Sukoon Quran";src:url(fonts/kfgqpc-hafs.ttf) format("truetype");font-display:swap;unicode-range:U+0020,U+00A0,U+0610-061A,U+0620-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+25CC,U+FB50-FDFF,U+FE70-FEFF}@font-face{font-family:"Sukoon Quran Amiri";src:url(fonts/amiri-quran.woff2) format("woff2");font-display:swap}
 /* VOICE: quiet, reverent, unhurried — like the hush before recitation.
    IDEA: a listening room — each clip a framed recording on a deep green wall.
    PICTURE: the logo itself, large, on its own ground; then the clips grid.
@@ -10422,7 +10422,7 @@ self.onmessage = async e => { const m = e.data;
 
   // ===================== auto-update: reload when a new version is published =====================
   {
-  const BUILD = '1798622470'; let pend = false;
+  const BUILD = '1798623913'; let pend = false;
   const busy = () => (typeof QP !== 'undefined' && QP && !AU.paused) || document.querySelector('.adpop,.adbar,.qpick,.lmode:not([hidden]),#sheet.open,#reader.open') || document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName);
   const check = async () => { if (BUILD.startsWith('__')) return; try { const j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); if (j && j.v && j.v !== BUILD) { pend = true; if (!busy()) location.reload(); } } catch {} };
   // زر التحديث آخر كل صفحة: يقارن نسختك بالمنشورة ثم ينزّل الأحدث
