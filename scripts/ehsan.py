@@ -109,17 +109,17 @@ for a in auto:
         out["cases"][a["no"]] = {"got": a.get("got", 0), "left": 0, "asof": now, "done": True}
     else:
         keep.append(a)
-if len(keep) < 3:
+if len(keep) < 6:
     seen = set(a["pid"] for a in keep) | set(gone)
     ids = []
-    for pg in range(0, 4):
+    for pg in range(0, 6):
         try:
             for pid in re.findall(r"/projects/0/(\d{4,7})", fetch("https://ehsan.sa/projects?p=%d" % pg)):
                 if pid not in ids: ids.append(pid)
         except Exception as e:
             print("list p", pg, e)
     for pid in ids:
-        if len(keep) >= 3: break
+        if len(keep) >= 6: break
         if pid in seen: continue
         seen.add(pid)
         try:
