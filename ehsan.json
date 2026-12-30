@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T02:49:10+00:00",
+ "updated": "2026-12-30T02:58:53+00:00",
  "cases": {
   "P84158": {
    "got": 284400,
@@ -163,6 +163,12 @@
   "P84248 FAILED: <urlopen error [Errno 101] Network is unreachable>",
   "auto 83260 FAILED: <urlopen error [Errno 101] Network is unreachable>",
   "auto 83267 FAILED: <urlopen error [Errno 101] Network is unreachable>",
-  "auto 83212 FAILED: <urlopen error [Errno 101] Network is unreachable>"
+  "auto 83212 FAILED: <urlopen error [Errno 101] Network is unreachable>",
+  "list p 0 <urlopen error [Errno 101] Network is unreachable>",
+  "list p 1 <urlopen error [Errno 101] Network is unreachable>",
+  "list p 2 <urlopen error [Errno 101] Network is unreachable>",
+  "list p 3 <urlopen error [Errno 101] Network is unreachable>",
+  "list p 4 <urlopen error [Errno 101] Network is unreachable>",
+  "list p 5 <urlopen error [Errno 101] Network is unreachable>"
  ]
 }
