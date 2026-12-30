@@ -17,6 +17,12 @@ try:
     old = json.load(open("ehsan.json", encoding="utf-8"))
 except Exception:
     old = {"cases": {}}
+LOG = []
+_print = print
+def print(*a):
+    _print(*a); LOG.append(" ".join(str(x) for x in a)[:300])
+def snip(h):
+    i = h.find("تم جمع"); return "len=%d title=%s near=%s" % (len(h), (re.search(r"<title>([^<]{0,80})", h) or [0, ""])[1].strip(), re.sub(r"\s+", " ", h[i-80:i+260]) if i >= 0 else re.sub(r"\s+", " ", h[:200]))
 num = lambda s: int(re.sub(r"[^\d]", "", s))
 for no, url in CASES.items():
     try:
@@ -39,7 +45,7 @@ for no, url in CASES.items():
         got = re.search(r"تم جمع\s*</span>\s*<label[^>]*>\s*([\d][\d,]*)", h)
         left = re.search(r"المبلغ المتبقي\s*</span>\s*<label[^>]*>\s*([\d][\d,]*)", h)
         if not (got and left):
-            raise ValueError("numbers not found")
+            raise ValueError("numbers not found " + snip(h))
         if num(got.group(1)) + num(left.group(1)) < 1000:
             raise ValueError("numbers look wrong")
         out["cases"][no] = {"got": num(got.group(1)), "left": num(left.group(1)), "asof": out["updated"]}
@@ -71,7 +77,7 @@ def project(pid):
     h = fetch(url)
     got = re.search(r"تم جمع\s*</span>\s*<label[^>]*>\s*([\d][\d,]*)", h)
     left = re.search(r"المبلغ المتبقي\s*</span>\s*<label[^>]*>\s*([\d][\d,]*)", h)
-    if not (got and left): raise ValueError("numbers not found")
+    if not (got and left): raise ValueError("numbers not found " + snip(h))
     title = re.sub(r"\s*[-|]\s*منصة إحسان.*$", "", meta(h, "og:title") or meta(h, "title")).strip()
     if not title:
         m = re.search(r"<title>([^<]+)</title>", h); title = re.sub(r"\s*[-|]\s*منصة إحسان.*$", "", html.unescape(m.group(1))).strip() if m else ""
@@ -128,6 +134,7 @@ for a in keep:
     out["cases"][a["no"]] = {"got": a["got"], "left": a["left"], "asof": a.get("asof", now)}
 out["auto"] = keep
 out["gone"] = gone[-200:]
+out["log"] = LOG[:25]
 if not out["cases"]:
     raise SystemExit(1)
 json.dump(out, open("ehsan.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
