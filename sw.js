@@ -32,6 +32,10 @@ self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { title: 'سدرة', body: e.data ? e.data.text() : '' }; }
   // نفس التنبيه إذا وصل مرتين خلال ربع ساعة ما يرن مرة ثانية
   e.waitUntil((async () => { let dup = false; try { const c = await caches.open('sukoon-share'), k = (d.tag || '') + '|' + (d.title || ''), r = await c.match('./__lastpush'), L = (r ? await r.json() : []).filter(x => Date.now() - x.t < 9e5); dup = L.some(x => x.k === k) && !/^test/.test(d.tag || ''); L.push({ k, t: Date.now() }); await c.put('./__lastpush', new Response(JSON.stringify(L.slice(-20)))); } catch (err) {}
+  // نقارن وقت الوصول بالجدول: نسجّله، وإذا تأخر الأذان نكتب متى أذّن فعلاً
+  try { const c = await caches.open('sukoon-share'), now = Date.now(), pr = await c.match('./__plan'), P = pr ? await pr.json() : []; const m = P.filter(x => x[1] === d.tag && x[2] === d.title && x[0] <= now + 12e4 && now - x[0] < 6 * 36e5).sort((a, b) => b[0] - a[0])[0]; const late = m ? Math.round((now - m[0]) / 6e4) : 0;
+    const gr = await c.match('./__plog'), G = gr ? await gr.json() : []; G.push({ n: d.title || 'سدرة', t: now, at: m ? m[0] : 0 }); await c.put('./__plog', new Response(JSON.stringify(G.slice(-40))));
+    if (late >= 3 && /^adhan/.test(d.tag || '') && /^حان الآن وقت أذان /.test(d.title || '')) d.title = d.title.replace('حان الآن وقت أذان', 'أذّن') + ` قبل ${late.toLocaleString('ar-EG-u-nu-arab')} دقيقة`; } catch (err) {}
   await self.registration.showNotification(d.title || 'سدرة', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || undefined, renotify: !!d.tag && !dup, silent: dup || undefined, dir: 'rtl', lang: 'ar', data: { url: d.url || './#/home' } }); })());
 });
 self.addEventListener('notificationclick', e => {
